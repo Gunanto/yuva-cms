@@ -18,7 +18,10 @@ export default async function AdminLayout({
     <SessionProvider session={session}>
       <div className="min-h-screen bg-gray-50">
         <AdminSidebar />
-        <main className="ml-64 min-h-screen p-8">{children}</main>
+        {/* Main content - with responsive padding */}
+        <main className="min-h-screen pt-16 px-4 pb-8 lg:pt-0 lg:pl-64 lg:pr-0">
+          <div className="lg:p-8">{children}</div>
+        </main>
       </div>
     </SessionProvider>
   );

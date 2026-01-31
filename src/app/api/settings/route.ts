@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { settingsSchema } from "@/lib/validations";
 
 export async function GET() {
   try {
@@ -13,6 +12,34 @@ export async function GET() {
   }
 }
 
+// PATCH - Partial update (for individual settings forms)
+export async function PATCH(request: NextRequest) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const existingSettings = await db.siteSettings.findFirst();
+
+    const settings = existingSettings
+      ? await db.siteSettings.update({
+          where: { id: existingSettings.id },
+          data: body,
+        })
+      : await db.siteSettings.create({
+          data: { id: "default", ...body },
+        });
+
+    return NextResponse.json(settings);
+  } catch (error) {
+    console.error("Error updating settings:", error);
+    return NextResponse.json({ error: "Failed to update settings" }, { status: 500 });
+  }
+}
+
+// PUT - Full update (for backwards compatibility)
 export async function PUT(request: NextRequest) {
   try {
     const session = await auth();
@@ -21,17 +48,15 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const validatedData = settingsSchema.parse(body);
-
     const existingSettings = await db.siteSettings.findFirst();
 
     const settings = existingSettings
       ? await db.siteSettings.update({
           where: { id: existingSettings.id },
-          data: validatedData,
+          data: body,
         })
       : await db.siteSettings.create({
-          data: { id: "default", ...validatedData },
+          data: { id: "default", ...body },
         });
 
     return NextResponse.json(settings);

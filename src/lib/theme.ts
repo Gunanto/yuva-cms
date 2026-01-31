@@ -1,4 +1,5 @@
 import { db } from "./db";
+import { WorkingHours } from "./validations";
 
 export interface ThemeSettings {
   siteName: string;
@@ -11,7 +12,18 @@ export interface ThemeSettings {
   accentColor: string;
   contactEmail: string | null;
   contactPhone: string | null;
+  contactPhone2: string | null;
+  whatsapp: string | null;
   address: string | null;
+  mapUrl: string | null;
+  workingHours: WorkingHours | null;
+  // Social media
+  facebook: string | null;
+  instagram: string | null;
+  twitter: string | null;
+  youtube: string | null;
+  linkedin: string | null;
+  tiktok: string | null;
 }
 
 export async function getThemeSettings(): Promise<ThemeSettings> {
@@ -28,7 +40,18 @@ export async function getThemeSettings(): Promise<ThemeSettings> {
     accentColor: settings?.accentColor || "#c77dba",
     contactEmail: settings?.contactEmail || null,
     contactPhone: settings?.contactPhone || null,
+    contactPhone2: settings?.contactPhone2 || null,
+    whatsapp: settings?.whatsapp || null,
     address: settings?.address || null,
+    mapUrl: settings?.mapUrl || null,
+    workingHours: (settings?.workingHours as WorkingHours) || null,
+    // Social media
+    facebook: settings?.facebook || null,
+    instagram: settings?.instagram || null,
+    twitter: settings?.twitter || null,
+    youtube: settings?.youtube || null,
+    linkedin: settings?.linkedin || null,
+    tiktok: settings?.tiktok || null,
   };
 }
 

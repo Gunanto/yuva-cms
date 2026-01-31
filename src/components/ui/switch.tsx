@@ -22,7 +22,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           />
           <div
             className={cn(
-              "w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-blue-600 transition-colors",
+              "w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-brand-accent transition-colors",
               className
             )}
           />

@@ -76,10 +76,25 @@ model SiteSettings {
   id              String  @id @default(cuid())
   siteName        String  @default("Dermatology Clinic")
   siteDescription String?
+
+  // Contact Information
   contactEmail    String?
   contactPhone    String?
+  contactPhone2   String?
+  whatsapp        String?
   address         String?
-  socialLinks     Json?
+  mapUrl          String?
+
+  // Working Hours
+  workingHours    Json?   // { monday: { open: "09:00", close: "18:00", closed: false }, ... }
+
+  // Social Media
+  facebook        String?
+  instagram       String?
+  twitter         String?
+  youtube         String?
+  linkedin        String?
+  tiktok          String?
 
   // Branding
   logo            String?

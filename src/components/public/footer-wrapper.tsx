@@ -11,7 +11,16 @@ export async function FooterWrapper() {
       logo={settings.logo}
       contactEmail={settings.contactEmail}
       contactPhone={settings.contactPhone}
+      contactPhone2={settings.contactPhone2}
+      whatsapp={settings.whatsapp}
       address={settings.address}
+      workingHours={settings.workingHours}
+      facebook={settings.facebook}
+      instagram={settings.instagram}
+      twitter={settings.twitter}
+      youtube={settings.youtube}
+      linkedin={settings.linkedin}
+      tiktok={settings.tiktok}
     />
   );
 }

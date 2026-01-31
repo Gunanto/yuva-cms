@@ -3,15 +3,15 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Button, Input, Textarea, Label, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { settingsSchema, SettingsFormData } from "@/lib/validations";
+import { Button, Input, Label, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { brandingSettingsSchema, BrandingSettingsFormData } from "@/lib/validations";
 import { Save, Palette, Image } from "lucide-react";
 
-interface SettingsFormProps {
-  initialData?: SettingsFormData;
+interface BrandingSettingsFormProps {
+  initialData: BrandingSettingsFormData;
 }
 
-export function SettingsForm({ initialData }: SettingsFormProps) {
+export function BrandingSettingsForm({ initialData }: BrandingSettingsFormProps) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -19,22 +19,11 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
-  } = useForm<SettingsFormData>({
-    resolver: zodResolver(settingsSchema),
-    defaultValues: initialData || {
-      siteName: "",
-      siteDescription: "",
-      contactEmail: "",
-      contactPhone: "",
-      address: "",
-      logo: "",
-      logoDark: "",
-      favicon: "",
-      primaryColor: "#efdbea",
-      secondaryColor: "#d4a5c9",
-      accentColor: "#c77dba",
-    },
+  } = useForm<BrandingSettingsFormData>({
+    resolver: zodResolver(brandingSettingsSchema),
+    defaultValues: initialData,
   });
 
   const primaryColor = watch("primaryColor");
@@ -42,12 +31,12 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
   const accentColor = watch("accentColor");
   const logo = watch("logo");
 
-  const onSubmit = async (data: SettingsFormData) => {
+  const onSubmit = async (data: BrandingSettingsFormData) => {
     setLoading(true);
     setSuccess(false);
     try {
       const response = await fetch("/api/settings", {
-        method: "PUT",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
@@ -68,33 +57,6 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Genel Ayarlar</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="siteName">Site Adı</Label>
-            <Input
-              id="siteName"
-              {...register("siteName")}
-              error={errors.siteName?.message}
-              placeholder="Dr. Sunal Dermatoloji"
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="siteDescription">Site Açıklaması</Label>
-            <Textarea
-              id="siteDescription"
-              {...register("siteDescription")}
-              placeholder="Site hakkında kısa açıklama (SEO için)"
-              className="min-h-[80px]"
-            />
-          </div>
-        </CardContent>
-      </Card>
-
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -160,12 +122,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="flex gap-2">
                 <input
                   type="color"
-                  id="primaryColorPicker"
                   value={primaryColor}
-                  onChange={(e) => {
-                    const input = document.getElementById("primaryColor") as HTMLInputElement;
-                    if (input) input.value = e.target.value;
-                  }}
+                  onChange={(e) => setValue("primaryColor", e.target.value)}
                   className="w-12 h-10 rounded border border-gray-300 cursor-pointer"
                 />
                 <Input
@@ -183,12 +141,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="flex gap-2">
                 <input
                   type="color"
-                  id="secondaryColorPicker"
                   value={secondaryColor}
-                  onChange={(e) => {
-                    const input = document.getElementById("secondaryColor") as HTMLInputElement;
-                    if (input) input.value = e.target.value;
-                  }}
+                  onChange={(e) => setValue("secondaryColor", e.target.value)}
                   className="w-12 h-10 rounded border border-gray-300 cursor-pointer"
                 />
                 <Input
@@ -206,12 +160,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="flex gap-2">
                 <input
                   type="color"
-                  id="accentColorPicker"
                   value={accentColor}
-                  onChange={(e) => {
-                    const input = document.getElementById("accentColor") as HTMLInputElement;
-                    if (input) input.value = e.target.value;
-                  }}
+                  onChange={(e) => setValue("accentColor", e.target.value)}
                   className="w-12 h-10 rounded border border-gray-300 cursor-pointer"
                 />
                 <Input
@@ -228,7 +178,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
           {/* Color Preview */}
           <div className="mt-4 p-4 rounded-lg border border-gray-200">
             <p className="text-sm font-medium text-gray-700 mb-3">Önizleme</p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div
                 className="w-16 h-16 rounded-lg"
                 style={{ backgroundColor: primaryColor }}
@@ -241,7 +191,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 className="w-16 h-16 rounded-lg"
                 style={{ backgroundColor: accentColor }}
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-[120px]">
                 <button
                   type="button"
                   className="px-4 py-2 rounded-lg text-white text-sm font-medium"
@@ -251,43 +201,6 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 </button>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>İletişim Bilgileri</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="contactEmail">E-posta</Label>
-            <Input
-              id="contactEmail"
-              type="email"
-              {...register("contactEmail")}
-              error={errors.contactEmail?.message}
-              placeholder="info@example.com"
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="contactPhone">Telefon</Label>
-            <Input
-              id="contactPhone"
-              {...register("contactPhone")}
-              placeholder="+90 555 555 5555"
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="address">Adres</Label>
-            <Textarea
-              id="address"
-              {...register("address")}
-              placeholder="Klinik adresi"
-              className="min-h-[80px]"
-            />
           </div>
         </CardContent>
       </Card>
