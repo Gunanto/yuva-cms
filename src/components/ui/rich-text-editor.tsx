@@ -18,7 +18,6 @@ import {
   AlignRight,
   Link as LinkIcon,
   Unlink,
-  Heading1,
   Heading2,
   Heading3,
   Quote,
@@ -47,7 +46,7 @@ export function RichTextEditor({
     extensions: [
       StarterKit.configure({
         heading: {
-          levels: [1, 2, 3],
+          levels: [2, 3], // H1 is reserved for page title (SEO best practice)
         },
       }),
       Underline,
@@ -151,14 +150,7 @@ export function RichTextEditor({
 
         <ToolbarDivider />
 
-        {/* Headings */}
-        <ToolbarButton
-          onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-          isActive={editor.isActive("heading", { level: 1 })}
-          title="Başlık 1"
-        >
-          <Heading1 className="h-4 w-4" />
-        </ToolbarButton>
+        {/* Headings (H1 reserved for page title) */}
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
           isActive={editor.isActive("heading", { level: 2 })}

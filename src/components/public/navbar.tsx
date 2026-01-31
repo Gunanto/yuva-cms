@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ChevronDown, Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 
 interface NavItem {
   id: string;
@@ -40,10 +40,14 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                 />
               ) : (
                 <div className="h-10 w-10 rounded-lg bg-brand-accent flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">{siteName.charAt(0)}</span>
+                  <span className="text-white font-bold text-lg">
+                    {siteName.charAt(0)}
+                  </span>
                 </div>
               )}
-              <span className="text-xl font-bold text-gray-900">{siteName}</span>
+              <span className="text-xl font-bold text-gray-900">
+                {siteName}
+              </span>
             </Link>
           </div>
 
@@ -72,10 +76,12 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                       )}
                     >
                       {item.title}
-                      <ChevronDown className={cn(
-                        "h-4 w-4 transition-transform",
-                        openDropdown === item.id && "rotate-180"
-                      )} />
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 transition-transform",
+                          openDropdown === item.id && "rotate-180"
+                        )}
+                      />
                     </button>
 
                     {/* Dropdown */}
@@ -180,13 +186,19 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                   <>
                     <button
                       className="flex w-full items-center justify-between px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-lg"
-                      onClick={() => setOpenDropdown(openDropdown === item.id ? null : item.id)}
+                      onClick={() =>
+                        setOpenDropdown(
+                          openDropdown === item.id ? null : item.id
+                        )
+                      }
                     >
                       {item.title}
-                      <ChevronDown className={cn(
-                        "h-5 w-5 transition-transform",
-                        openDropdown === item.id && "rotate-180"
-                      )} />
+                      <ChevronDown
+                        className={cn(
+                          "h-5 w-5 transition-transform",
+                          openDropdown === item.id && "rotate-180"
+                        )}
+                      />
                     </button>
                     <div
                       className={cn(

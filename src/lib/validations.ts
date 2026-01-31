@@ -14,7 +14,7 @@ export const postSchema = z.object({
   content: z.string().min(1, "İçerik gerekli"),
   excerpt: z.string().optional(),
   coverImage: z.string().optional(),
-  published: z.boolean().default(false),
+  published: z.boolean(),
   // SEO
   ...seoFields,
 });
@@ -26,9 +26,9 @@ export const serviceSchema = z.object({
   content: z.string().min(1, "İçerik gerekli"),
   icon: z.string().optional(),
   coverImage: z.string().optional(),
-  order: z.number().default(0),
-  published: z.boolean().default(true),
-  showInNav: z.boolean().default(true),
+  order: z.number(),
+  published: z.boolean(),
+  showInNav: z.boolean(),
   parentId: z.string().nullable().optional(),
   // SEO
   ...seoFields,
@@ -44,9 +44,9 @@ export const settingsSchema = z.object({
   logo: z.string().optional(),
   logoDark: z.string().optional(),
   favicon: z.string().optional(),
-  primaryColor: z.string().default("#efdbea"),
-  secondaryColor: z.string().default("#d4a5c9"),
-  accentColor: z.string().default("#c77dba"),
+  primaryColor: z.string(),
+  secondaryColor: z.string(),
+  accentColor: z.string(),
 });
 
 export type PostFormData = z.infer<typeof postSchema>;
