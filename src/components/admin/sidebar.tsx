@@ -16,6 +16,8 @@ import {
   Share2,
   Menu,
   X,
+  Navigation,
+  Home,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "next-auth/react";
@@ -23,14 +25,16 @@ import { signOut } from "next-auth/react";
 const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { name: "Blog Yazıları", href: "/admin/posts", icon: FileText },
-  { name: "Sayfalar", href: "/admin/services", icon: Stethoscope },
+  { name: "Sayfalar", href: "/admin/pages", icon: Stethoscope },
 ];
 
 const settingsSubMenu = [
   { name: "Genel", href: "/admin/settings/general", icon: Globe },
-  { name: "Marka & Görünüm", href: "/admin/settings/branding", icon: Palette },
+  { name: "Marka", href: "/admin/settings/branding", icon: Palette },
   { name: "İletişim", href: "/admin/settings/contact", icon: Phone },
   { name: "Sosyal Medya", href: "/admin/settings/social", icon: Share2 },
+  { name: "Navigasyon", href: "/admin/settings/navigation", icon: Navigation },
+  { name: "Ana Sayfa", href: "/admin/settings/homepage", icon: Home },
 ];
 
 export function AdminSidebar() {

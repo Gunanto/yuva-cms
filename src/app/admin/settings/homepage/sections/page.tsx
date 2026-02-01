@@ -1,0 +1,34 @@
+import { db } from "@/lib/db";
+import { HomepageSectionsForm } from "@/components/admin/settings/homepage-sections-form";
+
+export default async function HomepageSectionsPage() {
+  const settings = await db.siteSettings.findFirst();
+
+  const initialData = {
+    // Pages Section
+    pagesTitle: settings?.pagesTitle || "Our Services",
+    pagesSubtitle: settings?.pagesSubtitle || "",
+    pagesLimit: settings?.pagesLimit ?? 6,
+    pagesReadMoreText: settings?.pagesReadMoreText || "Learn More",
+    pagesVisible: settings?.pagesVisible ?? true,
+    // Blog Section
+    blogTitle: settings?.blogTitle || "Blog",
+    blogSubtitle: settings?.blogSubtitle || "",
+    blogLimit: settings?.blogLimit ?? 3,
+    blogViewAllText: settings?.blogViewAllText || "View All Posts",
+    blogVisible: settings?.blogVisible ?? true,
+    // CTA Section
+    ctaTitle: settings?.ctaTitle || "",
+    ctaSubtitle: settings?.ctaSubtitle || "",
+    ctaBtnText: settings?.ctaBtnText || "Contact Us",
+    ctaBtnLink: settings?.ctaBtnLink || "/contact",
+    ctaVisible: settings?.ctaVisible ?? true,
+  };
+
+  return (
+    <div>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Bölüm Ayarları</h1>
+      <HomepageSectionsForm initialData={initialData} />
+    </div>
+  );
+}

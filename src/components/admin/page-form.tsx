@@ -4,24 +4,40 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Input, Textarea, Label, Switch, Card, CardContent, CardHeader, CardTitle, RichTextEditor, Select } from "@/components/ui";
+import {
+  Button,
+  Input,
+  Textarea,
+  Label,
+  Switch,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  RichTextEditor,
+  Select,
+} from "@/components/ui";
 import { SEOFields } from "./seo-fields";
-import { serviceSchema, ServiceFormData } from "@/lib/validations";
+import { pageSchema, PageFormData } from "@/lib/validations";
 import { slugify } from "@/lib/utils";
 import { Trash2, FolderTree } from "lucide-react";
 
-interface ParentService {
+interface ParentPage {
   id: string;
   title: string;
 }
 
-interface ServiceFormProps {
-  initialData?: ServiceFormData & { id?: string };
+interface PageFormProps {
+  initialData?: PageFormData & { id?: string };
   isEditing?: boolean;
-  parentServices?: ParentService[];
+  parentPages?: ParentPage[];
 }
 
-export function ServiceForm({ initialData, isEditing, parentServices = [] }: ServiceFormProps) {
+export function PageForm({
+  initialData,
+  isEditing,
+  parentPages = [],
+}: PageFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -32,8 +48,8 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
     setValue,
     watch,
     formState: { errors },
-  } = useForm<ServiceFormData>({
-    resolver: zodResolver(serviceSchema),
+  } = useForm<PageFormData>({
+    resolver: zodResolver(pageSchema),
     defaultValues: initialData || {
       title: "",
       slug: "",
@@ -65,10 +81,12 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
     }
   };
 
-  const onSubmit = async (data: ServiceFormData) => {
+  const onSubmit = async (data: PageFormData) => {
     setLoading(true);
     try {
-      const url = isEditing ? `/api/services/${initialData?.id}` : "/api/services";
+      const url = isEditing
+        ? `/api/pages/${initialData?.id}`
+        : "/api/pages";
       const method = isEditing ? "PUT" : "POST";
 
       // Convert empty parentId to null
@@ -83,55 +101,57 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
         body: JSON.stringify(submitData),
       });
 
-      if (!response.ok) throw new Error("Failed to save service");
+      if (!response.ok) throw new Error("Failed to save page");
 
-      router.push("/admin/services");
+      router.push("/admin/pages");
       router.refresh();
     } catch (error) {
-      console.error("Error saving service:", error);
-      alert("Sayfa kaydedilemedi");
+      console.error("Error saving page:", error);
+      alert("Failed to save page");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Bu sayfayı silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Are you sure you want to delete this page?")) return;
 
     setDeleting(true);
     try {
-      const response = await fetch(`/api/services/${initialData?.id}`, {
+      const response = await fetch(`/api/pages/${initialData?.id}`, {
         method: "DELETE",
       });
 
-      if (!response.ok) throw new Error("Failed to delete service");
+      if (!response.ok) throw new Error("Failed to delete page");
 
-      router.push("/admin/services");
+      router.push("/admin/pages");
       router.refresh();
     } catch (error) {
-      console.error("Error deleting service:", error);
-      alert("Sayfa silinemedi");
+      console.error("Error deleting page:", error);
+      alert("Failed to delete page");
     } finally {
       setDeleting(false);
     }
   };
 
-  // Filter out current service from parent options (can't be parent of itself)
-  const availableParents = parentServices.filter(p => p.id !== initialData?.id);
+  // Filter out current page from parent options (can't be parent of itself)
+  const availableParents = parentPages.filter(
+    (p) => p.id !== initialData?.id,
+  );
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="title">Başlık</Label>
+            <Label htmlFor="title">Title</Label>
             <Input
               id="title"
               {...register("title")}
               onChange={handleTitleChange}
               value={title}
               error={errors.title?.message}
-              placeholder="Sayfa başlığı"
+              placeholder="Page title"
             />
           </div>
 
@@ -141,42 +161,42 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
               id="slug"
               {...register("slug")}
               error={errors.slug?.message}
-              placeholder="sayfa-basligi"
+              placeholder="page-title"
             />
           </div>
 
           <div>
-            <Label htmlFor="description">Kısa Açıklama</Label>
+            <Label htmlFor="description">Short Description</Label>
             <Textarea
               id="description"
               {...register("description")}
               error={errors.description?.message}
-              placeholder="Sayfa hakkında kısa açıklama"
+              placeholder="Brief description of the page"
               className="min-h-[80px]"
             />
           </div>
 
           <div>
-            <Label>Detaylı İçerik</Label>
+            <Label>Content</Label>
             <RichTextEditor
               content={content}
               onChange={(value) => setValue("content", value)}
-              placeholder="Sayfa detayları..."
+              placeholder="Page content..."
               error={errors.content?.message}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="icon">İkon (Lucide icon adı)</Label>
+              <Label htmlFor="icon">Icon (Lucide icon name)</Label>
               <Input
                 id="icon"
                 {...register("icon")}
-                placeholder="stethoscope"
+                placeholder="file-text"
               />
             </div>
             <div>
-              <Label htmlFor="order">Sıralama</Label>
+              <Label htmlFor="order">Order</Label>
               <Input
                 id="order"
                 type="number"
@@ -187,7 +207,7 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
           </div>
 
           <div>
-            <Label htmlFor="coverImage">Kapak Görseli URL</Label>
+            <Label htmlFor="coverImage">Cover Image URL</Label>
             <Input
               id="coverImage"
               {...register("coverImage")}
@@ -199,12 +219,12 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
             <Switch
               checked={published}
               onChange={(e) => setValue("published", e.target.checked)}
-              label="Yayınla"
+              label="Published"
             />
             <Switch
               checked={showInNav}
               onChange={(e) => setValue("showInNav", e.target.checked)}
-              label="Menüde Göster"
+              label="Show in Navigation"
             />
           </div>
         </CardContent>
@@ -214,17 +234,14 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FolderTree className="h-5 w-5" />
-            Sayfa Hiyerarşisi
+            Page Hierarchy
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label htmlFor="parentId">Üst Sayfa (Kategori)</Label>
-            <Select
-              id="parentId"
-              {...register("parentId")}
-            >
-              <option value="">Ana Sayfa (Üst Kategori)</option>
+            <Label htmlFor="parentId">Parent Page</Label>
+            <Select id="parentId" {...register("parentId")}>
+              <option value="">No Parent (Top Level)</option>
               {availableParents.map((parent) => (
                 <option key={parent.id} value={parent.id}>
                   {parent.title}
@@ -232,7 +249,7 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
               ))}
             </Select>
             <p className="mt-1 text-xs text-gray-500">
-              Boş bırakılırsa bu sayfa ana menüde görünür. Bir üst sayfa seçilirse alt sayfa olarak görünür.
+              Leave empty for top-level pages. Select a parent to create a subpage.
             </p>
           </div>
         </CardContent>
@@ -250,7 +267,7 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Siliniyor..." : "Sil"}
+              {deleting ? "Deleting..." : "Delete"}
             </Button>
           )}
         </div>
@@ -258,12 +275,12 @@ export function ServiceForm({ initialData, isEditing, parentServices = [] }: Ser
           <Button
             type="button"
             variant="outline"
-            onClick={() => router.push("/admin/services")}
+            onClick={() => router.push("/admin/pages")}
           >
-            İptal
+            Cancel
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
+            {loading ? "Saving..." : isEditing ? "Update" : "Create"}
           </Button>
         </div>
       </div>

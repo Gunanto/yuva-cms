@@ -1,0 +1,132 @@
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { pageSchema } from "@/lib/validations";
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const page = await db.page.findUnique({
+      where: { id },
+      include: { navItem: true },
+    });
+
+    if (!page) {
+      return NextResponse.json({ error: "Page not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(page);
+  } catch (error) {
+    console.error("Error fetching page:", error);
+    return NextResponse.json({ error: "Failed to fetch page" }, { status: 500 });
+  }
+}
+
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { id } = await params;
+    const body = await request.json();
+    const validatedData = pageSchema.parse(body);
+
+    // Get existing page with navItem
+    const existingPage = await db.page.findUnique({
+      where: { id },
+      include: { navItem: true },
+    });
+
+    if (!existingPage) {
+      return NextResponse.json({ error: "Page not found" }, { status: 404 });
+    }
+
+    // Handle NavItem based on showInNav changes
+    let navItemOperation = {};
+
+    if (validatedData.showInNav && !existingPage.navItem) {
+      // Create new NavItem
+      const lastNavItem = await db.navItem.findFirst({
+        orderBy: { order: "desc" },
+      });
+      const nextNavOrder = (lastNavItem?.order ?? -1) + 1;
+
+      navItemOperation = {
+        navItem: {
+          create: {
+            title: validatedData.title,
+            type: "PAGE" as const,
+            order: nextNavOrder,
+            isProtected: false,
+            openInNewTab: false,
+          },
+        },
+      };
+    } else if (!validatedData.showInNav && existingPage.navItem) {
+      // Delete existing NavItem (only if not protected)
+      if (!existingPage.navItem.isProtected) {
+        navItemOperation = {
+          navItem: {
+            delete: true,
+          },
+        };
+      }
+    } else if (validatedData.showInNav && existingPage.navItem) {
+      // Update NavItem title if page title changed
+      navItemOperation = {
+        navItem: {
+          update: {
+            title: validatedData.title,
+          },
+        },
+      };
+    }
+
+    const page = await db.page.update({
+      where: { id },
+      data: {
+        ...validatedData,
+        ...navItemOperation,
+      },
+      include: { navItem: true },
+    });
+
+    return NextResponse.json(page);
+  } catch (error) {
+    console.error("Error updating page:", error);
+    return NextResponse.json({ error: "Failed to update page" }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { id } = await params;
+
+    // Delete NavItem first if exists (cascade doesn't work with SetNull)
+    await db.navItem.deleteMany({ where: { pageId: id } });
+
+    // Delete the page
+    await db.page.delete({ where: { id } });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting page:", error);
+    return NextResponse.json({ error: "Failed to delete page" }, { status: 500 });
+  }
+}

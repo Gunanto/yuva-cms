@@ -19,11 +19,11 @@ export const postSchema = z.object({
   ...seoFields,
 });
 
-export const serviceSchema = z.object({
-  title: z.string().min(1, "Başlık gerekli"),
-  slug: z.string().min(1, "URL slug gerekli"),
-  description: z.string().min(1, "Açıklama gerekli"),
-  content: z.string().min(1, "İçerik gerekli"),
+export const pageSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  slug: z.string().min(1, "URL slug is required"),
+  description: z.string().min(1, "Description is required"),
+  content: z.string().min(1, "Content is required"),
   icon: z.string().optional(),
   coverImage: z.string().optional(),
   order: z.number(),
@@ -83,20 +83,80 @@ export const socialSettingsSchema = z.object({
   tiktok: z.string().optional(),
 });
 
+// Hero Section schema
+export const heroSettingsSchema = z.object({
+  heroTitle: z.string().optional(),
+  heroHighlightedWord: z.string().optional(),
+  heroSubtitle: z.string().optional(),
+  heroPrimaryBtnText: z.string().optional(),
+  heroPrimaryBtnLink: z.string().optional(),
+  heroSecondaryBtnText: z.string().optional(),
+  heroSecondaryBtnLink: z.string().optional(),
+  heroVisible: z.boolean(),
+});
+
+// Homepage Sections schema
+export const homepageSectionsSchema = z.object({
+  // Pages Section
+  pagesTitle: z.string().optional(),
+  pagesSubtitle: z.string().optional(),
+  pagesLimit: z.number().min(1).max(12),
+  pagesReadMoreText: z.string().optional(),
+  pagesVisible: z.boolean(),
+  // Blog Section
+  blogTitle: z.string().optional(),
+  blogSubtitle: z.string().optional(),
+  blogLimit: z.number().min(1).max(12),
+  blogViewAllText: z.string().optional(),
+  blogVisible: z.boolean(),
+  // CTA Section
+  ctaTitle: z.string().optional(),
+  ctaSubtitle: z.string().optional(),
+  ctaBtnText: z.string().optional(),
+  ctaBtnLink: z.string().optional(),
+  ctaVisible: z.boolean(),
+});
+
 // Combined settings schema (for API)
 export const settingsSchema = z.object({
   ...generalSettingsSchema.shape,
   ...brandingSettingsSchema.shape,
   ...contactSettingsSchema.shape,
   ...socialSettingsSchema.shape,
+  ...heroSettingsSchema.shape,
+  ...homepageSectionsSchema.shape,
+});
+
+// NavItem schemas
+export const navItemTypeEnum = z.enum(["INTERNAL", "EXTERNAL", "PAGE"]);
+
+export const navItemSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  href: z.string().nullable().optional(),
+  type: navItemTypeEnum,
+  order: z.number().default(0),
+  isProtected: z.boolean().default(false),
+  openInNewTab: z.boolean().default(false),
+  pageId: z.string().nullable().optional(),
+});
+
+export const navItemReorderSchema = z.object({
+  items: z.array(z.object({
+    id: z.string(),
+    order: z.number(),
+  })),
 });
 
 export type PostFormData = z.infer<typeof postSchema>;
-export type ServiceFormData = z.infer<typeof serviceSchema>;
+export type PageFormData = z.infer<typeof pageSchema>;
 export type GeneralSettingsFormData = z.infer<typeof generalSettingsSchema>;
 export type BrandingSettingsFormData = z.infer<typeof brandingSettingsSchema>;
 export type ContactSettingsFormData = z.infer<typeof contactSettingsSchema>;
 export type SocialSettingsFormData = z.infer<typeof socialSettingsSchema>;
+export type HeroSettingsFormData = z.infer<typeof heroSettingsSchema>;
+export type HomepageSectionsFormData = z.infer<typeof homepageSectionsSchema>;
 export type SettingsFormData = z.infer<typeof settingsSchema>;
+export type NavItemFormData = z.infer<typeof navItemSchema>;
+export type NavItemType = z.infer<typeof navItemTypeEnum>;
 
 export type WorkingHours = z.infer<typeof contactSettingsSchema>["workingHours"];

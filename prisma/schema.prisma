@@ -17,8 +17,8 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  posts    Post[]
-  services Service[]
+  posts Post[]
+  pages Page[]
 }
 
 model Post {
@@ -43,7 +43,7 @@ model Post {
   author   User   @relation(fields: [authorId], references: [id])
 }
 
-model Service {
+model Page {
   id          String   @id @default(cuid())
   title       String
   slug        String   @unique
@@ -65,16 +65,41 @@ model Service {
 
   // Parent-Child Relationship (for nested navigation)
   parentId String?
-  parent   Service?  @relation("ServiceHierarchy", fields: [parentId], references: [id])
-  children Service[] @relation("ServiceHierarchy")
+  parent   Page?  @relation("PageHierarchy", fields: [parentId], references: [id])
+  children Page[] @relation("PageHierarchy")
 
   authorId String
   author   User   @relation(fields: [authorId], references: [id])
+
+  // NavItem relation
+  navItem NavItem?
+
+  @@map("Service")
+}
+
+enum NavItemType {
+  INTERNAL
+  EXTERNAL
+  PAGE
+}
+
+model NavItem {
+  id           String      @id @default(cuid())
+  title        String
+  href         String?
+  type         NavItemType
+  order        Int         @default(0)
+  isProtected  Boolean     @default(false)
+  openInNewTab Boolean     @default(false)
+  pageId       String?     @unique @map("serviceId")
+  page         Page?       @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 }
 
 model SiteSettings {
   id              String  @id @default(cuid())
-  siteName        String  @default("Dermatology Clinic")
+  siteName        String  @default("My Website")
   siteDescription String?
 
   // Contact Information
@@ -103,6 +128,37 @@ model SiteSettings {
   primaryColor    String  @default("#efdbea")
   secondaryColor  String  @default("#d4a5c9")
   accentColor     String  @default("#c77dba")
+
+  // Hero Section
+  heroTitle            String?  @default("Welcome to Our Website")
+  heroHighlightedWord  String?  @default("Website")
+  heroSubtitle         String?  @db.Text
+  heroPrimaryBtnText   String?  @default("Get Started")
+  heroPrimaryBtnLink   String?  @default("/contact")
+  heroSecondaryBtnText String?  @default("About Us")
+  heroSecondaryBtnLink String?  @default("/about")
+  heroVisible          Boolean  @default(true)
+
+  // Pages Section (featured pages on homepage)
+  pagesTitle        String?  @default("Our Services") @map("servicesTitle")
+  pagesSubtitle     String?  @map("servicesSubtitle")
+  pagesLimit        Int      @default(6) @map("servicesLimit")
+  pagesReadMoreText String?  @default("Learn More") @map("servicesReadMoreText")
+  pagesVisible      Boolean  @default(true) @map("servicesVisible")
+
+  // Blog Section
+  blogTitle            String?  @default("Blog")
+  blogSubtitle         String?
+  blogLimit            Int      @default(3)
+  blogViewAllText      String?  @default("View All Posts")
+  blogVisible          Boolean  @default(true)
+
+  // CTA Section
+  ctaTitle             String?
+  ctaSubtitle          String?
+  ctaBtnText           String?  @default("Contact Us")
+  ctaBtnLink           String?  @default("/contact")
+  ctaVisible           Boolean  @default(true)
 }
 
 enum Role {

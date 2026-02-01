@@ -25,14 +25,75 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      siteName: "Dr. Sunal Dermatoloji",
-      siteDescription: "Uzman dermatoloji hizmetleri",
+      siteName: "Web Sitem",
+      siteDescription: "İhtiyaçlarınıza özel profesyonel hizmetler",
       contactEmail: "info@example.com",
       contactPhone: "+90 555 555 5555",
+      // Homepage settings
+      heroTitle: "Web Sitemize Hoş Geldiniz",
+      heroHighlightedWord: "Hoş Geldiniz",
+      heroSubtitle: "İhtiyaçlarınıza özel profesyonel hizmetler sunuyoruz. Beklentilerinizi aşan kaliteli sonuçlar için buradayız.",
+      heroPrimaryBtnText: "Başlayın",
+      heroPrimaryBtnLink: "/iletisim",
+      heroSecondaryBtnText: "Hakkımızda",
+      heroSecondaryBtnLink: "/hakkimizda",
+      heroVisible: true,
+      pagesTitle: "Hizmetlerimiz",
+      pagesSubtitle: "Geniş hizmet yelpazemizi keşfedin",
+      pagesLimit: 6,
+      pagesReadMoreText: "Detaylı Bilgi",
+      pagesVisible: true,
+      blogTitle: "Blog",
+      blogSubtitle: "En son haberler ve içgörüler",
+      blogLimit: 3,
+      blogViewAllText: "Tüm Yazıları Gör",
+      blogVisible: true,
+      ctaTitle: "Başlamaya Hazır mısınız?",
+      ctaSubtitle: "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır. Ücretsiz danışmanlık için bugün bize ulaşın.",
+      ctaBtnText: "İletişime Geçin",
+      ctaBtnLink: "/iletisim",
+      ctaVisible: true,
     },
   });
 
   console.log({ settings });
+
+  // Create default nav items
+  const existingNavItems = await prisma.navItem.count();
+  if (existingNavItems === 0) {
+    const navItems = await prisma.navItem.createMany({
+      data: [
+        {
+          title: "Ana Sayfa",
+          href: "/",
+          type: "INTERNAL",
+          order: 0,
+          isProtected: true,
+          openInNewTab: false,
+        },
+        {
+          title: "Blog",
+          href: "/blog",
+          type: "INTERNAL",
+          order: 100,
+          isProtected: false,
+          openInNewTab: false,
+        },
+        {
+          title: "İletişim",
+          href: "/iletisim",
+          type: "INTERNAL",
+          order: 200,
+          isProtected: false,
+          openInNewTab: false,
+        },
+      ],
+    });
+
+    console.log("Created default nav items:", navItems);
+  } else {
+    console.log("Nav items already exist, skipping creation");
+  }
 }
 
 main()

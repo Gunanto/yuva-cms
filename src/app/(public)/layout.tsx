@@ -1,5 +1,6 @@
 import { NavbarWrapper } from "@/components/public/navbar-wrapper";
 import { FooterWrapper } from "@/components/public/footer-wrapper";
+import { WhatsAppWrapper } from "@/components/public/whatsapp-wrapper";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getThemeSettings } from "@/lib/theme";
 
@@ -15,6 +16,7 @@ export default async function PublicLayout({
       <NavbarWrapper />
       <main className="min-h-screen">{children}</main>
       <FooterWrapper />
+      <WhatsAppWrapper />
     </ThemeProvider>
   );
 }

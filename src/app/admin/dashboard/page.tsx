@@ -1,11 +1,11 @@
 import { db } from "@/lib/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { FileText, Stethoscope, Eye } from "lucide-react";
+import { FileText, FileStack, Eye } from "lucide-react";
 
 export default async function DashboardPage() {
-  const [postsCount, servicesCount, publishedPostsCount] = await Promise.all([
+  const [postsCount, pagesCount, publishedPostsCount] = await Promise.all([
     db.post.count(),
-    db.service.count(),
+    db.page.count(),
     db.post.count({ where: { published: true } }),
   ]);
 
@@ -23,9 +23,9 @@ export default async function DashboardPage() {
       color: "bg-green-500",
     },
     {
-      name: "Hizmetler",
-      value: servicesCount,
-      icon: Stethoscope,
+      name: "Sayfalar",
+      value: pagesCount,
+      icon: FileStack,
       color: "bg-purple-500",
     },
   ];

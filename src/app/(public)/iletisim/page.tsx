@@ -1,12 +1,75 @@
 import { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { db } from "@/lib/db";
+import { WorkingHours } from "@/lib/validations";
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: "Bizimle iletişime geçin. Randevu almak veya sorularınız için bize ulaşabilirsiniz.",
+  description:
+    "Bizimle iletişime geçin. Randevu almak veya sorularınız için bize ulaşabilirsiniz.",
 };
 
-export default function ContactPage() {
+const defaultWorkingHours: WorkingHours = {
+  monday: { open: "09:00", close: "18:00", closed: false },
+  tuesday: { open: "09:00", close: "18:00", closed: false },
+  wednesday: { open: "09:00", close: "18:00", closed: false },
+  thursday: { open: "09:00", close: "18:00", closed: false },
+  friday: { open: "09:00", close: "18:00", closed: false },
+  saturday: { open: "09:00", close: "14:00", closed: false },
+  sunday: { open: "09:00", close: "18:00", closed: true },
+};
+
+const dayNames: Record<string, string> = {
+  monday: "Pazartesi",
+  tuesday: "Salı",
+  wednesday: "Çarşamba",
+  thursday: "Perşembe",
+  friday: "Cuma",
+  saturday: "Cumartesi",
+  sunday: "Pazar",
+};
+
+function formatWorkingHours(workingHours: WorkingHours | undefined): string {
+  if (!workingHours) {
+    return "Çalışma saatleri belirtilmemiş";
+  }
+
+  const days = [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+  ] as const;
+
+  return days
+    .map((day) => {
+      const dayData = workingHours[day];
+      if (dayData?.closed) {
+        return `${dayNames[day]}: Kapalı`;
+      }
+      return `${dayNames[day]}: ${dayData?.open || "09:00"} - ${dayData?.close || "18:00"}`;
+    })
+    .join("<br />");
+}
+
+export default async function ContactPage() {
+  const settings = await db.siteSettings.findFirst();
+
+  const contactData = {
+    email: settings?.contactEmail || "info@example.com",
+    phone: settings?.contactPhone || "+90 555 555 5555",
+    phone2: settings?.contactPhone2,
+    whatsapp: settings?.whatsapp,
+    address:
+      settings?.address ||
+      "Örnek Mahallesi, Örnek Sokak No: 1<br />Kadıköy, İstanbul",
+    mapUrl: settings?.mapUrl,
+    workingHours:
+      (settings?.workingHours as WorkingHours) || defaultWorkingHours,
+  };
   return (
     <div>
       {/* Hero Section */}
@@ -136,7 +199,20 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Telefon</h3>
-                    <p className="mt-1 text-gray-600">+90 555 555 5555</p>
+                    <p className="mt-1 text-gray-600">
+                      {contactData.phone}
+                      {contactData.phone2 && (
+                        <>
+                          <br />
+                          {contactData.phone2}
+                        </>
+                      )}
+                    </p>
+                    {contactData.whatsapp && (
+                      <p className="mt-1 text-sm text-green-600">
+                        WhatsApp: {contactData.whatsapp}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -145,7 +221,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">E-posta</h3>
-                    <p className="mt-1 text-gray-600">info@example.com</p>
+                    <p className="mt-1 text-gray-600">{contactData.email}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -154,10 +230,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Adres</h3>
-                    <p className="mt-1 text-gray-600">
-                      Örnek Mahallesi, Örnek Sokak No: 1<br />
-                      Kadıköy, İstanbul
-                    </p>
+                    <p
+                      className="mt-1 text-gray-600"
+                      dangerouslySetInnerHTML={{ __html: contactData.address }}
+                    />
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -165,20 +241,30 @@ export default function ContactPage() {
                     <Clock className="h-6 w-6 text-brand-accent" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Çalışma Saatleri</h3>
-                    <p className="mt-1 text-gray-600">
-                      Pazartesi - Cuma: 09:00 - 18:00<br />
-                      Cumartesi: 09:00 - 14:00<br />
-                      Pazar: Kapalı
-                    </p>
+                    <h3 className="font-semibold text-gray-900">
+                      Çalışma Saatleri
+                    </h3>
+                    <p
+                      className="mt-1 text-gray-600"
+                      dangerouslySetInnerHTML={{
+                        __html: formatWorkingHours(contactData.workingHours),
+                      }}
+                    />
                   </div>
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="mt-8 aspect-video rounded-xl bg-gray-200 flex items-center justify-center">
-                <p className="text-gray-500">Harita Alanı</p>
-              </div>
+              {/* Map */}
+              {contactData.mapUrl ? (
+                <div
+                  className="mt-8 aspect-video rounded-xl overflow-hidden"
+                  dangerouslySetInnerHTML={{ __html: contactData.mapUrl }}
+                />
+              ) : (
+                <div className="mt-8 aspect-video rounded-xl bg-gray-200 flex items-center justify-center">
+                  <p className="text-gray-500">Harita Alanı</p>
+                </div>
+              )}
             </div>
           </div>
         </div>

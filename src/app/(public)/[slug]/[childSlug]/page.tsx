@@ -11,7 +11,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, childSlug } = await params;
 
-  const parent = await db.service.findUnique({
+  const parent = await db.page.findUnique({
     where: { slug, published: true },
   });
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Sayfa Bulunamadı" };
   }
 
-  const service = await db.service.findFirst({
+  const page = await db.page.findFirst({
     where: {
       slug: childSlug,
       parentId: parent.id,
@@ -27,27 +27,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
   });
 
-  if (!service) {
+  if (!page) {
     return { title: "Sayfa Bulunamadı" };
   }
 
   return {
-    title: service.metaTitle || service.title,
-    description: service.metaDescription || service.description,
-    keywords: service.metaKeywords || undefined,
+    title: page.metaTitle || page.title,
+    description: page.metaDescription || page.description,
+    keywords: page.metaKeywords || undefined,
     openGraph: {
-      title: service.metaTitle || service.title,
-      description: service.metaDescription || service.description,
-      images: service.ogImage ? [service.ogImage] : undefined,
+      title: page.metaTitle || page.title,
+      description: page.metaDescription || page.description,
+      images: page.ogImage ? [page.ogImage] : undefined,
     },
   };
 }
 
-export default async function ChildServicePage({ params }: PageProps) {
+export default async function ChildPage({ params }: PageProps) {
   const { slug, childSlug } = await params;
 
   // First find the parent
-  const parent = await db.service.findUnique({
+  const parent = await db.page.findUnique({
     where: { slug, published: true },
     include: {
       children: {
@@ -61,8 +61,8 @@ export default async function ChildServicePage({ params }: PageProps) {
     notFound();
   }
 
-  // Then find the child service
-  const service = await db.service.findFirst({
+  // Then find the child page
+  const page = await db.page.findFirst({
     where: {
       slug: childSlug,
       parentId: parent.id,
@@ -70,12 +70,9 @@ export default async function ChildServicePage({ params }: PageProps) {
     },
   });
 
-  if (!service) {
+  if (!page) {
     notFound();
   }
-
-  // Get siblings (other children of the same parent)
-  const siblings = parent.children.filter((child) => child.id !== service.id);
 
   return (
     <div>
@@ -91,7 +88,7 @@ export default async function ChildServicePage({ params }: PageProps) {
               {parent.title}
             </Link>
             <ChevronRight className="h-4 w-4" />
-            <span className="text-gray-900 font-medium">{service.title}</span>
+            <span className="text-gray-900 font-medium">{page.title}</span>
           </nav>
         </div>
       </div>
@@ -103,8 +100,8 @@ export default async function ChildServicePage({ params }: PageProps) {
             <p className="text-sm font-medium text-brand-accent mb-2">
               {parent.title}
             </p>
-            <h1 className="text-4xl font-bold text-gray-900">{service.title}</h1>
-            <p className="mt-4 text-lg text-gray-600">{service.description}</p>
+            <h1 className="text-4xl font-bold text-gray-900">{page.title}</h1>
+            <p className="mt-4 text-lg text-gray-600">{page.description}</p>
           </div>
         </div>
       </section>
@@ -115,16 +112,16 @@ export default async function ChildServicePage({ params }: PageProps) {
           <div className="grid gap-12 lg:grid-cols-3">
             {/* Main Content */}
             <div className="lg:col-span-2">
-              {service.coverImage && (
+              {page.coverImage && (
                 <img
-                  src={service.coverImage}
-                  alt={service.title}
+                  src={page.coverImage}
+                  alt={page.title}
                   className="w-full rounded-xl mb-8 object-cover aspect-video"
                 />
               )}
               <div
                 className="prose prose-lg max-w-none"
-                dangerouslySetInnerHTML={{ __html: service.content }}
+                dangerouslySetInnerHTML={{ __html: page.content }}
               />
             </div>
 
@@ -145,12 +142,12 @@ export default async function ChildServicePage({ params }: PageProps) {
                       Genel Bilgi
                     </Link>
                   </li>
-                  {parent.children.map((child) => (
+                  {parent.children.map((child: { id: string; slug: string; title: string }) => (
                     <li key={child.id}>
                       <Link
                         href={`/${parent.slug}/${child.slug}`}
                         className={`flex items-center gap-2 transition-colors ${
-                          child.id === service.id
+                          child.id === page.id
                             ? "text-brand-accent font-medium"
                             : "text-gray-600 hover:text-brand-accent"
                         }`}
@@ -167,7 +164,7 @@ export default async function ChildServicePage({ params }: PageProps) {
               <div className="mt-6 rounded-xl bg-brand-accent p-6 text-white">
                 <h3 className="text-lg font-semibold">Randevu Alın</h3>
                 <p className="mt-2 text-white/80">
-                  Bu tedavi hakkında daha fazla bilgi almak için bizimle iletişime geçin.
+                  Bu konu hakkında daha fazla bilgi almak için bizimle iletişime geçin.
                 </p>
                 <Link
                   href="/iletisim"
