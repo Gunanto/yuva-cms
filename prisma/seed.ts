@@ -48,6 +48,19 @@ async function main() {
       blogLimit: 3,
       blogViewAllText: "Tüm Yazıları Gör",
       blogVisible: true,
+      // About Section
+      aboutTitle: "Hakkımızda",
+      aboutContent: "<p>Profesyonel hizmetlerimizle müşterilerimize en iyi deneyimi sunmayı hedefliyoruz. Kalite ve güvenilirlik önceliğimizdir.</p>",
+      aboutImage: null,
+      aboutBtnText: "Daha Fazla",
+      aboutBtnLink: "/hakkimizda",
+      aboutImagePosition: "right",
+      aboutVisible: true,
+      // FAQ Section
+      faqTitle: "Sık Sorulan Sorular",
+      faqSubtitle: "Merak edilenler",
+      faqVisible: true,
+      // CTA Section
       ctaTitle: "Başlamaya Hazır mısınız?",
       ctaSubtitle: "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır. Ücretsiz danışmanlık için bugün bize ulaşın.",
       ctaBtnText: "İletişime Geçin",

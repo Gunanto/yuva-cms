@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui";
-import { Sparkles, LayoutGrid, FileText, Megaphone } from "lucide-react";
+import { Sparkles, LayoutGrid, User, HelpCircle } from "lucide-react";
 
 const sections = [
   {
@@ -10,8 +10,14 @@ const sections = [
     icon: Sparkles,
   },
   {
+    title: "Hakkımızda Bölümü",
+    description: "Hakkımızda içeriği, görsel ve buton ayarları",
+    href: "/admin/settings/homepage/about",
+    icon: User,
+  },
+  {
     title: "Bölüm Ayarları",
-    description: "Hizmetler, Blog ve CTA bölümlerini yapılandırın",
+    description: "Hizmetler, Blog, SSS ve CTA bölümlerini yapılandırın",
     href: "/admin/settings/homepage/sections",
     icon: LayoutGrid,
   },

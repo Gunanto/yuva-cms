@@ -97,6 +97,16 @@ model NavItem {
   updatedAt    DateTime    @updatedAt
 }
 
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String   @db.Text
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model SiteSettings {
   id              String  @id @default(cuid())
   siteName        String  @default("My Website")
@@ -152,6 +162,20 @@ model SiteSettings {
   blogLimit            Int      @default(3)
   blogViewAllText      String?  @default("View All Posts")
   blogVisible          Boolean  @default(true)
+
+  // About Section
+  aboutTitle         String?  @default("Hakkımızda")
+  aboutContent       String?  @db.Text
+  aboutImage         String?
+  aboutBtnText       String?
+  aboutBtnLink       String?
+  aboutImagePosition String?  @default("right")
+  aboutVisible       Boolean  @default(true)
+
+  // FAQ Section
+  faqTitle    String?  @default("Sık Sorulan Sorular")
+  faqSubtitle String?
+  faqVisible  Boolean  @default(true)
 
   // CTA Section
   ctaTitle             String?

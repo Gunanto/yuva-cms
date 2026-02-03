@@ -109,12 +109,43 @@ export const homepageSectionsSchema = z.object({
   blogLimit: z.number().min(1).max(12),
   blogViewAllText: z.string().optional(),
   blogVisible: z.boolean(),
+  // FAQ Section
+  faqTitle: z.string().optional(),
+  faqSubtitle: z.string().optional(),
+  faqVisible: z.boolean(),
   // CTA Section
   ctaTitle: z.string().optional(),
   ctaSubtitle: z.string().optional(),
   ctaBtnText: z.string().optional(),
   ctaBtnLink: z.string().optional(),
   ctaVisible: z.boolean(),
+});
+
+// About Section schema
+export const aboutSettingsSchema = z.object({
+  aboutTitle: z.string().optional(),
+  aboutContent: z.string().optional(),
+  aboutImage: z.string().optional(),
+  aboutBtnText: z.string().optional(),
+  aboutBtnLink: z.string().optional(),
+  aboutImagePosition: z.enum(["left", "right"]).optional(),
+  aboutVisible: z.boolean(),
+});
+
+// FAQ schema
+export const faqSchema = z.object({
+  question: z.string().min(1, "Soru gerekli"),
+  answer: z.string().min(1, "Cevap gerekli"),
+  order: z.number(),
+  published: z.boolean(),
+});
+
+// FAQ reorder schema
+export const faqReorderSchema = z.object({
+  items: z.array(z.object({
+    id: z.string(),
+    order: z.number(),
+  })),
 });
 
 // Combined settings schema (for API)
@@ -124,6 +155,7 @@ export const settingsSchema = z.object({
   ...contactSettingsSchema.shape,
   ...socialSettingsSchema.shape,
   ...heroSettingsSchema.shape,
+  ...aboutSettingsSchema.shape,
   ...homepageSectionsSchema.shape,
 });
 
@@ -155,6 +187,8 @@ export type ContactSettingsFormData = z.infer<typeof contactSettingsSchema>;
 export type SocialSettingsFormData = z.infer<typeof socialSettingsSchema>;
 export type HeroSettingsFormData = z.infer<typeof heroSettingsSchema>;
 export type HomepageSectionsFormData = z.infer<typeof homepageSectionsSchema>;
+export type AboutSettingsFormData = z.infer<typeof aboutSettingsSchema>;
+export type FAQFormData = z.infer<typeof faqSchema>;
 export type SettingsFormData = z.infer<typeof settingsSchema>;
 export type NavItemFormData = z.infer<typeof navItemSchema>;
 export type NavItemType = z.infer<typeof navItemTypeEnum>;

@@ -17,6 +17,10 @@ export default async function HomepageSectionsPage() {
     blogLimit: settings?.blogLimit ?? 3,
     blogViewAllText: settings?.blogViewAllText || "View All Posts",
     blogVisible: settings?.blogVisible ?? true,
+    // FAQ Section
+    faqTitle: settings?.faqTitle || "Sık Sorulan Sorular",
+    faqSubtitle: settings?.faqSubtitle || "",
+    faqVisible: settings?.faqVisible ?? true,
     // CTA Section
     ctaTitle: settings?.ctaTitle || "",
     ctaSubtitle: settings?.ctaSubtitle || "",

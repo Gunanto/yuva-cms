@@ -18,6 +18,7 @@ import {
   X,
   Navigation,
   Home,
+  HelpCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "next-auth/react";
@@ -26,6 +27,7 @@ const navigation = [
   { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { name: "Blog Yazıları", href: "/admin/posts", icon: FileText },
   { name: "Sayfalar", href: "/admin/pages", icon: Stethoscope },
+  { name: "SSS", href: "/admin/faqs", icon: HelpCircle },
 ];
 
 const settingsSubMenu = [

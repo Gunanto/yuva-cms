@@ -28,6 +28,7 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
 
   const pagesVisible = watch("pagesVisible");
   const blogVisible = watch("blogVisible");
+  const faqVisible = watch("faqVisible");
   const ctaVisible = watch("ctaVisible");
 
   const onSubmit = async (data: HomepageSectionsFormData) => {
@@ -159,6 +160,40 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
               id="blogViewAllText"
               {...register("blogViewAllText")}
               placeholder="Tüm Yazıları Gör"
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* FAQ Section */}
+      <Card>
+        <CardContent className="pt-6 space-y-4">
+          <div className="flex items-center justify-between pb-4 border-b">
+            <div>
+              <h3 className="font-medium text-gray-900">SSS Bölümü</h3>
+              <p className="text-sm text-gray-500">Sık sorulan sorular bölümünü göster</p>
+            </div>
+            <Switch
+              checked={faqVisible}
+              onChange={(e) => setValue("faqVisible", e.target.checked)}
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="faqTitle">Başlık</Label>
+            <Input
+              id="faqTitle"
+              {...register("faqTitle")}
+              placeholder="Sık Sorulan Sorular"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="faqSubtitle">Alt Başlık</Label>
+            <Input
+              id="faqSubtitle"
+              {...register("faqSubtitle")}
+              placeholder="Merak edilenler"
             />
           </div>
         </CardContent>
