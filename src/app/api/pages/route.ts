@@ -6,6 +6,7 @@ import { pageSchema } from "@/lib/validations";
 export async function GET() {
   try {
     const pages = await db.page.findMany({
+      where: { deletedAt: null },
       select: {
         id: true,
         title: true,

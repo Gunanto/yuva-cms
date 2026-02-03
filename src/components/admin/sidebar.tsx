@@ -6,10 +6,8 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   FileText,
-  Stethoscope,
-  Settings,
+  FileStack,
   LogOut,
-  ChevronDown,
   Globe,
   Palette,
   Phone,
@@ -19,126 +17,145 @@ import {
   Navigation,
   Home,
   HelpCircle,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
-const navigation = [
-  { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+const contentMenu = [
   { name: "Blog Yazıları", href: "/admin/posts", icon: FileText },
-  { name: "Sayfalar", href: "/admin/pages", icon: Stethoscope },
+  { name: "Sayfalar", href: "/admin/pages", icon: FileStack },
   { name: "SSS", href: "/admin/faqs", icon: HelpCircle },
 ];
 
-const settingsSubMenu = [
-  { name: "Genel", href: "/admin/settings/general", icon: Globe },
+const appearanceMenu = [
+  { name: "Ana Sayfa", href: "/admin/settings/homepage", icon: Home },
+  { name: "Navigasyon", href: "/admin/settings/navigation", icon: Navigation },
   { name: "Marka", href: "/admin/settings/branding", icon: Palette },
+];
+
+const settingsMenu = [
+  { name: "Genel", href: "/admin/settings/general", icon: Globe },
   { name: "İletişim", href: "/admin/settings/contact", icon: Phone },
   { name: "Sosyal Medya", href: "/admin/settings/social", icon: Share2 },
-  { name: "Navigasyon", href: "/admin/settings/navigation", icon: Navigation },
-  { name: "Ana Sayfa", href: "/admin/settings/homepage", icon: Home },
+];
+
+const managementMenu = [
+  { name: "Kullanıcılar", href: "/admin/users", icon: Users },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const [settingsOpen, setSettingsOpen] = useState(pathname.startsWith("/admin/settings"));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { data: session } = useSession();
 
-  const isSettingsActive = pathname.startsWith("/admin/settings");
+  const userRole = session?.user?.role;
+  const canManageUsers = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
+
+  const NavLink = ({ item }: { item: { name: string; href: string; icon: React.ElementType } }) => {
+    const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+    return (
+      <Link
+        href={item.href}
+        onClick={() => setMobileMenuOpen(false)}
+        className={cn(
+          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
+          isActive
+            ? "bg-brand-accent text-white shadow-sm"
+            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+        )}
+      >
+        <item.icon className="h-5 w-5" />
+        {item.name}
+      </Link>
+    );
+  };
+
+  const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+    <div className="px-3 py-2 mt-6 first:mt-0">
+      <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        {children}
+      </span>
+    </div>
+  );
 
   const SidebarContent = () => (
     <>
+      {/* Header */}
       <div className="flex h-16 items-center justify-between border-b border-gray-200 px-4 lg:px-6">
-        <Link href="/admin/dashboard" className="text-xl font-bold text-gray-900">
-          Admin Panel
+        <Link href="/admin/dashboard" className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
+            <span className="text-white font-bold text-sm">A</span>
+          </div>
+          <span className="text-lg font-bold text-gray-900">Admin</span>
         </Link>
         <button
-          className="lg:hidden p-2 text-gray-500 hover:text-gray-700"
+          className="lg:hidden p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
           onClick={() => setMobileMenuOpen(false)}
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto">
-        {navigation.map((item) => {
-          const isActive = pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-brand-primary text-brand-accent"
-                  : "text-gray-700 hover:bg-gray-100"
-              )}
-            >
-              <item.icon className="h-5 w-5" />
-              {item.name}
-            </Link>
-          );
-        })}
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-4 overflow-y-auto">
+        {/* Dashboard */}
+        <Link
+          href="/admin/dashboard"
+          onClick={() => setMobileMenuOpen(false)}
+          className={cn(
+            "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
+            pathname === "/admin/dashboard"
+              ? "bg-brand-accent text-white shadow-sm"
+              : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+          )}
+        >
+          <LayoutDashboard className="h-5 w-5" />
+          Dashboard
+        </Link>
 
-        {/* Settings Dropdown */}
-        <div>
-          <button
-            onClick={() => setSettingsOpen(!settingsOpen)}
-            className={cn(
-              "flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              isSettingsActive
-                ? "bg-brand-primary text-brand-accent"
-                : "text-gray-700 hover:bg-gray-100"
-            )}
-          >
-            <span className="flex items-center gap-3">
-              <Settings className="h-5 w-5" />
-              Ayarlar
-            </span>
-            <ChevronDown
-              className={cn(
-                "h-4 w-4 transition-transform",
-                settingsOpen && "rotate-180"
-              )}
-            />
-          </button>
-
-          <div
-            className={cn(
-              "overflow-hidden transition-all duration-200",
-              settingsOpen ? "max-h-96 mt-1" : "max-h-0"
-            )}
-          >
-            <div className="ml-4 space-y-1 border-l border-gray-200 pl-3">
-              {settingsSubMenu.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                      isActive
-                        ? "bg-brand-primary text-brand-accent"
-                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                    )}
-                  >
-                    <item.icon className="h-4 w-4" />
-                    {item.name}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+        {/* Content Section */}
+        <SectionLabel>İçerik</SectionLabel>
+        <div className="space-y-1">
+          {contentMenu.map((item) => (
+            <NavLink key={item.name} item={item} />
+          ))}
         </div>
+
+        {/* Appearance Section */}
+        <SectionLabel>Görünüm</SectionLabel>
+        <div className="space-y-1">
+          {appearanceMenu.map((item) => (
+            <NavLink key={item.name} item={item} />
+          ))}
+        </div>
+
+        {/* Settings Section */}
+        <SectionLabel>Ayarlar</SectionLabel>
+        <div className="space-y-1">
+          {settingsMenu.map((item) => (
+            <NavLink key={item.name} item={item} />
+          ))}
+        </div>
+
+        {/* Management Section - Only for SUPER_ADMIN and ADMIN */}
+        {canManageUsers && (
+          <>
+            <SectionLabel>Yönetim</SectionLabel>
+            <div className="space-y-1">
+              {managementMenu.map((item) => (
+                <NavLink key={item.name} item={item} />
+              ))}
+            </div>
+          </>
+        )}
       </nav>
 
+      {/* Footer */}
       <div className="border-t border-gray-200 p-3">
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-all duration-200 hover:bg-red-50 hover:text-red-600"
         >
           <LogOut className="h-5 w-5" />
           Çıkış Yap
@@ -151,11 +168,14 @@ export function AdminSidebar() {
     <>
       {/* Mobile Menu Button */}
       <div className="fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 lg:hidden">
-        <Link href="/admin/dashboard" className="text-xl font-bold text-gray-900">
-          Admin Panel
+        <Link href="/admin/dashboard" className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
+            <span className="text-white font-bold text-sm">A</span>
+          </div>
+          <span className="text-lg font-bold text-gray-900">Admin</span>
         </Link>
         <button
-          className="p-2 text-gray-500 hover:text-gray-700"
+          className="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
           onClick={() => setMobileMenuOpen(true)}
         >
           <Menu className="h-6 w-6" />
@@ -165,7 +185,7 @@ export function AdminSidebar() {
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
@@ -173,7 +193,7 @@ export function AdminSidebar() {
       {/* Mobile Sidebar */}
       <aside
         className={cn(
-          "fixed left-0 top-0 z-50 h-screen w-64 border-r border-gray-200 bg-white transform transition-transform duration-300 lg:hidden",
+          "fixed left-0 top-0 z-50 h-screen w-72 bg-white shadow-xl transform transition-transform duration-300 ease-out lg:hidden",
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

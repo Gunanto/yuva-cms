@@ -14,8 +14,15 @@ export default async function SocialSettingsPage() {
   };
 
   return (
-    <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Sosyal Medya</h1>
+    <div className="space-y-8">
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Sosyal Medya</h1>
+        <p className="mt-1 text-sm text-gray-500">
+          Sosyal medya hesaplarınızı bağlayın ve yönetin
+        </p>
+      </div>
+
       <SocialSettingsForm initialData={initialData} />
     </div>
   );

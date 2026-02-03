@@ -10,9 +10,9 @@ export default async function EditPagePage({ params }: EditPageProps) {
   const { id } = await params;
 
   const [page, parentPages] = await Promise.all([
-    db.page.findUnique({ where: { id } }),
+    db.page.findFirst({ where: { id, deletedAt: null } }),
     db.page.findMany({
-      where: { parentId: null },
+      where: { parentId: null, deletedAt: null },
       select: { id: true, title: true },
       orderBy: { order: "asc" },
     }),

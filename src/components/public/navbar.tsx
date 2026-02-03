@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -48,6 +48,29 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu on resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const renderDesktopItem = (item: NavItem) => {
     // PAGE type with children = dropdown
     if (item.type === "PAGE" && item.page) {
@@ -57,45 +80,56 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         return (
           <div
             key={item.id}
-            className="relative"
+            className="relative group"
             onMouseEnter={() => setOpenDropdown(item.id)}
             onMouseLeave={() => setOpenDropdown(null)}
           >
             <button
               className={cn(
-                "flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
+                "relative flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium transition-all duration-300",
                 openDropdown === item.id
-                  ? "text-brand-accent bg-brand-primary/50"
-                  : "text-gray-700 hover:text-brand-accent hover:bg-gray-50"
+                  ? "text-brand-accent"
+                  : "text-gray-600 hover:text-gray-900",
               )}
             >
               {item.title}
               <ChevronDown
                 className={cn(
-                  "h-4 w-4 transition-transform duration-200",
-                  openDropdown === item.id && "rotate-180"
+                  "h-4 w-4 transition-transform duration-300",
+                  openDropdown === item.id && "rotate-180",
+                )}
+              />
+              {/* Hover indicator */}
+              <span
+                className={cn(
+                  "absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300",
+                  openDropdown === item.id
+                    ? "opacity-100 scale-x-100"
+                    : "opacity-0 scale-x-0",
                 )}
               />
             </button>
 
             <div
               className={cn(
-                "absolute left-0 top-full pt-3 transition-all duration-200",
+                "absolute left-1/2 -translate-x-1/2 top-full pt-3 transition-all duration-300",
                 openDropdown === item.id
                   ? "opacity-100 visible translate-y-0"
-                  : "opacity-0 invisible -translate-y-2"
+                  : "opacity-0 invisible -translate-y-2 pointer-events-none",
               )}
             >
-              <div className="w-56 rounded-2xl border border-gray-100 bg-white/95 backdrop-blur-lg py-2 shadow-soft-lg">
-                {item.page.children!.map((child) => (
-                  <Link
-                    key={child.id}
-                    href={`/${item.page!.slug}/${child.slug}`}
-                    className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-accent hover:bg-brand-primary/20 transition-colors"
-                  >
-                    {child.title}
-                  </Link>
-                ))}
+              <div className="relative min-w-[220px] rounded-xl bg-white py-2 shadow-xl shadow-black/10 ring-1 ring-black/5">
+                <div className="relative">
+                  {item.page.children!.map((child) => (
+                    <Link
+                      key={child.id}
+                      href={`/${item.page!.slug}/${child.slug}`}
+                      className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-accent hover:bg-gray-50 transition-colors duration-200"
+                    >
+                      {child.title}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -107,9 +141,10 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         <Link
           key={item.id}
           href={`/${item.page.slug}`}
-          className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-lg transition-all duration-200"
+          className="group relative px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
         >
           {item.title}
+          <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100" />
         </Link>
       );
     }
@@ -122,9 +157,11 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           href={item.href}
           target={item.openInNewTab ? "_blank" : undefined}
           rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-          className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-lg transition-all duration-200"
+          className="group relative flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
         >
           {item.title}
+          <ExternalLink className="h-3.5 w-3.5 opacity-40 group-hover:opacity-70 transition-opacity" />
+          <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100" />
         </a>
       );
     }
@@ -134,9 +171,10 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
       <Link
         key={item.id}
         href={item.href || "/"}
-        className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50 rounded-lg transition-all duration-200"
+        className="group relative px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
       >
         {item.title}
+        <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100" />
       </Link>
     );
   };
@@ -151,33 +189,33 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           <div key={item.id}>
             <button
               className={cn(
-                "flex w-full items-center justify-between px-4 py-3 text-base font-medium rounded-xl transition-all duration-200",
-                openDropdown === item.id
-                  ? "text-brand-accent bg-brand-primary/50"
-                  : "text-gray-700 hover:bg-gray-50"
+                "flex w-full items-center justify-between px-6 py-4 text-lg font-medium transition-all duration-300",
+                openDropdown === item.id ? "text-brand-accent" : "text-gray-800",
               )}
-              onClick={() => setOpenDropdown(openDropdown === item.id ? null : item.id)}
+              onClick={() =>
+                setOpenDropdown(openDropdown === item.id ? null : item.id)
+              }
             >
               {item.title}
               <ChevronDown
                 className={cn(
-                  "h-5 w-5 transition-transform duration-200",
-                  openDropdown === item.id && "rotate-180"
+                  "h-5 w-5 transition-transform duration-300",
+                  openDropdown === item.id && "rotate-180",
                 )}
               />
             </button>
             <div
               className={cn(
-                "overflow-hidden transition-all duration-300",
-                openDropdown === item.id ? "max-h-96" : "max-h-0"
+                "overflow-hidden transition-all duration-300 ease-in-out bg-gray-50",
+                openDropdown === item.id ? "max-h-96" : "max-h-0",
               )}
             >
-              <div className="pl-4 mt-1 space-y-1">
+              <div className="py-2">
                 {item.page.children!.map((child) => (
                   <Link
                     key={child.id}
                     href={`/${item.page!.slug}/${child.slug}`}
-                    className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-accent rounded-lg hover:bg-brand-primary/20"
+                    className="block px-8 py-3 text-base text-gray-600 hover:text-brand-accent transition-colors duration-200"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {child.title}
@@ -194,7 +232,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         <Link
           key={item.id}
           href={`/${item.page.slug}`}
-          className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors"
+          className="block px-6 py-4 text-lg font-medium text-gray-800 hover:text-brand-accent transition-colors duration-200"
           onClick={() => setMobileMenuOpen(false)}
         >
           {item.title}
@@ -210,10 +248,11 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           href={item.href}
           target={item.openInNewTab ? "_blank" : undefined}
           rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-          className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors"
+          className="flex items-center gap-2 px-6 py-4 text-lg font-medium text-gray-800 hover:text-brand-accent transition-colors duration-200"
           onClick={() => setMobileMenuOpen(false)}
         >
           {item.title}
+          <ExternalLink className="h-4 w-4 opacity-50" />
         </a>
       );
     }
@@ -223,7 +262,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
       <Link
         key={item.id}
         href={item.href || "/"}
-        className="block px-4 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition-colors"
+        className="block px-6 py-4 text-lg font-medium text-gray-800 hover:text-brand-accent transition-colors duration-200"
         onClick={() => setMobileMenuOpen(false)}
       >
         {item.title}
@@ -233,104 +272,151 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
 
   // Find CTA button (contact page)
   const ctaItem = items.find(
-    (item) => item.type === "INTERNAL" && (item.href === "/contact" || item.href === "/iletisim")
+    (item) =>
+      item.type === "INTERNAL" &&
+      (item.href === "/contact" || item.href === "/iletisim"),
   );
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-white/80 backdrop-blur-lg border-b border-gray-100 shadow-soft"
-          : "bg-white/50 backdrop-blur-sm border-b border-transparent"
-      )}
-    >
-      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-18 items-center justify-between py-3">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-3 group">
-              {logo ? (
-                <Image
-                  src={logo}
-                  alt={siteName}
-                  width={44}
-                  height={44}
-                  className="h-11 w-auto object-contain transition-transform group-hover:scale-105"
-                />
-              ) : (
-                <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center shadow-soft transition-transform group-hover:scale-105">
-                  <span className="text-white font-bold text-lg">
-                    {siteName.charAt(0)}
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full transition-all duration-300",
+          scrolled
+            ? "bg-white/95 backdrop-blur-md shadow-sm"
+            : "bg-white",
+        )}
+      >
+        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between">
+            {/* Logo */}
+            <div className="flex-shrink-0">
+              <Link href="/" className="flex items-center gap-3 group">
+                {logo ? (
+                  <Image
+                    src={logo}
+                    alt={siteName}
+                    width={48}
+                    height={48}
+                    className="h-12 w-auto object-contain"
+                  />
+                ) : (
+                  <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">
+                      {siteName.charAt(0)}
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-col">
+                  <span className="text-xl font-bold text-gray-900">
+                    {siteName}
+                  </span>
+                  <span className="text-xs text-gray-400 font-medium">
+                    Dermatoloji Uzmanı
                   </span>
                 </div>
-              )}
-              <span className="text-xl font-bold text-gray-900 group-hover:text-brand-accent transition-colors">
-                {siteName}
-              </span>
-            </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-1">
-            {items.map(renderDesktopItem)}
-          </div>
-
-          {/* CTA Button */}
-          {ctaItem && (
-            <div className="hidden md:block">
-              <Link
-                href={ctaItem.href || "/contact"}
-                className="btn-modern inline-flex items-center justify-center rounded-xl bg-brand-accent px-6 py-2.5 text-sm font-semibold text-white shadow-soft hover:shadow-glow hover:scale-105 transition-all duration-300"
-              >
-                İletişim
               </Link>
             </div>
-          )}
 
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className={cn(
-              "md:hidden p-2.5 rounded-xl transition-all duration-200",
-              mobileMenuOpen
-                ? "bg-brand-primary text-brand-accent"
-                : "text-gray-700 hover:bg-gray-100"
-            )}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
-        </div>
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex md:items-center">
+              {items.map(renderDesktopItem)}
+            </div>
 
-        {/* Mobile Navigation */}
+            {/* CTA Button */}
+            {ctaItem && (
+              <div className="hidden md:block">
+                <Link
+                  href={ctaItem.href || "/contact"}
+                  className="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-accent/90 hover:shadow-lg hover:shadow-brand-accent/25"
+                >
+                  İletişim
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile menu button */}
+            <button
+              type="button"
+              className={cn(
+                "md:hidden relative z-50 p-2.5 rounded-lg transition-colors duration-300",
+                mobileMenuOpen
+                  ? "text-white"
+                  : "text-gray-700 hover:bg-gray-100",
+              )}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile Navigation - Fixed Overlay */}
+      <div
+        className={cn(
+          "fixed inset-0 z-40 md:hidden transition-all duration-300",
+          mobileMenuOpen
+            ? "opacity-100 visible"
+            : "opacity-0 invisible pointer-events-none",
+        )}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+
+        {/* Menu Panel */}
         <div
           className={cn(
-            "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
-            mobileMenuOpen ? "max-h-screen pb-6" : "max-h-0"
+            "absolute top-0 right-0 h-full w-full max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out",
+            mobileMenuOpen ? "translate-x-0" : "translate-x-full",
           )}
         >
-          <div className="space-y-1 pt-2 pb-4">
-            {items.map(renderMobileItem)}
+          {/* Menu Header */}
+          <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+            <span className="text-lg font-semibold text-gray-900">Menü</span>
           </div>
 
+          {/* Menu Items */}
+          <div className="overflow-y-auto h-[calc(100%-140px)]">
+            <div className="py-2 divide-y divide-gray-100">
+              {items.map(renderMobileItem)}
+            </div>
+          </div>
+
+          {/* Mobile CTA */}
           {ctaItem && (
-            <div className="px-2">
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-100">
               <Link
                 href={ctaItem.href || "/contact"}
-                className="block w-full text-center rounded-xl bg-brand-accent px-6 py-3.5 text-base font-semibold text-white shadow-soft hover:shadow-glow transition-all duration-300"
+                className="flex items-center justify-center gap-2 w-full rounded-full bg-brand-accent px-6 py-4 text-base font-semibold text-white transition-all duration-300 active:scale-95"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 İletişim
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
               </Link>
             </div>
           )}
         </div>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }

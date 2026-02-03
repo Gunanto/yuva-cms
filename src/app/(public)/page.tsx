@@ -7,11 +7,11 @@ export default async function HomePage() {
   const [settings, pages, posts, faqs] = await Promise.all([
     db.siteSettings.findFirst(),
     db.page.findMany({
-      where: { published: true, parentId: null },
+      where: { published: true, parentId: null, deletedAt: null },
       orderBy: { order: "asc" },
     }),
     db.post.findMany({
-      where: { published: true },
+      where: { published: true, deletedAt: null },
       orderBy: { publishedAt: "desc" },
     }),
     db.fAQ.findMany({
@@ -95,40 +95,57 @@ export default async function HomePage() {
     <div className="overflow-hidden">
       {/* Hero Section */}
       {heroVisible && (
-        <section className="relative min-h-[85vh] flex items-center bg-gradient-to-br from-brand-primary via-brand-primary/20 to-brand-secondary/40 py-24 overflow-hidden">
+        <section className="relative min-h-[85vh] flex items-center bg-gradient-to-br from-brand-primary via-brand-primary/50 to-brand-secondary/70 py-24 overflow-hidden">
           {/* Decorative blobs */}
-          <div className="decoration-blob w-96 h-96 bg-brand-accent/40 -top-48 -right-48 animate-float" />
+          <div className="decoration-blob w-96 h-96 bg-brand-accent/60 -top-48 -right-48 animate-float" />
           <div
-            className="decoration-blob w-72 h-72 bg-brand-secondary/50 bottom-20 -left-36 animate-float"
+            className="decoration-blob w-72 h-72 bg-brand-secondary/70 bottom-20 -left-36 animate-float"
             style={{ animationDelay: "1s" }}
           />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl lg:text-7xl animate-fade-in-up">
-                {renderHeroTitle()}
-              </h1>
-              {heroSubtitle && (
-                <p className="mx-auto mt-8 max-w-2xl text-lg sm:text-xl text-gray-600 leading-relaxed animate-fade-in-up animate-delay-200">
-                  {heroSubtitle}
-                </p>
-              )}
-              <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animate-delay-400">
-                <Link
-                  href={heroPrimaryBtnLink}
-                  className="btn-modern rounded-xl bg-brand-accent px-8 py-4 text-base font-semibold text-white shadow-soft hover:shadow-glow hover:scale-105 transition-all duration-300"
-                >
-                  {heroPrimaryBtnText}
-                </Link>
-                <Link
-                  href={heroSecondaryBtnLink}
-                  className="group rounded-xl border-2 border-gray-200 bg-white/80 backdrop-blur-sm px-8 py-4 text-base font-semibold text-gray-700 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
-                >
-                  {heroSecondaryBtnText}
-                  <span className="inline-block ml-2 transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
+            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+              {/* Text Content */}
+              <div className="flex-1 text-center lg:text-left">
+                <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl animate-fade-in-up">
+                  {renderHeroTitle()}
+                </h1>
+                {heroSubtitle && (
+                  <p className="mt-8 max-w-2xl text-lg sm:text-xl text-gray-600 leading-relaxed animate-fade-in-up animate-delay-200">
+                    {heroSubtitle}
+                  </p>
+                )}
+                <div className="mt-12 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 animate-fade-in-up animate-delay-400">
+                  <Link
+                    href={heroPrimaryBtnLink}
+                    className="btn-modern rounded-xl bg-brand-accent px-8 py-4 text-base font-semibold text-white shadow-soft hover:shadow-glow hover:scale-105 transition-all duration-300"
+                  >
+                    {heroPrimaryBtnText}
+                  </Link>
+                  <Link
+                    href={heroSecondaryBtnLink}
+                    className="group rounded-xl border-2 border-gray-200 bg-white/80 backdrop-blur-sm px-8 py-4 text-base font-semibold text-gray-700 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
+                  >
+                    {heroSecondaryBtnText}
+                    <span className="inline-block ml-2 transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Hero Image */}
+              <div className="flex-1 animate-fade-in-up animate-delay-200">
+                <div className="relative">
+                  {/* Decorative frame */}
+                  <div className="absolute -inset-4 bg-gradient-to-br from-brand-accent/30 to-brand-secondary/40 rounded-3xl transform rotate-3" />
+                  <div className="absolute -inset-4 bg-gradient-to-tr from-brand-primary/40 to-transparent rounded-3xl transform -rotate-3" />
+                  <img
+                    src="https://www.drozlemtekin.com/wp-content/uploads/2024/02/dr-ozlem-tekin-hakkimda-anasayfa.webp"
+                    alt="Hero"
+                    className="relative w-full max-w-lg mx-auto rounded-2xl shadow-soft-xl object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>

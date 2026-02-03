@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const posts = await db.post.findMany({
-    where: { published: true },
+    where: { published: true, deletedAt: null },
     orderBy: { publishedAt: "desc" },
     include: {
       author: {

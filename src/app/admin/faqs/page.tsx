@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { Button, Card } from "@/components/ui";
-import { Plus } from "lucide-react";
+import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { Plus, HelpCircle, Eye, EyeOff, GripVertical } from "lucide-react";
 import { FAQListManager } from "@/components/admin/faq-list-manager";
 
 export default async function FAQsPage() {
@@ -9,10 +9,19 @@ export default async function FAQsPage() {
     orderBy: { order: "asc" },
   });
 
+  const publishedCount = faqs.filter((f) => f.published).length;
+  const draftCount = faqs.filter((f) => !f.published).length;
+
   return (
-    <div>
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Sık Sorulan Sorular</h1>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Sık Sorulan Sorular</h1>
+          <p className="mt-1 text-sm text-gray-500">
+            SSS içeriklerinizi yönetin ve sıralayın
+          </p>
+        </div>
         <Link href="/admin/faqs/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
@@ -21,16 +30,77 @@ export default async function FAQsPage() {
         </Link>
       </div>
 
-      {faqs.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="text-gray-500">Henüz soru bulunmuyor.</p>
-          <Link href="/admin/faqs/new" className="mt-4 inline-block">
-            <Button variant="outline">İlk soruyu ekleyin</Button>
-          </Link>
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-amber-100">
+                <HelpCircle className="h-6 w-6 text-amber-600" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{faqs.length}</p>
+                <p className="text-sm text-gray-500">Toplam Soru</p>
+              </div>
+            </div>
+          </CardContent>
         </Card>
-      ) : (
-        <FAQListManager initialFaqs={faqs} />
-      )}
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-green-100">
+                <Eye className="h-6 w-6 text-green-600" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{publishedCount}</p>
+                <p className="text-sm text-gray-500">Yayında</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-gray-100">
+                <EyeOff className="h-6 w-6 text-gray-600" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{draftCount}</p>
+                <p className="text-sm text-gray-500">Taslak</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* FAQ List */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <HelpCircle className="h-5 w-5" />
+            Tüm Sorular
+          </CardTitle>
+          {faqs.length > 0 && (
+            <p className="text-sm text-gray-500 mt-1">
+              <GripVertical className="h-4 w-4 inline mr-1" />
+              Sıralamayı değiştirmek için sürükleyip bırakın
+            </p>
+          )}
+        </CardHeader>
+        <CardContent>
+          {faqs.length === 0 ? (
+            <div className="text-center py-12">
+              <HelpCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500 mb-4">Henüz soru bulunmuyor.</p>
+              <Link href="/admin/faqs/new">
+                <Button variant="outline">İlk soruyu ekleyin</Button>
+              </Link>
+            </div>
+          ) : (
+            <FAQListManager initialFaqs={faqs} />
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

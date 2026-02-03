@@ -16,8 +16,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           return null;
         }
 
-        const user = await db.user.findUnique({
-          where: { email: credentials.email as string },
+        const user = await db.user.findFirst({
+          where: {
+            email: credentials.email as string,
+            deletedAt: null,
+          },
         });
 
         if (!user) {

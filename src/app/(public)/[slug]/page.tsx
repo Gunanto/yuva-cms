@@ -14,8 +14,8 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const page = await db.page.findUnique({
-    where: { slug, published: true },
+  const page = await db.page.findFirst({
+    where: { slug, published: true, deletedAt: null },
   });
 
   if (!page) {
@@ -37,11 +37,11 @@ export async function generateMetadata({
 export default async function DynamicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const page = await db.page.findUnique({
-    where: { slug, published: true },
+  const page = await db.page.findFirst({
+    where: { slug, published: true, deletedAt: null },
     include: {
       children: {
-        where: { published: true },
+        where: { published: true, deletedAt: null },
         orderBy: { order: "asc" },
       },
     },

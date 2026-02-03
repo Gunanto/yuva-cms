@@ -9,7 +9,7 @@ interface EditPostPageProps {
 export default async function EditPostPage({ params }: EditPostPageProps) {
   const { id } = await params;
 
-  const post = await db.post.findUnique({ where: { id } });
+  const post = await db.post.findFirst({ where: { id, deletedAt: null } });
 
   if (!post) {
     notFound();

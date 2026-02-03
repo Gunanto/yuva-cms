@@ -9,8 +9,8 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const page = await db.page.findUnique({
-      where: { id },
+    const page = await db.page.findFirst({
+      where: { id, deletedAt: null },
       include: { navItem: true },
     });
 
@@ -40,8 +40,8 @@ export async function PUT(
     const validatedData = pageSchema.parse(body);
 
     // Get existing page with navItem
-    const existingPage = await db.page.findUnique({
-      where: { id },
+    const existingPage = await db.page.findFirst({
+      where: { id, deletedAt: null },
       include: { navItem: true },
     });
 
@@ -121,8 +121,11 @@ export async function DELETE(
     // Delete NavItem first if exists (cascade doesn't work with SetNull)
     await db.navItem.deleteMany({ where: { pageId: id } });
 
-    // Delete the page
-    await db.page.delete({ where: { id } });
+    // Soft delete the page
+    await db.page.update({
+      where: { id },
+      data: { deletedAt: new Date() },
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

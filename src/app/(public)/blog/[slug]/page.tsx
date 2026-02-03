@@ -12,8 +12,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const post = await db.post.findUnique({
-    where: { slug, published: true },
+  const post = await db.post.findFirst({
+    where: { slug, published: true, deletedAt: null },
   });
 
   if (!post) {
@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const post = await db.post.findUnique({
-    where: { slug, published: true },
+  const post = await db.post.findFirst({
+    where: { slug, published: true, deletedAt: null },
     include: {
       author: {
         select: { name: true },
@@ -54,6 +54,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const relatedPosts = await db.post.findMany({
     where: {
       published: true,
+      deletedAt: null,
       id: { not: post.id },
     },
     orderBy: { publishedAt: "desc" },

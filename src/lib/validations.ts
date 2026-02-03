@@ -194,3 +194,26 @@ export type NavItemFormData = z.infer<typeof navItemSchema>;
 export type NavItemType = z.infer<typeof navItemTypeEnum>;
 
 export type WorkingHours = z.infer<typeof contactSettingsSchema>["workingHours"];
+
+// User schemas
+export const roleEnum = z.enum(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
+
+export const userSchema = z.object({
+  email: z.string().email("Geçerli e-posta adresi giriniz"),
+  name: z.string().min(1, "İsim gerekli"),
+  role: roleEnum,
+  password: z.string().min(6, "Şifre en az 6 karakter olmalı").optional(),
+});
+
+export const userCreateSchema = userSchema.extend({
+  password: z.string().min(6, "Şifre en az 6 karakter olmalı"),
+});
+
+export const userUpdateSchema = userSchema.partial().extend({
+  email: z.string().email("Geçerli e-posta adresi giriniz").optional(),
+});
+
+export type UserFormData = z.infer<typeof userSchema>;
+export type UserCreateFormData = z.infer<typeof userCreateSchema>;
+export type UserUpdateFormData = z.infer<typeof userUpdateSchema>;
+export type Role = z.infer<typeof roleEnum>;

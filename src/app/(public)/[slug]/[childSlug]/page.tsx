@@ -11,8 +11,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, childSlug } = await params;
 
-  const parent = await db.page.findUnique({
-    where: { slug, published: true },
+  const parent = await db.page.findFirst({
+    where: { slug, published: true, deletedAt: null },
   });
 
   if (!parent) {
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       slug: childSlug,
       parentId: parent.id,
       published: true,
+      deletedAt: null,
     },
   });
 
@@ -47,11 +48,11 @@ export default async function ChildPage({ params }: PageProps) {
   const { slug, childSlug } = await params;
 
   // First find the parent
-  const parent = await db.page.findUnique({
-    where: { slug, published: true },
+  const parent = await db.page.findFirst({
+    where: { slug, published: true, deletedAt: null },
     include: {
       children: {
-        where: { published: true },
+        where: { published: true, deletedAt: null },
         orderBy: { order: "asc" },
       },
     },
@@ -67,6 +68,7 @@ export default async function ChildPage({ params }: PageProps) {
       slug: childSlug,
       parentId: parent.id,
       published: true,
+      deletedAt: null,
     },
   });
 

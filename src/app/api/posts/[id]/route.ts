@@ -9,7 +9,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const post = await db.post.findUnique({ where: { id } });
+    const post = await db.post.findFirst({ where: { id, deletedAt: null } });
 
     if (!post) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
@@ -36,7 +36,7 @@ export async function PUT(
     const body = await request.json();
     const validatedData = postSchema.parse(body);
 
-    const existingPost = await db.post.findUnique({ where: { id } });
+    const existingPost = await db.post.findFirst({ where: { id, deletedAt: null } });
 
     const post = await db.post.update({
       where: { id },
@@ -66,7 +66,12 @@ export async function DELETE(
     }
 
     const { id } = await params;
-    await db.post.delete({ where: { id } });
+
+    // Soft delete
+    await db.post.update({
+      where: { id },
+      data: { deletedAt: new Date() },
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {
