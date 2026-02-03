@@ -14,13 +14,12 @@ interface UserFormProps {
     id?: string;
     email: string;
     name: string;
-    role: "SUPER_ADMIN" | "ADMIN" | "EDITOR";
+    role: "ADMIN" | "EDITOR";
   };
   isEditing?: boolean;
 }
 
 const roleLabels = {
-  SUPER_ADMIN: "Süper Admin",
   ADMIN: "Admin",
   EDITOR: "Editör",
 };
@@ -166,16 +165,14 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
             <select
               id="role"
               value={role}
-              onChange={(e) => setValue("role", e.target.value as "SUPER_ADMIN" | "ADMIN" | "EDITOR")}
+              onChange={(e) => setValue("role", e.target.value as "ADMIN" | "EDITOR")}
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm focus:border-brand-accent focus:outline-none focus:ring-1 focus:ring-brand-accent"
             >
               <option value="EDITOR">{roleLabels.EDITOR}</option>
               <option value="ADMIN">{roleLabels.ADMIN}</option>
-              <option value="SUPER_ADMIN">{roleLabels.SUPER_ADMIN}</option>
             </select>
             <p className="mt-1 text-xs text-gray-500">
-              {role === "SUPER_ADMIN" && "Tüm yetkilere sahip. Kullanıcı yönetimi yapabilir."}
-              {role === "ADMIN" && "İçerik ve ayarları yönetebilir. Kullanıcı ekleyemez."}
+              {role === "ADMIN" && "İçerik ve ayarları yönetebilir. Kullanıcıları görüntüleyebilir."}
               {role === "EDITOR" && "Sadece içerik oluşturabilir ve düzenleyebilir."}
             </p>
           </div>

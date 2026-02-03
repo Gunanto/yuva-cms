@@ -6,16 +6,16 @@ export default async function HomepageSectionsPage() {
 
   const initialData = {
     // Pages Section
-    pagesTitle: settings?.pagesTitle || "Our Services",
+    pagesTitle: settings?.pagesTitle || "Hizmetlerimiz",
     pagesSubtitle: settings?.pagesSubtitle || "",
     pagesLimit: settings?.pagesLimit ?? 6,
-    pagesReadMoreText: settings?.pagesReadMoreText || "Learn More",
+    pagesReadMoreText: settings?.pagesReadMoreText || "Detaylı Bilgi",
     pagesVisible: settings?.pagesVisible ?? true,
     // Blog Section
     blogTitle: settings?.blogTitle || "Blog",
     blogSubtitle: settings?.blogSubtitle || "",
     blogLimit: settings?.blogLimit ?? 3,
-    blogViewAllText: settings?.blogViewAllText || "View All Posts",
+    blogViewAllText: settings?.blogViewAllText || "Tüm Yazıları Gör",
     blogVisible: settings?.blogVisible ?? true,
     // FAQ Section
     faqTitle: settings?.faqTitle || "Sık Sorulan Sorular",
@@ -24,8 +24,8 @@ export default async function HomepageSectionsPage() {
     // CTA Section
     ctaTitle: settings?.ctaTitle || "",
     ctaSubtitle: settings?.ctaSubtitle || "",
-    ctaBtnText: settings?.ctaBtnText || "Contact Us",
-    ctaBtnLink: settings?.ctaBtnLink || "/contact",
+    ctaBtnText: settings?.ctaBtnText || "İletişime Geçin",
+    ctaBtnLink: settings?.ctaBtnLink || "/iletisim",
     ctaVisible: settings?.ctaVisible ?? true,
   };
 

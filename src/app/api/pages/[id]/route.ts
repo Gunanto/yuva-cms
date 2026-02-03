@@ -49,11 +49,15 @@ export async function PUT(
       return NextResponse.json({ error: "Page not found" }, { status: 404 });
     }
 
-    // Handle NavItem based on showInNav changes
+    // Handle NavItem based on showInNav and parentId changes
+    // Child pages should NOT have their own NavItem - they appear in parent's dropdown
     let navItemOperation = {};
 
-    if (validatedData.showInNav && !existingPage.navItem) {
-      // Create new NavItem
+    const isChildPage = !!validatedData.parentId;
+    const shouldHaveNavItem = validatedData.showInNav && !isChildPage;
+
+    if (shouldHaveNavItem && !existingPage.navItem) {
+      // Create new NavItem (only for top-level pages)
       const lastNavItem = await db.navItem.findFirst({
         orderBy: { order: "desc" },
       });
@@ -70,8 +74,8 @@ export async function PUT(
           },
         },
       };
-    } else if (!validatedData.showInNav && existingPage.navItem) {
-      // Delete existing NavItem (only if not protected)
+    } else if (!shouldHaveNavItem && existingPage.navItem) {
+      // Delete existing NavItem if page becomes child or showInNav is disabled (only if not protected)
       if (!existingPage.navItem.isProtected) {
         navItemOperation = {
           navItem: {
@@ -79,7 +83,7 @@ export async function PUT(
           },
         };
       }
-    } else if (validatedData.showInNav && existingPage.navItem) {
+    } else if (shouldHaveNavItem && existingPage.navItem) {
       // Update NavItem title if page title changed
       navItemOperation = {
         navItem: {

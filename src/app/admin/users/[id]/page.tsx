@@ -39,7 +39,7 @@ export default async function EditUserPage({ params }: EditUserPageProps) {
           id: user.id,
           email: user.email,
           name: user.name || "",
-          role: user.role as "SUPER_ADMIN" | "ADMIN" | "EDITOR",
+          role: user.role as "ADMIN" | "EDITOR",
         }}
         isEditing
       />

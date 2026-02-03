@@ -6,3 +6,4 @@ export * from "./label";
 export * from "./switch";
 export * from "./rich-text-editor";
 export * from "./select";
+export * from "./dynamic-icon";

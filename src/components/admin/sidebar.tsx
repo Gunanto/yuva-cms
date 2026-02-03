@@ -99,7 +99,7 @@ export function AdminSidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 overflow-y-auto">
-        {/* Dashboard */}
+        {/* Kontrol Paneli */}
         <Link
           href="/admin/dashboard"
           onClick={() => setMobileMenuOpen(false)}
@@ -111,7 +111,7 @@ export function AdminSidebar() {
           )}
         >
           <LayoutDashboard className="h-5 w-5" />
-          Dashboard
+          Kontrol Paneli
         </Link>
 
         {/* Content Section */}

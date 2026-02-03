@@ -5,6 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import TextAlign from "@tiptap/extension-text-align";
 import Link from "@tiptap/extension-link";
+import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
 import {
   Bold,
@@ -24,9 +25,46 @@ import {
   Undo,
   Redo,
   Code,
+  ImageIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useCallback } from "react";
+import { useCallback, ReactNode } from "react";
+
+// Move ToolbarButton outside the component to fix ESLint error
+interface ToolbarButtonProps {
+  onClick: () => void;
+  isActive?: boolean;
+  disabled?: boolean;
+  children: ReactNode;
+  title: string;
+}
+
+function ToolbarButton({
+  onClick,
+  isActive,
+  disabled,
+  children,
+  title,
+}: ToolbarButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      className={cn(
+        "p-2 rounded hover:bg-gray-200 transition-colors text-gray-700 disabled:opacity-50 disabled:cursor-not-allowed",
+        isActive && "bg-blue-100 text-blue-600"
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ToolbarDivider() {
+  return <div className="w-px h-6 bg-gray-300 mx-1" />;
+}
 
 interface RichTextEditorProps {
   content: string;
@@ -57,6 +95,13 @@ export function RichTextEditor({
         openOnClick: false,
         HTMLAttributes: {
           class: "text-blue-600 underline",
+        },
+      }),
+      Image.configure({
+        inline: false,
+        allowBase64: false,
+        HTMLAttributes: {
+          class: "max-w-full h-auto rounded-lg my-4",
         },
       }),
       Placeholder.configure({
@@ -91,39 +136,21 @@ export function RichTextEditor({
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
   }, [editor]);
 
+  const addImage = useCallback(() => {
+    if (!editor) return;
+
+    const url = window.prompt("Görsel URL'si girin:");
+
+    if (url) {
+      editor.chain().focus().setImage({ src: url }).run();
+    }
+  }, [editor]);
+
   if (!editor) {
     return (
       <div className="min-h-[400px] rounded-md border border-gray-300 bg-gray-50 animate-pulse" />
     );
   }
-
-  const ToolbarButton = ({
-    onClick,
-    isActive,
-    children,
-    title,
-  }: {
-    onClick: () => void;
-    isActive?: boolean;
-    children: React.ReactNode;
-    title: string;
-  }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      className={cn(
-        "p-2 rounded hover:bg-gray-200 transition-colors text-gray-700",
-        isActive && "bg-blue-100 text-blue-600"
-      )}
-    >
-      {children}
-    </button>
-  );
-
-  const ToolbarDivider = () => (
-    <div className="w-px h-6 bg-gray-300 mx-1" />
-  );
 
   return (
     <div
@@ -137,12 +164,14 @@ export function RichTextEditor({
         {/* Undo/Redo */}
         <ToolbarButton
           onClick={() => editor.chain().focus().undo().run()}
+          disabled={!editor.can().undo()}
           title="Geri Al"
         >
           <Undo className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().redo().run()}
+          disabled={!editor.can().redo()}
           title="İleri Al"
         >
           <Redo className="h-4 w-4" />
@@ -267,9 +296,20 @@ export function RichTextEditor({
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().unsetLink().run()}
+          disabled={!editor.isActive("link")}
           title="Link Kaldır"
         >
           <Unlink className="h-4 w-4" />
+        </ToolbarButton>
+
+        <ToolbarDivider />
+
+        {/* Image */}
+        <ToolbarButton
+          onClick={addImage}
+          title="Görsel Ekle"
+        >
+          <ImageIcon className="h-4 w-4" />
         </ToolbarButton>
       </div>
 

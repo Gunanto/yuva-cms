@@ -42,7 +42,7 @@ export default async function EditPagePage({ params }: EditPageProps) {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Edit Page</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Sayfayı Düzenle</h1>
       <PageForm
         initialData={initialData}
         isEditing={true}

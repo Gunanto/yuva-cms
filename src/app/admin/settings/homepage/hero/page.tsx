@@ -5,13 +5,13 @@ export default async function HeroSettingsPage() {
   const settings = await db.siteSettings.findFirst();
 
   const initialData = {
-    heroTitle: settings?.heroTitle || "Welcome to Our Website",
-    heroHighlightedWord: settings?.heroHighlightedWord || "Website",
+    heroTitle: settings?.heroTitle || "Web Sitemize Hoş Geldiniz",
+    heroHighlightedWord: settings?.heroHighlightedWord || "Hoş Geldiniz",
     heroSubtitle: settings?.heroSubtitle || "",
-    heroPrimaryBtnText: settings?.heroPrimaryBtnText || "Get Started",
-    heroPrimaryBtnLink: settings?.heroPrimaryBtnLink || "/contact",
-    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "About Us",
-    heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/about",
+    heroPrimaryBtnText: settings?.heroPrimaryBtnText || "Başlayın",
+    heroPrimaryBtnLink: settings?.heroPrimaryBtnLink || "/iletisim",
+    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Hakkımızda",
+    heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/hakkimizda",
     heroVisible: settings?.heroVisible ?? true,
   };
 

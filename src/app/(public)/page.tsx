@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { AboutSection } from "@/components/public/home/about-section";
 import { FAQSection } from "@/components/public/home/faq-section";
+import { DynamicIcon } from "@/components/ui";
 
 export default async function HomePage() {
   const [settings, pages, posts, faqs] = await Promise.all([
@@ -21,30 +22,30 @@ export default async function HomePage() {
   ]);
 
   // Hero settings with defaults
-  const heroTitle = settings?.heroTitle || "Welcome to Our Website";
-  const heroHighlightedWord = settings?.heroHighlightedWord || "Website";
+  const heroTitle = settings?.heroTitle || "Web Sitemize Hoş Geldiniz";
+  const heroHighlightedWord = settings?.heroHighlightedWord || "Hoş Geldiniz";
   const heroSubtitle =
     settings?.heroSubtitle ||
-    "Professional services tailored to your needs. Modern technology and expert team at your service.";
-  const heroPrimaryBtnText = settings?.heroPrimaryBtnText || "Get Started";
-  const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/contact";
-  const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "About Us";
-  const heroSecondaryBtnLink = settings?.heroSecondaryBtnLink || "/about";
+    "İhtiyaçlarınıza özel profesyonel hizmetler. Modern teknoloji ve uzman ekibimizle yanınızdayız.";
+  const heroPrimaryBtnText = settings?.heroPrimaryBtnText || "Başlayın";
+  const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/iletisim";
+  const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "Hakkımızda";
+  const heroSecondaryBtnLink = settings?.heroSecondaryBtnLink || "/hakkimizda";
   const heroVisible = settings?.heroVisible ?? true;
 
   // Pages section settings with defaults
-  const pagesTitle = settings?.pagesTitle || "Our Services";
+  const pagesTitle = settings?.pagesTitle || "Hizmetlerimiz";
   const pagesSubtitle =
-    settings?.pagesSubtitle || "Explore our wide range of services";
+    settings?.pagesSubtitle || "Geniş hizmet yelpazemizi keşfedin";
   const pagesLimit = settings?.pagesLimit ?? 6;
-  const pagesReadMoreText = settings?.pagesReadMoreText || "Learn More";
+  const pagesReadMoreText = settings?.pagesReadMoreText || "Detaylı Bilgi";
   const pagesVisible = settings?.pagesVisible ?? true;
 
   // Blog settings with defaults
   const blogTitle = settings?.blogTitle || "Blog";
-  const blogSubtitle = settings?.blogSubtitle || "Latest news and insights";
+  const blogSubtitle = settings?.blogSubtitle || "En son haberler ve içgörüler";
   const blogLimit = settings?.blogLimit ?? 3;
-  const blogViewAllText = settings?.blogViewAllText || "View All Posts";
+  const blogViewAllText = settings?.blogViewAllText || "Tüm Yazıları Gör";
   const blogVisible = settings?.blogVisible ?? true;
 
   // About settings with defaults
@@ -63,12 +64,12 @@ export default async function HomePage() {
   const faqVisible = settings?.faqVisible ?? true;
 
   // CTA settings with defaults
-  const ctaTitle = settings?.ctaTitle || "Ready to Get Started?";
+  const ctaTitle = settings?.ctaTitle || "Başlamaya Hazır mısınız?";
   const ctaSubtitle =
     settings?.ctaSubtitle ||
-    "Our expert team is ready to help you achieve your goals.";
-  const ctaBtnText = settings?.ctaBtnText || "Contact Us";
-  const ctaBtnLink = settings?.ctaBtnLink || "/contact";
+    "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır.";
+  const ctaBtnText = settings?.ctaBtnText || "İletişime Geçin";
+  const ctaBtnLink = settings?.ctaBtnLink || "/iletisim";
   const ctaVisible = settings?.ctaVisible ?? true;
 
   // Apply limits
@@ -189,7 +190,7 @@ export default async function HomePage() {
                 >
                   {page.icon && (
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-secondary/50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                      <span className="text-2xl">{page.icon}</span>
+                      <DynamicIcon name={page.icon} className="w-7 h-7 text-brand-accent" />
                     </div>
                   )}
                   <h3 className="text-xl font-semibold text-gray-900 group-hover:text-brand-accent transition-colors">

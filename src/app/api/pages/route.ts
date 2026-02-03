@@ -34,19 +34,26 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = pageSchema.parse(body);
 
-    // Get the highest order value for NavItem
-    const lastNavItem = await db.navItem.findFirst({
-      orderBy: { order: "desc" },
-    });
-    const nextNavOrder = (lastNavItem?.order ?? -1) + 1;
+    // Only auto-create NavItem for top-level pages (no parentId)
+    // Child pages should only appear in their parent's dropdown
+    const shouldCreateNavItem = validatedData.showInNav && !validatedData.parentId;
 
-    // Create page with auto-generated NavItem if showInNav is true
+    // Get the highest order value for NavItem if we need to create one
+    let nextNavOrder = 0;
+    if (shouldCreateNavItem) {
+      const lastNavItem = await db.navItem.findFirst({
+        orderBy: { order: "desc" },
+      });
+      nextNavOrder = (lastNavItem?.order ?? -1) + 1;
+    }
+
+    // Create page with auto-generated NavItem only for top-level pages
     const page = await db.page.create({
       data: {
         ...validatedData,
         authorId: session.user.id,
-        // Auto-create NavItem if showInNav is true
-        ...(validatedData.showInNav && {
+        // Auto-create NavItem only if showInNav is true AND it's a top-level page
+        ...(shouldCreateNavItem && {
           navItem: {
             create: {
               title: validatedData.title,

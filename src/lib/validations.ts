@@ -20,10 +20,10 @@ export const postSchema = z.object({
 });
 
 export const pageSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  slug: z.string().min(1, "URL slug is required"),
-  description: z.string().min(1, "Description is required"),
-  content: z.string().min(1, "Content is required"),
+  title: z.string().min(1, "Başlık gerekli"),
+  slug: z.string().min(1, "URL slug gerekli"),
+  description: z.string().min(1, "Açıklama gerekli"),
+  content: z.string().min(1, "İçerik gerekli"),
   icon: z.string().optional(),
   coverImage: z.string().optional(),
   order: z.number(),
@@ -163,7 +163,7 @@ export const settingsSchema = z.object({
 export const navItemTypeEnum = z.enum(["INTERNAL", "EXTERNAL", "PAGE"]);
 
 export const navItemSchema = z.object({
-  title: z.string().min(1, "Title is required"),
+  title: z.string().min(1, "Başlık gerekli"),
   href: z.string().nullable().optional(),
   type: navItemTypeEnum,
   order: z.number().default(0),

@@ -101,20 +101,20 @@ export function PageForm({
         body: JSON.stringify(submitData),
       });
 
-      if (!response.ok) throw new Error("Failed to save page");
+      if (!response.ok) throw new Error("Sayfa kaydedilemedi");
 
       router.push("/admin/pages");
       router.refresh();
     } catch (error) {
       console.error("Error saving page:", error);
-      alert("Failed to save page");
+      alert("Sayfa kaydedilemedi");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this page?")) return;
+    if (!confirm("Bu sayfayı silmek istediğinizden emin misiniz?")) return;
 
     setDeleting(true);
     try {
@@ -122,13 +122,13 @@ export function PageForm({
         method: "DELETE",
       });
 
-      if (!response.ok) throw new Error("Failed to delete page");
+      if (!response.ok) throw new Error("Sayfa silinemedi");
 
       router.push("/admin/pages");
       router.refresh();
     } catch (error) {
       console.error("Error deleting page:", error);
-      alert("Failed to delete page");
+      alert("Sayfa silinemedi");
     } finally {
       setDeleting(false);
     }
@@ -144,14 +144,14 @@ export function PageForm({
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">Başlık</Label>
             <Input
               id="title"
               {...register("title")}
               onChange={handleTitleChange}
               value={title}
               error={errors.title?.message}
-              placeholder="Page title"
+              placeholder="Sayfa başlığı"
             />
           </div>
 
@@ -161,34 +161,34 @@ export function PageForm({
               id="slug"
               {...register("slug")}
               error={errors.slug?.message}
-              placeholder="page-title"
+              placeholder="sayfa-basligi"
             />
           </div>
 
           <div>
-            <Label htmlFor="description">Short Description</Label>
+            <Label htmlFor="description">Kısa Açıklama</Label>
             <Textarea
               id="description"
               {...register("description")}
               error={errors.description?.message}
-              placeholder="Brief description of the page"
+              placeholder="Sayfa hakkında kısa açıklama"
               className="min-h-[80px]"
             />
           </div>
 
           <div>
-            <Label>Content</Label>
+            <Label>İçerik</Label>
             <RichTextEditor
               content={content}
               onChange={(value) => setValue("content", value)}
-              placeholder="Page content..."
+              placeholder="Sayfa içeriği..."
               error={errors.content?.message}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="icon">Icon (Lucide icon name)</Label>
+              <Label htmlFor="icon">İkon (Lucide ikon adı)</Label>
               <Input
                 id="icon"
                 {...register("icon")}
@@ -196,7 +196,7 @@ export function PageForm({
               />
             </div>
             <div>
-              <Label htmlFor="order">Order</Label>
+              <Label htmlFor="order">Sıra</Label>
               <Input
                 id="order"
                 type="number"
@@ -207,7 +207,7 @@ export function PageForm({
           </div>
 
           <div>
-            <Label htmlFor="coverImage">Cover Image URL</Label>
+            <Label htmlFor="coverImage">Kapak Görseli URL</Label>
             <Input
               id="coverImage"
               {...register("coverImage")}
@@ -219,12 +219,12 @@ export function PageForm({
             <Switch
               checked={published}
               onChange={(e) => setValue("published", e.target.checked)}
-              label="Published"
+              label="Yayınla"
             />
             <Switch
               checked={showInNav}
               onChange={(e) => setValue("showInNav", e.target.checked)}
-              label="Show in Navigation"
+              label="Navigasyonda Göster"
             />
           </div>
         </CardContent>
@@ -234,14 +234,14 @@ export function PageForm({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FolderTree className="h-5 w-5" />
-            Page Hierarchy
+            Sayfa Hiyerarşisi
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label htmlFor="parentId">Parent Page</Label>
+            <Label htmlFor="parentId">Üst Sayfa</Label>
             <Select id="parentId" {...register("parentId")}>
-              <option value="">No Parent (Top Level)</option>
+              <option value="">Üst Sayfa Yok (Ana Seviye)</option>
               {availableParents.map((parent) => (
                 <option key={parent.id} value={parent.id}>
                   {parent.title}
@@ -249,7 +249,7 @@ export function PageForm({
               ))}
             </Select>
             <p className="mt-1 text-xs text-gray-500">
-              Leave empty for top-level pages. Select a parent to create a subpage.
+              Ana seviye sayfa için boş bırakın. Alt sayfa oluşturmak için bir üst sayfa seçin.
             </p>
           </div>
         </CardContent>
@@ -267,7 +267,7 @@ export function PageForm({
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Deleting..." : "Delete"}
+              {deleting ? "Siliniyor..." : "Sil"}
             </Button>
           )}
         </div>
@@ -277,10 +277,10 @@ export function PageForm({
             variant="outline"
             onClick={() => router.push("/admin/pages")}
           >
-            Cancel
+            İptal
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Saving..." : isEditing ? "Update" : "Create"}
+            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
           </Button>
         </div>
       </div>

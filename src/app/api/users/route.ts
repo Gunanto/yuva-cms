@@ -18,7 +18,10 @@ export async function GET() {
     }
 
     const users = await db.user.findMany({
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        role: { not: "SUPER_ADMIN" }, // Hide SUPER_ADMIN from list
+      },
       select: {
         id: true,
         email: true,

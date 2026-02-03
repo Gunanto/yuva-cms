@@ -3,17 +3,10 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { Plus, Edit, Shield, ShieldCheck, UserCog, Users, Calendar } from "lucide-react";
+import { Plus, Edit, Shield, UserCog, Users, Calendar } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 const roleConfig = {
-  SUPER_ADMIN: {
-    label: "Süper Admin",
-    icon: ShieldCheck,
-    color: "bg-purple-100 text-purple-700",
-    iconBg: "bg-purple-100",
-    iconColor: "text-purple-600",
-  },
   ADMIN: {
     label: "Admin",
     icon: Shield,
@@ -39,7 +32,10 @@ export default async function UsersPage() {
   }
 
   const users = await db.user.findMany({
-    where: { deletedAt: null },
+    where: {
+      deletedAt: null,
+      role: { not: "SUPER_ADMIN" }, // Hide SUPER_ADMIN from list
+    },
     select: {
       id: true,
       email: true,
@@ -52,7 +48,6 @@ export default async function UsersPage() {
 
   const isSuperAdmin = session.user.role === "SUPER_ADMIN";
 
-  const superAdminCount = users.filter((u) => u.role === "SUPER_ADMIN").length;
   const adminCount = users.filter((u) => u.role === "ADMIN").length;
   const editorCount = users.filter((u) => u.role === "EDITOR").length;
 
@@ -77,7 +72,7 @@ export default async function UsersPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
@@ -86,20 +81,7 @@ export default async function UsersPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{users.length}</p>
-                <p className="text-sm text-gray-500">Toplam</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-purple-100">
-                <ShieldCheck className="h-6 w-6 text-purple-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-gray-900">{superAdminCount}</p>
-                <p className="text-sm text-gray-500">Süper Admin</p>
+                <p className="text-sm text-gray-500">Toplam Kullanıcı</p>
               </div>
             </div>
           </CardContent>
