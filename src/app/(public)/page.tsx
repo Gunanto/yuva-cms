@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { AboutSection } from "@/components/public/home/about-section";
 import { FAQSection } from "@/components/public/home/faq-section";
+import { HeroSection } from "@/components/public/home/hero-section";
 import { DynamicIcon } from "@/components/ui";
 
 export default async function HomePage() {
@@ -31,6 +32,9 @@ export default async function HomePage() {
   const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/iletisim";
   const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "Hakkımızda";
   const heroSecondaryBtnLink = settings?.heroSecondaryBtnLink || "/hakkimizda";
+  const heroImage = settings?.heroImage || undefined;
+  const heroStatsYears = settings?.heroStatsYears ?? 15;
+  const heroStatsPatients = settings?.heroStatsPatients ?? 5000;
   const heroVisible = settings?.heroVisible ?? true;
 
   // Pages section settings with defaults
@@ -77,83 +81,24 @@ export default async function HomePage() {
   const displayedPosts = posts.slice(0, blogLimit);
   const displayedFaqs = faqs;
 
-  // Function to render hero title with highlighted word
-  const renderHeroTitle = () => {
-    if (!heroHighlightedWord || !heroTitle.includes(heroHighlightedWord)) {
-      return heroTitle;
-    }
-    const parts = heroTitle.split(heroHighlightedWord);
-    return (
-      <>
-        {parts[0]}
-        <span className="gradient-text">{heroHighlightedWord}</span>
-        {parts.slice(1).join(heroHighlightedWord)}
-      </>
-    );
-  };
-
   return (
     <div className="overflow-hidden">
       {/* Hero Section */}
       {heroVisible && (
-        <section className="relative min-h-[85vh] flex items-center bg-gradient-to-br from-brand-primary via-brand-primary/50 to-brand-secondary/70 py-24 overflow-hidden">
-          {/* Decorative blobs */}
-          <div className="decoration-blob w-96 h-96 bg-brand-accent/60 -top-48 -right-48 animate-float" />
-          <div
-            className="decoration-blob w-72 h-72 bg-brand-secondary/70 bottom-20 -left-36 animate-float"
-            style={{ animationDelay: "1s" }}
-          />
-
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-              {/* Text Content */}
-              <div className="flex-1 text-center lg:text-left">
-                <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl animate-fade-in-up">
-                  {renderHeroTitle()}
-                </h1>
-                {heroSubtitle && (
-                  <p className="mt-8 max-w-2xl text-lg sm:text-xl text-gray-600 leading-relaxed animate-fade-in-up animate-delay-200">
-                    {heroSubtitle}
-                  </p>
-                )}
-                <div className="mt-12 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 animate-fade-in-up animate-delay-400">
-                  <Link
-                    href={heroPrimaryBtnLink}
-                    className="btn-modern rounded-xl bg-brand-accent px-8 py-4 text-base font-semibold text-white shadow-soft hover:shadow-glow hover:scale-105 transition-all duration-300"
-                  >
-                    {heroPrimaryBtnText}
-                  </Link>
-                  <Link
-                    href={heroSecondaryBtnLink}
-                    className="group rounded-xl border-2 border-gray-200 bg-white/80 backdrop-blur-sm px-8 py-4 text-base font-semibold text-gray-700 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
-                  >
-                    {heroSecondaryBtnText}
-                    <span className="inline-block ml-2 transition-transform group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Hero Image */}
-              <div className="flex-1 animate-fade-in-up animate-delay-200">
-                <div className="relative">
-                  {/* Decorative frame */}
-                  <div className="absolute -inset-4 bg-gradient-to-br from-brand-accent/30 to-brand-secondary/40 rounded-3xl transform rotate-3" />
-                  <div className="absolute -inset-4 bg-gradient-to-tr from-brand-primary/40 to-transparent rounded-3xl transform -rotate-3" />
-                  <img
-                    src="https://www.drozlemtekin.com/wp-content/uploads/2024/02/dr-ozlem-tekin-hakkimda-anasayfa.webp"
-                    alt="Hero"
-                    className="relative w-full max-w-lg mx-auto rounded-2xl shadow-soft-xl object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom gradient fade */}
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
-        </section>
+        <HeroSection
+          title={heroTitle}
+          highlightedWord={heroHighlightedWord}
+          subtitle={heroSubtitle}
+          primaryBtnText={heroPrimaryBtnText}
+          primaryBtnLink={heroPrimaryBtnLink}
+          secondaryBtnText={heroSecondaryBtnText}
+          secondaryBtnLink={heroSecondaryBtnLink}
+          imageUrl={heroImage}
+          stats={{
+            years: heroStatsYears,
+            patients: heroStatsPatients,
+          }}
+        />
       )}
 
       {/* About Section */}

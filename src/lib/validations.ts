@@ -92,6 +92,9 @@ export const heroSettingsSchema = z.object({
   heroPrimaryBtnLink: z.string().optional(),
   heroSecondaryBtnText: z.string().optional(),
   heroSecondaryBtnLink: z.string().optional(),
+  heroImage: z.string().optional(),
+  heroStatsYears: z.number().min(0).optional(),
+  heroStatsPatients: z.number().min(0).optional(),
   heroVisible: z.boolean(),
 });
 

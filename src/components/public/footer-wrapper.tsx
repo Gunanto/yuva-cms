@@ -1,8 +1,14 @@
 import { Footer } from "./footer";
 import { getThemeSettings } from "@/lib/theme";
+import { db } from "@/lib/db";
 
 export async function FooterWrapper() {
-  const settings = await getThemeSettings();
+  const [settings, postCount] = await Promise.all([
+    getThemeSettings(),
+    db.post.count({
+      where: { published: true },
+    }),
+  ]);
 
   return (
     <Footer
@@ -21,6 +27,7 @@ export async function FooterWrapper() {
       youtube={settings.youtube}
       linkedin={settings.linkedin}
       tiktok={settings.tiktok}
+      hasBlogPosts={postCount > 0}
     />
   );
 }

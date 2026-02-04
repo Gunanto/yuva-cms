@@ -18,6 +18,7 @@ interface FooterProps {
   youtube: string | null;
   linkedin: string | null;
   tiktok: string | null;
+  hasBlogPosts: boolean;
 }
 
 const dayNames: Record<string, string> = {
@@ -48,6 +49,7 @@ export function Footer({
   youtube,
   linkedin,
   tiktok,
+  hasBlogPosts,
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
@@ -177,12 +179,14 @@ export function Footer({
                   Hakkımızda
                 </Link>
               </li>
-              <li>
-                <Link href="/blog" className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />
-                  Blog
-                </Link>
-              </li>
+              {hasBlogPosts && (
+                <li>
+                  <Link href="/blog" className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />
+                    Blog
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/iletisim" className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />

@@ -150,6 +150,9 @@ model SiteSettings {
   heroPrimaryBtnLink   String?  @default("/contact")
   heroSecondaryBtnText String?  @default("About Us")
   heroSecondaryBtnLink String?  @default("/about")
+  heroImage            String?
+  heroStatsYears       Int?     @default(15)
+  heroStatsPatients    Int?     @default(5000)
   heroVisible          Boolean  @default(true)
 
   // Pages Section (featured pages on homepage)

@@ -12,6 +12,9 @@ export default async function HeroSettingsPage() {
     heroPrimaryBtnLink: settings?.heroPrimaryBtnLink || "/iletisim",
     heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Hakkımızda",
     heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/hakkimizda",
+    heroImage: settings?.heroImage || "",
+    heroStatsYears: settings?.heroStatsYears ?? 15,
+    heroStatsPatients: settings?.heroStatsPatients ?? 5000,
     heroVisible: settings?.heroVisible ?? true,
   };
 

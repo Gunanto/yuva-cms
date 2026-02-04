@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button, Input, Textarea, Label, Card, CardContent, Switch } from "@/components/ui";
 import { heroSettingsSchema, HeroSettingsFormData } from "@/lib/validations";
-import { Save } from "lucide-react";
+import { Save, Image as ImageIcon } from "lucide-react";
 
 interface HeroFormProps {
   initialData: HeroSettingsFormData;
@@ -148,6 +148,63 @@ export function HeroForm({ initialData }: HeroFormProps) {
                 {...register("heroSecondaryBtnLink")}
                 placeholder="/hakkimizda"
               />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="pt-6 space-y-4">
+          <div className="flex items-center gap-2 pb-2 border-b">
+            <ImageIcon className="w-5 h-5 text-gray-500" />
+            <h3 className="font-medium text-gray-900">Hero Görseli</h3>
+          </div>
+
+          <div>
+            <Label htmlFor="heroImage">Görsel URL</Label>
+            <Input
+              id="heroImage"
+              {...register("heroImage")}
+              placeholder="https://example.com/hero-image.jpg"
+            />
+            <p className="mt-1 text-xs text-gray-500">
+              Hero bölümünde gösterilecek ana görsel
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="pt-6 space-y-4">
+          <h3 className="font-medium text-gray-900 pb-2 border-b">İstatistikler</h3>
+          <p className="text-sm text-gray-500 -mt-2">
+            Hero bölümünde gösterilecek istatistik kartları
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="heroStatsYears">Yıl Deneyim</Label>
+              <Input
+                id="heroStatsYears"
+                type="number"
+                {...register("heroStatsYears", { valueAsNumber: true })}
+                placeholder="15"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                Örn: 15 → &quot;15+ Yıl Deneyim&quot;
+              </p>
+            </div>
+            <div>
+              <Label htmlFor="heroStatsPatients">Hasta Sayısı</Label>
+              <Input
+                id="heroStatsPatients"
+                type="number"
+                {...register("heroStatsPatients", { valueAsNumber: true })}
+                placeholder="5000"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                Örn: 5000 → &quot;5000+ Mutlu Hasta&quot;
+              </p>
             </div>
           </div>
         </CardContent>
