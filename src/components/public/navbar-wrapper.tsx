@@ -3,7 +3,7 @@ import { Navbar } from "./navbar";
 import { getThemeSettings } from "@/lib/theme";
 
 export async function NavbarWrapper() {
-  const [navItems, settings] = await Promise.all([
+  const [navItems, settings, postCount] = await Promise.all([
     db.navItem.findMany({
       orderBy: { order: "asc" },
       include: {
@@ -22,11 +22,22 @@ export async function NavbarWrapper() {
       },
     }),
     getThemeSettings(),
+    db.post.count({
+      where: { published: true },
+    }),
   ]);
+
+  // Filter out blog link if there are no published posts
+  const filteredItems = navItems.filter((item) => {
+    if (item.type === "INTERNAL" && item.href === "/blog") {
+      return postCount > 0;
+    }
+    return true;
+  });
 
   return (
     <Navbar
-      items={navItems}
+      items={filteredItems}
       siteName={settings.siteName}
       logo={settings.logo}
     />
