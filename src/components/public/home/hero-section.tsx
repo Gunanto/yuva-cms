@@ -308,23 +308,29 @@ export function HeroSection({
               </Link>
             </div>
 
-            {/* Stats */}
-            <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-4 animate-fade-in-up animate-delay-400">
-              <StatCard
-                icon={Calendar}
-                value={stats.years || 15}
-                suffix="+"
-                label="Yıl Deneyim"
-                delay={600}
-              />
-              <StatCard
-                icon={Users}
-                value={stats.patients || 5000}
-                suffix="+"
-                label="Mutlu Hasta"
-                delay={800}
-              />
-            </div>
+            {/* Stats - Only show if value > 0 */}
+            {(Number(stats.years) > 0 || Number(stats.patients) > 0) && (
+              <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-4 animate-fade-in-up animate-delay-400">
+                {Number(stats.years) > 0 && (
+                  <StatCard
+                    icon={Calendar}
+                    value={stats.years!}
+                    suffix="+"
+                    label="Yıl Deneyim"
+                    delay={600}
+                  />
+                )}
+                {Number(stats.patients) > 0 && (
+                  <StatCard
+                    icon={Users}
+                    value={stats.patients!}
+                    suffix="+"
+                    label="Mutlu Hasta"
+                    delay={800}
+                  />
+                )}
+              </div>
+            )}
           </div>
 
           {/* Hero Image with 3D effect */}

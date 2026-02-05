@@ -18,6 +18,7 @@ import {
   Home,
   HelpCircle,
   Users,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
@@ -26,6 +27,7 @@ const contentMenu = [
   { name: "Blog Yazıları", href: "/admin/posts", icon: FileText },
   { name: "Sayfalar", href: "/admin/pages", icon: FileStack },
   { name: "SSS", href: "/admin/faqs", icon: HelpCircle },
+  { name: "İletişim Formları", href: "/admin/contact", icon: MessageSquare },
 ];
 
 const appearanceMenu = [

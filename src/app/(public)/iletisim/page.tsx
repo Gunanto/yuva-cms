@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { db } from "@/lib/db";
 import { WorkingHours } from "@/lib/validations";
+import { ContactForm } from "@/components/public/contact-form";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -93,98 +94,7 @@ export default async function ContactPage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-6">
                 Bize Yazın
               </h2>
-              <form className="space-y-6">
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      Ad Soyad
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent focus:outline-none"
-                      placeholder="Adınız Soyadınız"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      Telefon
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent focus:outline-none"
-                      placeholder="05XX XXX XX XX"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    E-posta
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent focus:outline-none"
-                    placeholder="ornek@email.com"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Konu
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent focus:outline-none"
-                  >
-                    <option value="">Konu Seçin</option>
-                    <option value="randevu">Randevu Talebi</option>
-                    <option value="bilgi">Bilgi Almak İstiyorum</option>
-                    <option value="sikayet">Şikayet/Öneri</option>
-                    <option value="diger">Diğer</option>
-                  </select>
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-gray-700 mb-1"
-                  >
-                    Mesajınız
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent focus:outline-none resize-none"
-                    placeholder="Mesajınızı buraya yazın..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full rounded-lg bg-brand-accent px-6 py-3 text-base font-medium text-white hover:bg-brand-secondary transition-colors"
-                >
-                  Gönder
-                </button>
-              </form>
+              <ContactForm />
             </div>
 
             {/* Contact Info */}

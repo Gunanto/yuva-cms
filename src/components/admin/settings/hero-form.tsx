@@ -181,17 +181,26 @@ export function HeroForm({ initialData }: HeroFormProps) {
             Hero bölümünde gösterilecek istatistik kartları
           </p>
 
+          {/* Info box */}
+          <div className="rounded-lg bg-blue-50 border border-blue-200 p-3">
+            <p className="text-sm text-blue-700">
+              <strong>İpucu:</strong> Bir istatistiği gizlemek için değerini <strong>0</strong> olarak ayarlayın.
+              Değer 0 olduğunda ilgili kart ana sayfada gösterilmeyecektir.
+            </p>
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="heroStatsYears">Yıl Deneyim</Label>
               <Input
                 id="heroStatsYears"
                 type="number"
+                min="0"
                 {...register("heroStatsYears", { valueAsNumber: true })}
                 placeholder="15"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Örn: 15 → &quot;15+ Yıl Deneyim&quot;
+                Örn: 15 → &quot;15+ Yıl Deneyim&quot; | 0 = Gizle
               </p>
             </div>
             <div>
@@ -199,11 +208,12 @@ export function HeroForm({ initialData }: HeroFormProps) {
               <Input
                 id="heroStatsPatients"
                 type="number"
+                min="0"
                 {...register("heroStatsPatients", { valueAsNumber: true })}
                 placeholder="5000"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Örn: 5000 → &quot;5000+ Mutlu Hasta&quot;
+                Örn: 5000 → &quot;5000+ Mutlu Hasta&quot; | 0 = Gizle
               </p>
             </div>
           </div>

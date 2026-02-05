@@ -110,6 +110,28 @@ model FAQ {
   updatedAt DateTime @updatedAt
 }
 
+model ContactSubmission {
+  id        String                  @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String                  @db.Text
+  status    ContactSubmissionStatus @default(NEW)
+  notes     String?                 @db.Text
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime                @default(now())
+  readAt    DateTime?
+}
+
+enum ContactSubmissionStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
 model SiteSettings {
   id              String  @id @default(cuid())
   siteName        String  @default("My Website")
