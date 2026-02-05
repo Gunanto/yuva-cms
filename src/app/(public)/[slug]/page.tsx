@@ -5,6 +5,9 @@ import Image from "next/image";
 import { db } from "@/lib/db";
 import { ChevronRight } from "lucide-react";
 import { DynamicIcon } from "@/components/ui";
+import { MedicalServiceJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drseldaunal.com";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,14 +26,27 @@ export async function generateMetadata({
     return { title: "Sayfa Bulunamadı" };
   }
 
+  const title = page.metaTitle || page.title;
+  const description = page.metaDescription || page.description;
+
   return {
-    title: page.metaTitle || page.title,
-    description: page.metaDescription || page.description,
+    title,
+    description,
     keywords: page.metaKeywords || undefined,
     openGraph: {
-      title: page.metaTitle || page.title,
-      description: page.metaDescription || page.description,
+      title,
+      description,
+      url: `${BASE_URL}/${slug}`,
       images: page.ogImage ? [page.ogImage] : undefined,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    alternates: {
+      canonical: `${BASE_URL}/${slug}`,
     },
   };
 }
@@ -38,22 +54,46 @@ export async function generateMetadata({
 export default async function DynamicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const page = await db.page.findFirst({
-    where: { slug, published: true, deletedAt: null },
-    include: {
-      children: {
-        where: { published: true, deletedAt: null },
-        orderBy: { order: "asc" },
+  const [page, settings] = await Promise.all([
+    db.page.findFirst({
+      where: { slug, published: true, deletedAt: null },
+      include: {
+        children: {
+          where: { published: true, deletedAt: null },
+          orderBy: { order: "asc" },
+        },
       },
-    },
-  });
+    }),
+    db.siteSettings.findFirst(),
+  ]);
 
   if (!page) {
     notFound();
   }
 
+  const siteName = settings?.siteName || "Dr. Selda Ünal";
+  const pageUrl = `${BASE_URL}/${slug}`;
+
   return (
-    <div>
+    <>
+      {/* JSON-LD Structured Data */}
+      <MedicalServiceJsonLd
+        name={page.title}
+        description={page.metaDescription || page.description}
+        url={pageUrl}
+        provider={{
+          name: siteName,
+          url: BASE_URL,
+        }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Ana Sayfa", url: BASE_URL },
+          { name: page.title, url: pageUrl },
+        ]}
+      />
+
+      <div>
       {/* Breadcrumb */}
       <div className="bg-gray-50 border-b border-gray-200">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
@@ -132,6 +172,7 @@ export default async function DynamicPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

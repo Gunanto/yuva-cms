@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Card, CardContent } from "@/components/ui";
-import { Sparkles, LayoutGrid, User, HelpCircle } from "lucide-react";
+import { LayoutGrid, Sparkles, User } from "lucide-react";
+import Link from "next/link";
 
 const sections = [
   {
@@ -10,8 +10,8 @@ const sections = [
     icon: Sparkles,
   },
   {
-    title: "Hakkımızda Bölümü",
-    description: "Hakkımızda içeriği, görsel ve buton ayarları",
+    title: "Hakkımda Bölümü",
+    description: "Hakkımda içeriği, görsel ve buton ayarları",
     href: "/admin/settings/homepage/about",
     icon: User,
   },
@@ -26,7 +26,9 @@ const sections = [
 export default function HomepageSettingsPage() {
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Ana Sayfa Ayarları</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">
+        Ana Sayfa Ayarları
+      </h1>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {sections.map((section) => (
@@ -37,8 +39,12 @@ export default function HomepageSettingsPage() {
                   <section.icon className="h-6 w-6 text-brand-accent" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{section.title}</h3>
-                  <p className="mt-1 text-sm text-gray-500">{section.description}</p>
+                  <h3 className="font-semibold text-gray-900">
+                    {section.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-gray-500">
+                    {section.description}
+                  </p>
                 </div>
               </CardContent>
             </Card>

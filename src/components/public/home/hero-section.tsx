@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { ChevronDown, Award, Users, Calendar } from "lucide-react";
@@ -356,14 +357,19 @@ export function HeroSection({
                     : "rotateY(0) rotateX(0)",
                 }}
               >
-                <img
-                  src={
-                    imageUrl ||
-                    "https://www.drozlemtekin.com/wp-content/uploads/2024/02/dr-ozlem-tekin-hakkimda-anasayfa.webp"
-                  }
-                  alt="Hero"
-                  className="relative w-full max-w-lg mx-auto rounded-3xl shadow-soft-xl object-cover ring-4 ring-white/50"
-                />
+                <div className="relative w-full max-w-lg mx-auto aspect-[3/4]">
+                  <Image
+                    src={
+                      imageUrl ||
+                      "https://www.drozlemtekin.com/wp-content/uploads/2024/02/dr-ozlem-tekin-hakkimda-anasayfa.webp"
+                    }
+                    alt="Hero"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 512px"
+                    priority
+                    className="rounded-3xl shadow-soft-xl object-cover ring-4 ring-white/50"
+                  />
+                </div>
 
                 {/* Floating glass card */}
                 <div className="absolute -bottom-6 -left-6 glass-card animate-float">

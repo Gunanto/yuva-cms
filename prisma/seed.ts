@@ -34,11 +34,12 @@ async function main() {
       // Homepage settings
       heroTitle: "Web Sitemize Hoş Geldiniz",
       heroHighlightedWord: "Hoş Geldiniz",
-      heroSubtitle: "İhtiyaçlarınıza özel profesyonel hizmetler sunuyoruz. Beklentilerinizi aşan kaliteli sonuçlar için buradayız.",
+      heroSubtitle:
+        "İhtiyaçlarınıza özel profesyonel hizmetler sunuyoruz. Beklentilerinizi aşan kaliteli sonuçlar için buradayız.",
       heroPrimaryBtnText: "Başlayın",
       heroPrimaryBtnLink: "/iletisim",
-      heroSecondaryBtnText: "Hakkımızda",
-      heroSecondaryBtnLink: "/hakkimizda",
+      heroSecondaryBtnText: "Hakkımda",
+      heroSecondaryBtnLink: "/hakkimda",
       heroVisible: true,
       pagesTitle: "Hizmetlerimiz",
       pagesSubtitle: "Geniş hizmet yelpazemizi keşfedin",
@@ -51,11 +52,12 @@ async function main() {
       blogViewAllText: "Tüm Yazıları Gör",
       blogVisible: true,
       // About Section
-      aboutTitle: "Hakkımızda",
-      aboutContent: "<p>Profesyonel hizmetlerimizle müşterilerimize en iyi deneyimi sunmayı hedefliyoruz. Kalite ve güvenilirlik önceliğimizdir.</p>",
+      aboutTitle: "Hakkımda",
+      aboutContent:
+        "<p>Profesyonel hizmetlerimizle müşterilerimize en iyi deneyimi sunmayı hedefliyoruz. Kalite ve güvenilirlik önceliğimizdir.</p>",
       aboutImage: null,
       aboutBtnText: "Daha Fazla",
-      aboutBtnLink: "/hakkimizda",
+      aboutBtnLink: "/hakkimda",
       aboutImagePosition: "right",
       aboutVisible: true,
       // FAQ Section
@@ -64,7 +66,8 @@ async function main() {
       faqVisible: true,
       // CTA Section
       ctaTitle: "Başlamaya Hazır mısınız?",
-      ctaSubtitle: "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır. Ücretsiz danışmanlık için bugün bize ulaşın.",
+      ctaSubtitle:
+        "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır. Ücretsiz danışmanlık için bugün bize ulaşın.",
       ctaBtnText: "İletişime Geçin",
       ctaBtnLink: "/iletisim",
       ctaVisible: true,
@@ -84,6 +87,14 @@ async function main() {
           type: "INTERNAL",
           order: 0,
           isProtected: true,
+          openInNewTab: false,
+        },
+        {
+          title: "Hakkımda",
+          href: "/hakkimda",
+          type: "INTERNAL",
+          order: 10,
+          isProtected: false,
           openInNewTab: false,
         },
         {

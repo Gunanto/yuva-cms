@@ -1,11 +1,20 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import {
+  Button,
+  Card,
+  CardContent,
+  Input,
+  Label,
+  RichTextEditor,
+  Select,
+  Switch,
+} from "@/components/ui";
+import { AboutSettingsFormData, aboutSettingsSchema } from "@/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
-import { Button, Input, Label, Card, CardContent, Switch, Select, RichTextEditor } from "@/components/ui";
-import { aboutSettingsSchema, AboutSettingsFormData } from "@/lib/validations";
 import { Save } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 interface AboutFormProps {
   initialData: AboutSettingsFormData;
@@ -58,7 +67,9 @@ export function AboutForm({ initialData }: AboutFormProps) {
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">Hakkımızda Bölümü Görünürlüğü</h3>
+              <h3 className="font-medium text-gray-900">
+                Hakkımda Bölümü Görünürlüğü
+              </h3>
               <p className="text-sm text-gray-500">
                 Bu bölümü ana sayfada göster veya gizle
               </p>
@@ -74,7 +85,7 @@ export function AboutForm({ initialData }: AboutFormProps) {
             <Input
               id="aboutTitle"
               {...register("aboutTitle")}
-              placeholder="Hakkımızda"
+              placeholder="Hakkımda"
             />
           </div>
 
@@ -83,7 +94,7 @@ export function AboutForm({ initialData }: AboutFormProps) {
             <RichTextEditor
               content={aboutContent || ""}
               onChange={(value) => setValue("aboutContent", value)}
-              placeholder="Hakkımızda bölümü içeriği..."
+              placeholder="Hakkımda bölümü içeriği..."
             />
           </div>
 
@@ -104,7 +115,12 @@ export function AboutForm({ initialData }: AboutFormProps) {
             <Select
               id="aboutImagePosition"
               value={aboutImagePosition || "right"}
-              onChange={(e) => setValue("aboutImagePosition", e.target.value as "left" | "right")}
+              onChange={(e) =>
+                setValue(
+                  "aboutImagePosition",
+                  e.target.value as "left" | "right"
+                )
+              }
             >
               <option value="right">Sağda</option>
               <option value="left">Solda</option>
@@ -115,7 +131,9 @@ export function AboutForm({ initialData }: AboutFormProps) {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <h3 className="font-medium text-gray-900 pb-2 border-b">Buton (İsteğe Bağlı)</h3>
+          <h3 className="font-medium text-gray-900 pb-2 border-b">
+            Buton (İsteğe Bağlı)
+          </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -131,7 +149,7 @@ export function AboutForm({ initialData }: AboutFormProps) {
               <Input
                 id="aboutBtnLink"
                 {...register("aboutBtnLink")}
-                placeholder="/hakkimizda"
+                placeholder="/hakkimda"
               />
             </div>
           </div>

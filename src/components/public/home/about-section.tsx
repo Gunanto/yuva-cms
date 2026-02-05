@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 interface AboutSectionProps {
@@ -58,11 +59,15 @@ export function AboutSection({
               <div className="relative">
                 {/* Decorative frame */}
                 <div className="absolute -inset-4 bg-gradient-to-br from-brand-primary to-brand-secondary/30 rounded-3xl transform rotate-2" />
-                <img
-                  src={image}
-                  alt={title}
-                  className="relative w-full rounded-2xl shadow-soft-xl object-cover aspect-[4/3]"
-                />
+                <div className="relative w-full aspect-[4/3]">
+                  <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="rounded-2xl shadow-soft-xl object-cover"
+                  />
+                </div>
               </div>
             </div>
           )}

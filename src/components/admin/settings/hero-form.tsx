@@ -1,11 +1,19 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import {
+  Button,
+  Card,
+  CardContent,
+  Input,
+  Label,
+  Switch,
+  Textarea,
+} from "@/components/ui";
+import { HeroSettingsFormData, heroSettingsSchema } from "@/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Image as ImageIcon, Save } from "lucide-react";
 import { useState } from "react";
-import { Button, Input, Textarea, Label, Card, CardContent, Switch } from "@/components/ui";
-import { heroSettingsSchema, HeroSettingsFormData } from "@/lib/validations";
-import { Save, Image as ImageIcon } from "lucide-react";
+import { useForm } from "react-hook-form";
 
 interface HeroFormProps {
   initialData: HeroSettingsFormData;
@@ -56,7 +64,9 @@ export function HeroForm({ initialData }: HeroFormProps) {
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">Hero Bölümü Görünürlüğü</h3>
+              <h3 className="font-medium text-gray-900">
+                Hero Bölümü Görünürlüğü
+              </h3>
               <p className="text-sm text-gray-500">
                 Bu bölümü ana sayfada göster veya gizle
               </p>
@@ -105,7 +115,9 @@ export function HeroForm({ initialData }: HeroFormProps) {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <h3 className="font-medium text-gray-900 pb-2 border-b">Birincil Buton</h3>
+          <h3 className="font-medium text-gray-900 pb-2 border-b">
+            Birincil Buton
+          </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -130,7 +142,9 @@ export function HeroForm({ initialData }: HeroFormProps) {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <h3 className="font-medium text-gray-900 pb-2 border-b">İkincil Buton</h3>
+          <h3 className="font-medium text-gray-900 pb-2 border-b">
+            İkincil Buton
+          </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -138,7 +152,7 @@ export function HeroForm({ initialData }: HeroFormProps) {
               <Input
                 id="heroSecondaryBtnText"
                 {...register("heroSecondaryBtnText")}
-                placeholder="Hakkımızda"
+                placeholder="Hakkımda"
               />
             </div>
             <div>
@@ -146,7 +160,7 @@ export function HeroForm({ initialData }: HeroFormProps) {
               <Input
                 id="heroSecondaryBtnLink"
                 {...register("heroSecondaryBtnLink")}
-                placeholder="/hakkimizda"
+                placeholder="/hakkimda"
               />
             </div>
           </div>
@@ -176,7 +190,9 @@ export function HeroForm({ initialData }: HeroFormProps) {
 
       <Card>
         <CardContent className="pt-6 space-y-4">
-          <h3 className="font-medium text-gray-900 pb-2 border-b">İstatistikler</h3>
+          <h3 className="font-medium text-gray-900 pb-2 border-b">
+            İstatistikler
+          </h3>
           <p className="text-sm text-gray-500 -mt-2">
             Hero bölümünde gösterilecek istatistik kartları
           </p>
@@ -184,8 +200,9 @@ export function HeroForm({ initialData }: HeroFormProps) {
           {/* Info box */}
           <div className="rounded-lg bg-blue-50 border border-blue-200 p-3">
             <p className="text-sm text-blue-700">
-              <strong>İpucu:</strong> Bir istatistiği gizlemek için değerini <strong>0</strong> olarak ayarlayın.
-              Değer 0 olduğunda ilgili kart ana sayfada gösterilmeyecektir.
+              <strong>İpucu:</strong> Bir istatistiği gizlemek için değerini{" "}
+              <strong>0</strong> olarak ayarlayın. Değer 0 olduğunda ilgili kart
+              ana sayfada gösterilmeyecektir.
             </p>
           </div>
 

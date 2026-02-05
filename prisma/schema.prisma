@@ -192,7 +192,7 @@ model SiteSettings {
   blogVisible          Boolean  @default(true)
 
   // About Section
-  aboutTitle         String?  @default("Hakkımızda")
+  aboutTitle         String?  @default("Hakkımda")
   aboutContent       String?  @db.Text
   aboutImage         String?
   aboutBtnText       String?

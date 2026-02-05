@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Input, Textarea, Label, Switch, Card, CardContent, RichTextEditor } from "@/components/ui";
 import { SEOFields } from "./seo-fields";
+import { ContentAnalysis } from "./content-analysis";
 import { postSchema, PostFormData } from "@/lib/validations";
 import { slugify } from "@/lib/utils";
 import { Trash2 } from "lucide-react";
@@ -44,6 +45,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
 
   const title = watch("title");
   const content = watch("content");
+  const excerpt = watch("excerpt");
   const published = watch("published");
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,6 +146,13 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
               error={errors.content?.message}
             />
           </div>
+
+          {/* Content Analysis */}
+          <ContentAnalysis
+            content={content}
+            title={title}
+            excerpt={excerpt}
+          />
 
           <div>
             <Label htmlFor="coverImage">Kapak Görseli URL</Label>

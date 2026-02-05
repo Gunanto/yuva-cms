@@ -1,5 +1,5 @@
-import { db } from "@/lib/db";
 import { HeroForm } from "@/components/admin/settings/hero-form";
+import { db } from "@/lib/db";
 
 export default async function HeroSettingsPage() {
   const settings = await db.siteSettings.findFirst();
@@ -10,8 +10,8 @@ export default async function HeroSettingsPage() {
     heroSubtitle: settings?.heroSubtitle || "",
     heroPrimaryBtnText: settings?.heroPrimaryBtnText || "Başlayın",
     heroPrimaryBtnLink: settings?.heroPrimaryBtnLink || "/iletisim",
-    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Hakkımızda",
-    heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/hakkimizda",
+    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Hakkımda",
+    heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/hakkimda",
     heroImage: settings?.heroImage || "",
     heroStatsYears: settings?.heroStatsYears ?? 15,
     heroStatsPatients: settings?.heroStatsPatients ?? 5000,
