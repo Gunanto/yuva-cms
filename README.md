@@ -1,161 +1,163 @@
 # Next.js CMS Boilerplate
 
-Next.js App Router ile geliştirilmiş; yönetim paneli, içerik yönetimi, kimlik
-doğrulama ve SEO altyapısı hazır gelen bir web sitesi başlangıç projesidir.
-Kurumsal siteler, kişisel markalar ve içerik odaklı projeler için temel olarak
-kullanılabilir.
+**English** | [Türkçe](README.tr.md)
 
-## Özellikler
+A website starter built with the Next.js App Router, featuring a ready-to-use
+admin panel, content management, authentication, and SEO infrastructure. It can
+serve as a foundation for corporate websites, personal brands, and
+content-driven projects.
 
-- Responsive public site ve korumalı yönetim paneli
-- Rol tabanlı kullanıcı yönetimi (`SUPER_ADMIN`, `ADMIN`, `EDITOR`)
-- Blog yazısı, sayfa, alt sayfa ve SSS yönetimi
-- Sürükle-bırak navigasyon ve SSS sıralama
-- Tiptap tabanlı zengin metin editörü
-- Ana sayfa bölümleri, marka, iletişim ve sosyal medya ayarları
-- İletişim formu kayıtları ve istek sınırlama
-- Dinamik metadata, Open Graph, JSON-LD, sitemap ve robots.txt
-- Prisma ile PostgreSQL veri katmanı
-- Dinamik marka renkleri ve logo ayarları
+## Features
 
-## Teknolojiler
+- Responsive public website and protected admin panel
+- Role-based user management (`SUPER_ADMIN`, `ADMIN`, `EDITOR`)
+- Blog post, page, nested page, and FAQ management
+- Drag-and-drop navigation and FAQ ordering
+- Tiptap-powered rich text editor
+- Homepage section, branding, contact, and social media settings
+- Contact form submissions and request rate limiting
+- Dynamic metadata, Open Graph, JSON-LD, sitemap, and robots.txt
+- PostgreSQL data layer powered by Prisma
+- Dynamic brand colors and logo settings
 
-- Next.js 16 ve React 19
+## Tech Stack
+
+- Next.js 16 and React 19
 - TypeScript
 - Tailwind CSS 4
-- Prisma ORM ve PostgreSQL
+- Prisma ORM and PostgreSQL
 - Auth.js / NextAuth.js
-- React Hook Form ve Zod
+- React Hook Form and Zod
 - Tiptap
 - dnd-kit
 
-## Gereksinimler
+## Requirements
 
-- Node.js 20.9 veya üzeri
+- Node.js 20.9 or later
 - npm
-- PostgreSQL veritabanı
+- PostgreSQL database
 
-## Kurulum
+## Installation
 
-Bağımlılıkları yükleyin:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-Proje kökünde bir `.env` dosyası oluşturun:
+Create a `.env` file in the project root:
 
 ```dotenv
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
 DIRECT_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
-AUTH_SECRET="guclu-ve-rastgele-bir-deger"
+AUTH_SECRET="a-strong-random-value"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
-`AUTH_SECRET` için rastgele bir değer üretebilirsiniz:
+You can generate a random value for `AUTH_SECRET` with:
 
 ```bash
 openssl rand -base64 32
 ```
 
-Veritabanı şemasını uygulayın ve başlangıç verilerini oluşturun:
+Apply the database schema and create the initial data:
 
 ```bash
 npm run db:push
 npm run db:seed
 ```
 
-Geliştirme sunucusunu başlatın:
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Site [http://localhost:3000](http://localhost:3000), yönetim girişi ise
-[http://localhost:3000/login](http://localhost:3000/login) adresinde çalışır.
+The website will be available at
+[http://localhost:3000](http://localhost:3000), and the admin login at
+[http://localhost:3000/login](http://localhost:3000/login).
 
-## Başlangıç Yönetici Hesabı
+## Default Admin Account
 
-Seed işlemi geliştirme ortamı için aşağıdaki hesabı oluşturur:
+The seed command creates the following account for development:
 
 ```text
-E-posta: admin@example.com
-Parola:  admin123
+Email:    admin@example.com
+Password: admin123
 ```
 
-Bu bilgileri canlı ortama çıkmadan önce mutlaka değiştirin. Tercihen
-`prisma/seed.ts` içindeki varsayılan bilgileri projeye özel güvenli değerlerle
-güncelleyin.
+Change these credentials before deploying to production. Preferably, replace
+the defaults in `prisma/seed.ts` with secure, project-specific values.
 
-## Komutlar
+## Available Scripts
 
-| Komut | Açıklama |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Geliştirme sunucusunu başlatır |
-| `npm run build` | Prisma Client üretir ve production build alır |
-| `npm run start` | Production sunucusunu başlatır |
-| `npm run lint` | ESLint kontrollerini çalıştırır |
-| `npm run db:generate` | Prisma Client üretir |
-| `npm run db:push` | Şemayı veritabanına uygular |
-| `npm run db:migrate` | Geliştirme migration'ı oluşturur ve uygular |
-| `npm run db:seed` | Başlangıç verilerini oluşturur |
-| `npm run db:studio` | Prisma Studio'yu açar |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Generates Prisma Client and creates a production build |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs ESLint checks |
+| `npm run db:generate` | Generates Prisma Client |
+| `npm run db:push` | Applies the schema to the database |
+| `npm run db:migrate` | Creates and applies a development migration |
+| `npm run db:seed` | Creates the initial data |
+| `npm run db:studio` | Opens Prisma Studio |
 
-## Temel Rotalar
+## Main Routes
 
-| Rota | Açıklama |
+| Route | Description |
 | --- | --- |
-| `/` | Public ana sayfa |
-| `/blog` | Blog listesi |
-| `/iletisim` | İletişim sayfası |
-| `/login` | Yönetim girişi |
-| `/admin/dashboard` | Yönetim paneli |
-| `/admin/posts` | Blog yönetimi |
-| `/admin/pages` | Sayfa yönetimi |
-| `/admin/faqs` | SSS yönetimi |
-| `/admin/contact` | İletişim kayıtları |
-| `/admin/settings` | Site ve ana sayfa ayarları |
+| `/` | Public homepage |
+| `/blog` | Blog post listing |
+| `/iletisim` | Contact page |
+| `/login` | Admin login |
+| `/admin/dashboard` | Admin dashboard |
+| `/admin/posts` | Blog post management |
+| `/admin/pages` | Page management |
+| `/admin/faqs` | FAQ management |
+| `/admin/contact` | Contact submissions |
+| `/admin/settings` | Website and homepage settings |
 
-## Proje Yapısı
+## Project Structure
 
 ```text
 src/
 ├── app/
-│   ├── (auth)/       # Giriş ekranları
-│   ├── (public)/     # Public sayfalar
-│   ├── admin/        # Yönetim paneli
-│   └── api/          # Route handler'lar
+│   ├── (auth)/       # Authentication screens
+│   ├── (public)/     # Public pages
+│   ├── admin/        # Admin panel
+│   └── api/          # Route handlers
 ├── components/
-│   ├── admin/        # Yönetim arayüzü
-│   ├── public/       # Public site bileşenleri
-│   ├── seo/          # Yapılandırılmış veri bileşenleri
-│   └── ui/           # Tekrar kullanılabilir arayüz bileşenleri
-├── lib/              # Auth, Prisma, doğrulama ve yardımcılar
-└── types/            # TypeScript tipleri
+│   ├── admin/        # Admin interface
+│   ├── public/       # Public website components
+│   ├── seo/          # Structured data components
+│   └── ui/           # Reusable UI components
+├── lib/              # Auth, Prisma, validation, and utilities
+└── types/            # TypeScript types
 prisma/
-├── schema.prisma     # Veritabanı şeması
-└── seed.ts           # Başlangıç verileri
+├── schema.prisma     # Database schema
+└── seed.ts           # Initial data
 ```
 
-## Yeni Projeye Uyarlama
+## Adapting the Boilerplate
 
-1. `prisma/seed.ts` içindeki site metinlerini ve yönetici hesabını değiştirin.
-2. `src/app/layout.tsx` içindeki varsayılan metadata değerlerini güncelleyin.
-3. Yönetim panelinden logo, renk, iletişim, sosyal medya ve ana sayfa
-   bölümlerini yapılandırın.
-4. `NEXT_PUBLIC_SITE_URL` değerini canlı alan adınızla değiştirin.
-5. Gerekirse `next.config.ts` içindeki uzak görsel kurallarını yalnızca
-   kullandığınız kaynaklarla sınırlandırın.
+1. Update the website copy and admin account in `prisma/seed.ts`.
+2. Replace the default metadata in `src/app/layout.tsx`.
+3. Configure the logo, colors, contact details, social links, and homepage
+   sections from the admin panel.
+4. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
+5. Restrict the remote image rules in `next.config.ts` to the sources used by
+   the project when appropriate.
 
 ## Production
 
-Canlı ortamda tüm çevre değişkenlerini tanımlayın ve veritabanı şemasını
-uygulayın. Migration dosyaları kullanıyorsanız dağıtım sırasında
-`npx prisma migrate deploy` çalıştırın. Ardından:
+Define all environment variables in the production environment and apply the
+database schema. If the project uses migration files, run
+`npx prisma migrate deploy` during deployment. Then run:
 
 ```bash
 npm run build
 npm run start
 ```
 
-Vercel dağıtımlarında build komutu Prisma Client üretimini zaten içerir.
+For Vercel deployments, the build command already generates Prisma Client.
