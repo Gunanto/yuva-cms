@@ -1,11 +1,246 @@
 # Next.js CMS Boilerplate
 
-**English** | [Türkçe](README.tr.md)
+**Bahasa Indonesia** | [English](#english)
+
+> Dokumen ini dwibahasa: Bahasa Indonesia dulu, lalu English di bawah.
+> This document is bilingual: Bahasa Indonesia first, then English below.
+
+---
+
+## Bahasa Indonesia
+
+Starter website yang dibangun dengan Next.js App Router, dilengkapi panel
+admin siap pakai, manajemen konten, autentikasi, dan infrastruktur SEO.
+Cocok sebagai fondasi untuk website perusahaan, personal brand, dan proyek
+berbasis konten — termasuk website sekolah.
+
+## Fitur
+
+- Website publik yang responsif dan panel admin yang terlindungi
+- Manajemen pengguna berbasis peran (`SUPER_ADMIN`, `ADMIN`, `EDITOR`)
+- Manajemen posting blog, halaman, halaman bersarang, dan FAQ
+- Pengaturan navigasi dan urutan FAQ dengan drag-and-drop
+- Editor teks kaya berbasis Tiptap
+- Pengaturan bagian beranda, branding, kontak, dan media sosial
+- Pengiriman formulir kontak dan pembatasan laju (rate limiting)
+- Metadata dinamis, Open Graph, JSON-LD, sitemap, dan robots.txt
+- Lapisan data PostgreSQL yang didukung Prisma
+- Pengaturan warna brand dan logo yang dinamis
+
+## Teknologi
+
+- Next.js 16 dan React 19
+- TypeScript
+- Tailwind CSS 4
+- Prisma ORM dan PostgreSQL (rencana: MariaDB — lihat
+  [Rencana Migrasi Database ke MariaDB](#rencana-migrasi-database-ke-mariadb))
+- Auth.js / NextAuth.js
+- React Hook Form dan Zod
+- Tiptap
+- dnd-kit
+
+## Persyaratan
+
+- Node.js 20.9 atau lebih baru
+- npm
+- Database PostgreSQL (saat ini; MariaDB direncanakan — lihat rencana migrasi
+  di bawah)
+
+## Instalasi
+
+Pasang dependensi:
+
+```bash
+npm install
+```
+
+Buat file `.env` di root proyek:
+
+```dotenv
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+AUTH_SECRET="a-strong-random-value"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+```
+
+Anda dapat membuat nilai acak untuk `AUTH_SECRET` dengan:
+
+```bash
+openssl rand -base64 32
+```
+
+Terapkan skema database dan buat data awal:
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+Jalankan server pengembangan:
+
+```bash
+npm run dev
+```
+
+Website akan tersedia di
+[http://localhost:3000](http://localhost:3000), dan login admin di
+[http://localhost:3000/login](http://localhost:3000/login).
+
+## Akun Admin Default
+
+Perintah seed membuat akun berikut untuk pengembangan:
+
+```text
+Email:    admin@example.com
+Password: admin123
+```
+
+Ubah kredensial ini sebelum deploy ke produksi. Sebaiknya ganti nilai
+default di `prisma/seed.ts` dengan nilai yang aman dan spesifik untuk proyek.
+
+## Skrip yang Tersedia
+
+| Perintah | Deskripsi |
+| --- | --- |
+| `npm run dev` | Menjalankan server pengembangan |
+| `npm run build` | Membuat Prisma Client dan build produksi |
+| `npm run start` | Menjalankan server produksi |
+| `npm run lint` | Menjalankan pemeriksaan ESLint |
+| `npm run db:generate` | Membuat Prisma Client |
+| `npm run db:push` | Menerapkan skema ke database |
+| `npm run db:migrate` | Membuat dan menerapkan migrasi pengembangan |
+| `npm run db:seed` | Membuat data awal |
+| `npm run db:studio` | Membuka Prisma Studio |
+
+## Rute Utama
+
+| Rute | Deskripsi |
+| --- | --- |
+| `/` | Beranda publik |
+| `/blog` | Daftar posting blog |
+| `/iletisim` | Halaman kontak |
+| `/login` | Login admin |
+| `/admin/dashboard` | Dasbor admin |
+| `/admin/posts` | Manajemen posting blog |
+| `/admin/pages` | Manajemen halaman |
+| `/admin/faqs` | Manajemen FAQ |
+| `/admin/contact` | Pengiriman kontak |
+| `/admin/settings` | Pengaturan website dan beranda |
+
+## Struktur Proyek
+
+```text
+src/
+├── app/
+│   ├── (auth)/       # Layar autentikasi
+│   ├── (public)/     # Halaman publik
+│   ├── admin/        # Panel admin
+│   └── api/          # Route handler
+├── components/
+│   ├── admin/        # Antarmuka admin
+│   ├── public/       # Komponen website publik
+│   ├── seo/          # Komponen data terstruktur
+│   └── ui/           # Komponen UI yang dapat dipakai ulang
+├── lib/              # Auth, Prisma, validasi, dan utilitas
+└── types/            # Tipe TypeScript
+prisma/
+├── schema.prisma     # Skema database
+└── seed.ts           # Data awal
+```
+
+## Menyesuaikan Boilerplate
+
+1. Perbarui teks website dan akun admin di `prisma/seed.ts`.
+2. Ganti metadata default di `src/app/layout.tsx`.
+3. Atur logo, warna, detail kontak, tautan sosial, dan bagian beranda dari
+   panel admin.
+4. Atur `NEXT_PUBLIC_SITE_URL` ke domain produksi.
+5. Batasi aturan gambar jarak jauh di `next.config.ts` ke sumber yang
+   digunakan proyek bila perlu.
+
+## Rencana Migrasi Database ke MariaDB
+
+**Status: rencana — kode belum diubah.** Bagian ini hanya mendokumentasikan
+rencana. Saat ini proyek masih memakai PostgreSQL.
+
+### Tujuan
+
+Mengganti database dari PostgreSQL ke MariaDB agar sesuai dengan hosting /
+infrastruktur yang sudah memakai MariaDB, tanpa mengubah fitur aplikasi.
+
+### Kenapa migrasi ini dinilai ringan
+
+Skema di `prisma/schema.prisma` sudah diperiksa: seluruh akses data memakai
+Prisma Client biasa, tanpa SQL mentah (`$queryRaw` / `$executeRaw`) dan tanpa
+fungsi khusus PostgreSQL. Yang dipakai skema ini dan didukung MariaDB lewat
+provider `mysql` di Prisma:
+
+- ID string `cuid()`
+- Enum `Role`, `NavItemType`, dan `ContactSubmissionStatus`
+- Kolom `@db.Text` (konten posting/halaman, jawaban FAQ, pesan kontak)
+- Kolom `Json` (`workingHours` di `SiteSettings`)
+
+### Perubahan yang direncanakan
+
+1. Di `prisma/schema.prisma`, ganti datasource:
+   ```prisma
+   datasource db {
+     provider = "mysql"
+     url      = env("DATABASE_URL")
+   }
+   ```
+   Hapus baris `directUrl` — itu khusus PostgreSQL.
+2. Di `.env`, ganti `DATABASE_URL` (dan hapus `DIRECT_URL`):
+   ```dotenv
+   DATABASE_URL="mysql://USER:PASSWORD@HOST:3306/DATABASE"
+   ```
+3. Buat database MariaDB dengan charset `utf8mb4`.
+4. Jalankan ulang Prisma dan data awal:
+   ```bash
+   npx prisma generate
+   npm run db:push
+   npm run db:seed
+   ```
+   Untuk lingkungan yang memakai file migrasi, gunakan
+   `npm run db:migrate` sebagai gantinya, lalu `npx prisma migrate deploy`
+   saat produksi.
+
+### Persyaratan MariaDB
+
+- MariaDB **10.6 atau lebih baru**, disarankan **10.11 LTS**, supaya tipe
+  `Json` dan enum stabil.
+- Prisma memperlakukan MariaDB lewat provider `mysql`.
+
+### Pengujian setelah migrasi
+
+- Login admin (`admin@example.com` / `admin123` di lingkungan pengembangan).
+- CRUD posting, halaman, FAQ, dan pengiriman kontak.
+- Simpan dan tampilkan pengaturan situs, termasuk jam kerja (`workingHours`).
+- Periksa peran pengguna (`SUPER_ADMIN`, `ADMIN`, `EDITOR`).
+
+## Produksi
+
+Tentukan semua environment variable di lingkungan produksi dan terapkan
+skema database. Jika proyek memakai file migrasi, jalankan
+`npx prisma migrate deploy` saat deployment. Lalu jalankan:
+
+```bash
+npm run build
+npm run start
+```
+
+Untuk deployment Vercel, perintah build sudah membuat Prisma Client.
+
+---
+
+## English
+
+<a id="english"></a>
 
 A website starter built with the Next.js App Router, featuring a ready-to-use
 admin panel, content management, authentication, and SEO infrastructure. It can
 serve as a foundation for corporate websites, personal brands, and
-content-driven projects.
+content-driven projects — including a school website.
 
 ## Features
 
@@ -25,7 +260,8 @@ content-driven projects.
 - Next.js 16 and React 19
 - TypeScript
 - Tailwind CSS 4
-- Prisma ORM and PostgreSQL
+- Prisma ORM and PostgreSQL (planned: MariaDB — see
+  [Database Migration Plan to MariaDB](#database-migration-plan-to-mariadb))
 - Auth.js / NextAuth.js
 - React Hook Form and Zod
 - Tiptap
@@ -35,7 +271,8 @@ content-driven projects.
 
 - Node.js 20.9 or later
 - npm
-- PostgreSQL database
+- PostgreSQL database (current; MariaDB is planned — see the migration plan
+  below)
 
 ## Installation
 
@@ -148,6 +385,66 @@ prisma/
 4. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
 5. Restrict the remote image rules in `next.config.ts` to the sources used by
    the project when appropriate.
+
+## Database Migration Plan to MariaDB
+
+**Status: planned — no code has been changed yet.** This section only
+documents the plan. The project currently still uses PostgreSQL.
+
+### Goal
+
+Replace the database from PostgreSQL with MariaDB to match hosting /
+infrastructure that already uses MariaDB, without changing any application
+features.
+
+### Why this migration is considered light
+
+The schema in `prisma/schema.prisma` was checked: all data access goes through
+the regular Prisma Client, with no raw SQL (`$queryRaw` / `$executeRaw`) and no
+PostgreSQL-specific functions. Everything this schema uses is supported by
+MariaDB through Prisma's `mysql` provider:
+
+- String `cuid()` IDs
+- Enums `Role`, `NavItemType`, and `ContactSubmissionStatus`
+- `@db.Text` columns (post/page content, FAQ answers, contact messages)
+- A `Json` column (`workingHours` in `SiteSettings`)
+
+### Planned changes
+
+1. In `prisma/schema.prisma`, change the datasource:
+   ```prisma
+   datasource db {
+     provider = "mysql"
+     url      = env("DATABASE_URL")
+   }
+   ```
+   Remove the `directUrl` line — it is PostgreSQL-specific.
+2. In `.env`, replace `DATABASE_URL` (and remove `DIRECT_URL`):
+   ```dotenv
+   DATABASE_URL="mysql://USER:PASSWORD@HOST:3306/DATABASE"
+   ```
+3. Create the MariaDB database with the `utf8mb4` charset.
+4. Re-run Prisma and the initial data:
+   ```bash
+   npx prisma generate
+   npm run db:push
+   npm run db:seed
+   ```
+   For environments using migration files, use `npm run db:migrate` instead,
+   then `npx prisma migrate deploy` in production.
+
+### MariaDB requirements
+
+- MariaDB **10.6 or newer**, preferably **10.11 LTS**, so the `Json` type
+  and enums behave reliably.
+- Prisma treats MariaDB through the `mysql` provider.
+
+### Testing after the migration
+
+- Admin login (`admin@example.com` / `admin123` in development).
+- CRUD for posts, pages, FAQs, and contact submissions.
+- Save and display site settings, including working hours (`workingHours`).
+- Check user roles (`SUPER_ADMIN`, `ADMIN`, `EDITOR`).
 
 ## Production
 
