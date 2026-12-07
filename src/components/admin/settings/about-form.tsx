@@ -15,6 +15,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Save } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 interface AboutFormProps {
   initialData: AboutSettingsFormData;
@@ -98,17 +99,13 @@ export function AboutForm({ initialData }: AboutFormProps) {
             />
           </div>
 
-          <div>
-            <Label htmlFor="aboutImage">URL Gambar</Label>
-            <Input
-              id="aboutImage"
-              {...register("aboutImage")}
-              placeholder="https://example.com/image.jpg"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              Gambar yang ditampilkan di bagian ini (opsional)
-            </p>
-          </div>
+          <ImageUploadField
+            id="aboutImage"
+            label="Gambar"
+            value={watch("aboutImage")}
+            onChange={(value) => setValue("aboutImage", value, { shouldDirty: true })}
+            helpText="Gambar yang ditampilkan di bagian ini (opsional)"
+          />
 
           <div>
             <Label htmlFor="aboutImagePosition">Posisi Gambar</Label>

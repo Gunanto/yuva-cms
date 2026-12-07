@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button, Input, Label, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { brandingSettingsSchema, BrandingSettingsFormData } from "@/lib/validations";
 import { Save, Palette, Image } from "lucide-react";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 interface BrandingSettingsFormProps {
   initialData: BrandingSettingsFormData;
@@ -65,46 +66,30 @@ export function BrandingSettingsForm({ initialData }: BrandingSettingsFormProps)
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="logo">Logo URL</Label>
-            <Input
-              id="logo"
-              {...register("logo")}
-              placeholder="https://example.com/logo.png"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              Ukuran yang disarankan: 200x60px (PNG atau SVG)
-            </p>
-            {logo && (
-              <div className="mt-2 p-4 bg-gray-100 rounded-lg inline-block">
-                <img src={logo} alt="Pratinjau logo" className="h-12 object-contain" />
-              </div>
-            )}
-          </div>
+          <ImageUploadField
+            id="logo"
+            label="Logo"
+            value={logo}
+            onChange={(value) => setValue("logo", value, { shouldDirty: true })}
+            helpText="Ukuran yang disarankan: 200x60px (PNG atau SVG)"
+          />
 
-          <div>
-            <Label htmlFor="logoDark">Logo (Tema Gelap)</Label>
-            <Input
-              id="logoDark"
-              {...register("logoDark")}
-              placeholder="https://example.com/logo-dark.png"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              Logo alternatif untuk latar gelap (opsional)
-            </p>
-          </div>
+          <ImageUploadField
+            id="logoDark"
+            label="Logo (Tema Gelap)"
+            value={watch("logoDark")}
+            onChange={(value) => setValue("logoDark", value, { shouldDirty: true })}
+            helpText="Logo alternatif untuk latar gelap (opsional)"
+          />
 
-          <div>
-            <Label htmlFor="favicon">Favicon URL</Label>
-            <Input
-              id="favicon"
-              {...register("favicon")}
-              placeholder="https://example.com/favicon.ico"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              Ikon yang muncul di tab peramban (32x32px)
-            </p>
-          </div>
+          <ImageUploadField
+            id="favicon"
+            label="Favicon"
+            value={watch("favicon")}
+            onChange={(value) => setValue("favicon", value, { shouldDirty: true })}
+            helpText="Ikon yang muncul di tab peramban (32x32px)"
+            accept="image/x-icon,image/vnd.microsoft.icon,image/png,image/svg+xml"
+          />
         </CardContent>
       </Card>
 

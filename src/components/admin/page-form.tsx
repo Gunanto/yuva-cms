@@ -18,6 +18,7 @@ import {
   Select,
 } from "@/components/ui";
 import { SEOFields } from "./seo-fields";
+import { ImageUploadField } from "./image-upload-field";
 import { pageSchema, PageFormData } from "@/lib/validations";
 import { slugify } from "@/lib/utils";
 import { Trash2, FolderTree } from "lucide-react";
@@ -206,14 +207,12 @@ export function PageForm({
             </div>
           </div>
 
-          <div>
-            <Label htmlFor="coverImage">URL Gambar Sampul</Label>
-            <Input
-              id="coverImage"
-              {...register("coverImage")}
-              placeholder="https://example.com/image.jpg"
-            />
-          </div>
+          <ImageUploadField
+            id="coverImage"
+            label="Gambar Sampul"
+            value={watch("coverImage")}
+            onChange={(value) => setValue("coverImage", value, { shouldDirty: true })}
+          />
 
           <div className="flex items-center gap-6">
             <Switch
@@ -255,7 +254,7 @@ export function PageForm({
         </CardContent>
       </Card>
 
-      <SEOFields register={register} watch={watch} errors={errors} />
+      <SEOFields register={register} watch={watch} setValue={setValue} errors={errors} />
 
       <div className="flex items-center justify-between">
         <div>

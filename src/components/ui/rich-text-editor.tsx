@@ -26,9 +26,10 @@ import {
   Redo,
   Code,
   ImageIcon,
+  Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useCallback, ReactNode } from "react";
+import { useCallback, useRef, ReactNode } from "react";
 
 // Move ToolbarButton outside the component to fix ESLint error
 interface ToolbarButtonProps {
@@ -136,7 +137,9 @@ export function RichTextEditor({
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
   }, [editor]);
 
-  const addImage = useCallback(() => {
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  const addImageFromUrl = useCallback(() => {
     if (!editor) return;
 
     const url = window.prompt("Masukkan URL gambar:");
@@ -145,6 +148,33 @@ export function RichTextEditor({
       editor.chain().focus().setImage({ src: url }).run();
     }
   }, [editor]);
+
+  const uploadImage = useCallback(
+    async (file: File) => {
+      if (!editor) return;
+      if (!file.type.startsWith("image/")) {
+        window.alert("Berkas harus berupa gambar.");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        window.alert("Ukuran gambar melebihi 5 MB.");
+        return;
+      }
+      const formData = new FormData();
+      formData.append("file", file);
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      }).catch(() => null);
+      const result = await response?.json().catch(() => null);
+      if (!response?.ok || !result?.url) {
+        window.alert(result?.error || "Unggahan gambar gagal, coba lagi.");
+        return;
+      }
+      editor.chain().focus().setImage({ src: result.url }).run();
+    },
+    [editor],
+  );
 
   if (!editor) {
     return (
@@ -306,11 +336,28 @@ export function RichTextEditor({
 
         {/* Image */}
         <ToolbarButton
-          onClick={addImage}
-          title="Tambah Gambar"
+          onClick={() => imageInputRef.current?.click()}
+          title="Unggah Gambar"
         >
           <ImageIcon className="h-4 w-4" />
         </ToolbarButton>
+        <ToolbarButton
+          onClick={addImageFromUrl}
+          title="Tambah Gambar dari URL"
+        >
+          <Globe className="h-4 w-4" />
+        </ToolbarButton>
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) uploadImage(file);
+            e.target.value = "";
+          }}
+        />
       </div>
 
       {/* Editor */}

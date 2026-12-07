@@ -14,6 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Image as ImageIcon, Save } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 interface HeroFormProps {
   initialData: HeroSettingsFormData;
@@ -174,17 +175,13 @@ export function HeroForm({ initialData }: HeroFormProps) {
             <h3 className="font-medium text-gray-900">Gambar Hero</h3>
           </div>
 
-          <div>
-            <Label htmlFor="heroImage">URL Gambar</Label>
-            <Input
-              id="heroImage"
-              {...register("heroImage")}
-              placeholder="https://example.com/hero-image.jpg"
-            />
-            <p className="mt-1 text-xs text-gray-500">
-              Gambar utama yang ditampilkan di bagian hero
-            </p>
-          </div>
+          <ImageUploadField
+            id="heroImage"
+            label="Gambar Hero"
+            value={watch("heroImage")}
+            onChange={(value) => setValue("heroImage", value, { shouldDirty: true })}
+            helpText="Gambar utama yang ditampilkan di bagian hero"
+          />
         </CardContent>
       </Card>
 

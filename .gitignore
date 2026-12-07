@@ -42,3 +42,6 @@ next-env.d.ts
 
 # contoh env tetap dilacak
 !.env.example
+
+# gambar hasil unggahan panel admin
+/uploads/

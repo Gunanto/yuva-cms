@@ -1,6 +1,7 @@
 "use client";
 
-import { UseFormRegister, UseFormWatch, FieldErrors } from "react-hook-form";
+import { UseFormRegister, UseFormWatch, UseFormSetValue, FieldErrors } from "react-hook-form";
+import { ImageUploadField } from "./image-upload-field";
 import { Input, Textarea, Label, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -8,6 +9,7 @@ import { cn } from "@/lib/utils";
 interface SEOFieldsProps {
   register: UseFormRegister<any>;
   watch: UseFormWatch<any>;
+  setValue: UseFormSetValue<any>;
   errors: FieldErrors;
 }
 
@@ -27,7 +29,7 @@ function CharacterCount({ current, recommended, max }: { current: number; recomm
   );
 }
 
-export function SEOFields({ register, watch, errors }: SEOFieldsProps) {
+export function SEOFields({ register, watch, setValue, errors }: SEOFieldsProps) {
   const metaTitle = watch("metaTitle") || "";
   const metaDescription = watch("metaDescription") || "";
 
@@ -80,17 +82,13 @@ export function SEOFields({ register, watch, errors }: SEOFieldsProps) {
           />
         </div>
 
-        <div>
-          <Label htmlFor="ogImage">Gambar Media Sosial (OG Image)</Label>
-          <Input
-            id="ogImage"
-            {...register("ogImage")}
-            placeholder="https://example.com/og-image.jpg"
-          />
-          <p className="mt-1 text-xs text-gray-500">
-            Gambar yang tampil saat dibagikan di media sosial. Disarankan: 1200x630px
-          </p>
-        </div>
+        <ImageUploadField
+          id="ogImage"
+          label="Gambar Media Sosial (OG Image)"
+          value={watch("ogImage")}
+          onChange={(value) => setValue("ogImage", value, { shouldDirty: true })}
+          helpText="Gambar yang tampil saat dibagikan di media sosial. Disarankan: 1200x630px"
+        />
       </CardContent>
     </Card>
   );

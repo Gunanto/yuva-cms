@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Input, Textarea, Label, Switch, Card, CardContent, RichTextEditor } from "@/components/ui";
 import { SEOFields } from "./seo-fields";
+import { ImageUploadField } from "./image-upload-field";
 import { ContentAnalysis } from "./content-analysis";
 import { postSchema, PostFormData } from "@/lib/validations";
 import { slugify } from "@/lib/utils";
@@ -154,14 +155,12 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
             excerpt={excerpt}
           />
 
-          <div>
-            <Label htmlFor="coverImage">URL Gambar Sampul</Label>
-            <Input
-              id="coverImage"
-              {...register("coverImage")}
-              placeholder="https://example.com/image.jpg"
-            />
-          </div>
+          <ImageUploadField
+            id="coverImage"
+            label="Gambar Sampul"
+            value={watch("coverImage")}
+            onChange={(value) => setValue("coverImage", value, { shouldDirty: true })}
+          />
 
           <div className="flex items-center gap-2">
             <Switch
@@ -173,7 +172,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
         </CardContent>
       </Card>
 
-      <SEOFields register={register} watch={watch} errors={errors} />
+      <SEOFields register={register} watch={watch} setValue={setValue} errors={errors} />
 
       <div className="flex items-center justify-between">
         <div>
