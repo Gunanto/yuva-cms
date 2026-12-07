@@ -3,8 +3,8 @@
 # Deploy Yuva CMS ke VPS Debian/Ubuntu dengan Bun + MariaDB.
 #
 # Contoh:
-#   sudo DOMAIN=cms.example.com ./deploy.sh
-#   sudo DOMAIN=cms.example.com ENABLE_HTTPS=1 CERTBOT_EMAIL=admin@example.com ./deploy.sh
+#   sudo DOMAIN=web.smpn1punggur.web.id ./deploy.sh
+#   sudo DOMAIN=web.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
 #
 # Menjalankan ulang skrip ini aman untuk update: .env yang sudah ada tidak
 # ditimpa dan seed hanya berjalan otomatis pada instalasi pertama.
@@ -44,8 +44,8 @@ Deploy Yuva CMS (Bun + MariaDB) ke VPS Debian/Ubuntu.
 
 Penggunaan:
   sudo ./deploy.sh
-  sudo DOMAIN=cms.example.com ./deploy.sh
-  sudo DOMAIN=cms.example.com ENABLE_HTTPS=1 CERTBOT_EMAIL=admin@example.com ./deploy.sh
+  sudo DOMAIN=web.smpn1punggur.web.id ./deploy.sh
+  sudo DOMAIN=web.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
 
 Variabel opsional:
   APP_DIR         Direktori aplikasi (default: repo ini, atau /var/www/yuva-cms)
