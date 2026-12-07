@@ -12,7 +12,8 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "bun prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:translate-id": "bun prisma/translate-defaults-id.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

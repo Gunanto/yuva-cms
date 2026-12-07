@@ -5,7 +5,7 @@ export default async function AboutSettingsPage() {
   const settings = await db.siteSettings.findFirst();
 
   const initialData = {
-    aboutTitle: settings?.aboutTitle || "Hakkımda",
+    aboutTitle: settings?.aboutTitle || "Tentang Kami",
     aboutContent: settings?.aboutContent || "",
     aboutImage: settings?.aboutImage || "",
     aboutBtnText: settings?.aboutBtnText || "",
@@ -17,7 +17,7 @@ export default async function AboutSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Hakkımda Bölümü</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Bagian Tentang Kami</h1>
       <AboutForm initialData={initialData} />
     </div>
   );

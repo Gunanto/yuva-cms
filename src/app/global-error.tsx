@@ -15,7 +15,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="tr">
+    <html lang="id">
       <body>
         <div
           style={{
@@ -55,7 +55,7 @@ export default function GlobalError({
                 marginBottom: "1rem",
               }}
             >
-              Kritik Hata
+              Kesalahan Kritis
             </h1>
             <p
               style={{
@@ -64,7 +64,7 @@ export default function GlobalError({
                 marginBottom: "2rem",
               }}
             >
-              Uygulama yüklenirken bir hata oluştu. Lütfen sayfayı yenileyin.
+              Terjadi kesalahan saat memuat aplikasi. Silakan muat ulang halaman.
             </p>
 
             {/* Button */}
@@ -85,7 +85,7 @@ export default function GlobalError({
               }}
             >
               <RefreshCw style={{ width: "1.25rem", height: "1.25rem" }} />
-              Sayfayı Yenile
+              Muat Ulang Halaman
             </button>
           </div>
         </div>

@@ -12,7 +12,7 @@ export default async function NewUserPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Yeni Kullanıcı</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Pengguna Baru</h1>
       <UserForm />
     </div>
   );

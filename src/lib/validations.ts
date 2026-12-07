@@ -9,9 +9,9 @@ const seoFields = {
 };
 
 export const postSchema = z.object({
-  title: z.string().min(1, "Başlık gerekli"),
-  slug: z.string().min(1, "URL slug gerekli"),
-  content: z.string().min(1, "İçerik gerekli"),
+  title: z.string().min(1, "Judul wajib diisi"),
+  slug: z.string().min(1, "URL slug wajib diisi"),
+  content: z.string().min(1, "Konten wajib diisi"),
   excerpt: z.string().optional(),
   coverImage: z.string().optional(),
   published: z.boolean(),
@@ -20,10 +20,10 @@ export const postSchema = z.object({
 });
 
 export const pageSchema = z.object({
-  title: z.string().min(1, "Başlık gerekli"),
-  slug: z.string().min(1, "URL slug gerekli"),
-  description: z.string().min(1, "Açıklama gerekli"),
-  content: z.string().min(1, "İçerik gerekli"),
+  title: z.string().min(1, "Judul wajib diisi"),
+  slug: z.string().min(1, "URL slug wajib diisi"),
+  description: z.string().min(1, "Deskripsi wajib diisi"),
+  content: z.string().min(1, "Konten wajib diisi"),
   icon: z.string().optional(),
   coverImage: z.string().optional(),
   order: z.number(),
@@ -36,7 +36,7 @@ export const pageSchema = z.object({
 
 // Settings schemas - split into sections
 export const generalSettingsSchema = z.object({
-  siteName: z.string().min(1, "Site adı gerekli"),
+  siteName: z.string().min(1, "Nama situs wajib diisi"),
   siteDescription: z.string().optional(),
 });
 
@@ -57,7 +57,7 @@ const workingHourSchema = z.object({
 });
 
 export const contactSettingsSchema = z.object({
-  contactEmail: z.string().email("Geçerli e-posta giriniz").optional().or(z.literal("")),
+  contactEmail: z.string().email("Masukkan email yang valid").optional().or(z.literal("")),
   contactPhone: z.string().optional(),
   contactPhone2: z.string().optional(),
   whatsapp: z.string().optional(),
@@ -137,8 +137,8 @@ export const aboutSettingsSchema = z.object({
 
 // FAQ schema
 export const faqSchema = z.object({
-  question: z.string().min(1, "Soru gerekli"),
-  answer: z.string().min(1, "Cevap gerekli"),
+  question: z.string().min(1, "Pertanyaan wajib diisi"),
+  answer: z.string().min(1, "Jawaban wajib diisi"),
   order: z.number(),
   published: z.boolean(),
 });
@@ -166,7 +166,7 @@ export const settingsSchema = z.object({
 export const navItemTypeEnum = z.enum(["INTERNAL", "EXTERNAL", "PAGE"]);
 
 export const navItemSchema = z.object({
-  title: z.string().min(1, "Başlık gerekli"),
+  title: z.string().min(1, "Judul wajib diisi"),
   href: z.string().nullable().optional(),
   type: navItemTypeEnum,
   order: z.number().default(0),
@@ -202,18 +202,18 @@ export type WorkingHours = z.infer<typeof contactSettingsSchema>["workingHours"]
 export const roleEnum = z.enum(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
 
 export const userSchema = z.object({
-  email: z.string().email("Geçerli e-posta adresi giriniz"),
-  name: z.string().min(1, "İsim gerekli"),
+  email: z.string().email("Masukkan alamat email yang valid"),
+  name: z.string().min(1, "Nama wajib diisi"),
   role: roleEnum,
-  password: z.string().min(6, "Şifre en az 6 karakter olmalı").optional(),
+  password: z.string().min(6, "Kata sandi harus minimal 6 karakter").optional(),
 });
 
 export const userCreateSchema = userSchema.extend({
-  password: z.string().min(6, "Şifre en az 6 karakter olmalı"),
+  password: z.string().min(6, "Kata sandi harus minimal 6 karakter"),
 });
 
 export const userUpdateSchema = userSchema.partial().extend({
-  email: z.string().email("Geçerli e-posta adresi giriniz").optional(),
+  email: z.string().email("Masukkan alamat email yang valid").optional(),
 });
 
 export type UserFormData = z.infer<typeof userSchema>;

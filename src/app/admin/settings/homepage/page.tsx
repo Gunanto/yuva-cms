@@ -4,20 +4,20 @@ import Link from "next/link";
 
 const sections = [
   {
-    title: "Hero Bölümü",
-    description: "Ana sayfa başlık, alt başlık ve butonları düzenleyin",
+    title: "Bagian Hero",
+    description: "Ubah judul, subjudul, dan tombol beranda",
     href: "/admin/settings/homepage/hero",
     icon: Sparkles,
   },
   {
-    title: "Hakkımda Bölümü",
-    description: "Hakkımda içeriği, görsel ve buton ayarları",
+    title: "Bagian Tentang Kami",
+    description: "Pengaturan konten, gambar, dan tombol Tentang Kami",
     href: "/admin/settings/homepage/about",
     icon: User,
   },
   {
-    title: "Bölüm Ayarları",
-    description: "Hizmetler, Blog, SSS ve CTA bölümlerini yapılandırın",
+    title: "Pengaturan Bagian",
+    description: "Atur bagian Layanan, Blog, FAQ, dan CTA",
     href: "/admin/settings/homepage/sections",
     icon: LayoutGrid,
   },
@@ -27,7 +27,7 @@ export default function HomepageSettingsPage() {
   return (
     <div>
       <h1 className="mb-8 text-2xl font-bold text-gray-900">
-        Ana Sayfa Ayarları
+        Pengaturan Beranda
       </h1>
 
       <div className="grid gap-4 sm:grid-cols-2">

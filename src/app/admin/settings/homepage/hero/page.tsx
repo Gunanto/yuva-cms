@@ -5,12 +5,12 @@ export default async function HeroSettingsPage() {
   const settings = await db.siteSettings.findFirst();
 
   const initialData = {
-    heroTitle: settings?.heroTitle || "Web Sitemize Hoş Geldiniz",
-    heroHighlightedWord: settings?.heroHighlightedWord || "Hoş Geldiniz",
+    heroTitle: settings?.heroTitle || "Selamat Datang di Situs Web Kami",
+    heroHighlightedWord: settings?.heroHighlightedWord || "Selamat Datang",
     heroSubtitle: settings?.heroSubtitle || "",
-    heroPrimaryBtnText: settings?.heroPrimaryBtnText || "Başlayın",
+    heroPrimaryBtnText: settings?.heroPrimaryBtnText || "Mulai",
     heroPrimaryBtnLink: settings?.heroPrimaryBtnLink || "/iletisim",
-    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Hakkımda",
+    heroSecondaryBtnText: settings?.heroSecondaryBtnText || "Tentang Kami",
     heroSecondaryBtnLink: settings?.heroSecondaryBtnLink || "/hakkimda",
     heroImage: settings?.heroImage || "",
     heroStatsYears: settings?.heroStatsYears ?? 15,
@@ -20,7 +20,7 @@ export default async function HeroSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Hero Bölümü</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Bagian Hero</h1>
       <HeroForm initialData={initialData} />
     </div>
   );

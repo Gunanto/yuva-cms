@@ -114,7 +114,7 @@ export function SocialSettingsForm({ initialData }: SocialSettingsFormProps) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -126,12 +126,12 @@ export function SocialSettingsForm({ initialData }: SocialSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Share2 className="h-5 w-5" />
-            Sosyal Medya Hesapları
+            Akun Media Sosial
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-gray-600 mb-6">
-            Sosyal medya hesaplarınızın linklerini girin. Boş bırakılan alanlar sitede gösterilmeyecektir.
+            Masukkan tautan akun media sosial Anda. Kolom yang dikosongkan tidak akan ditampilkan di situs.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -160,12 +160,12 @@ export function SocialSettingsForm({ initialData }: SocialSettingsFormProps) {
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-            Ayarlar kaydedildi!
+            Pengaturan tersimpan!
           </span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

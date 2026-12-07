@@ -40,7 +40,7 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -52,33 +52,33 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Globe className="h-5 w-5" />
-            Site Bilgileri
+            Informasi Situs
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div>
-            <Label htmlFor="siteName">Site Adı</Label>
+            <Label htmlFor="siteName">Nama Situs</Label>
             <Input
               id="siteName"
               {...register("siteName")}
               error={errors.siteName?.message}
-              placeholder="Web Sitem"
+              placeholder="Situs Saya"
             />
             <p className="mt-1.5 text-xs text-gray-500">
-              Sitenizin başlık çubuğunda ve logoda görünecek isim
+              Nama yang muncul di bilah judul dan logo situs Anda
             </p>
           </div>
 
           <div>
-            <Label htmlFor="siteDescription">Site Açıklaması</Label>
+            <Label htmlFor="siteDescription">Deskripsi Situs</Label>
             <Textarea
               id="siteDescription"
               {...register("siteDescription")}
-              placeholder="Site hakkında kısa açıklama (SEO için)"
+              placeholder="Deskripsi singkat tentang situs (untuk SEO)"
               className="min-h-[120px]"
             />
             <p className="mt-1.5 text-xs text-gray-500">
-              Bu açıklama arama motorlarında sitenizin altında görünecektir
+              Deskripsi ini akan muncul di bawah situs Anda pada hasil mesin pencari
             </p>
           </div>
         </CardContent>
@@ -88,21 +88,21 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5" />
-            SEO Önizlemesi
+            Pratinjau SEO
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
             <p className="text-sm text-blue-600 truncate">example.com</p>
             <p className="text-lg text-blue-800 font-medium mt-1">
-              {initialData.siteName || "Site Adı"}
+              {initialData.siteName || "Nama Situs"}
             </p>
             <p className="text-sm text-gray-600 mt-1 line-clamp-2">
-              {initialData.siteDescription || "Site açıklaması burada görünecek..."}
+              {initialData.siteDescription || "Deskripsi situs akan muncul di sini..."}
             </p>
           </div>
           <p className="mt-3 text-xs text-gray-500">
-            Bu, sitenizin Google arama sonuçlarında nasıl görüneceğinin bir örneğidir
+            Ini contoh tampilan situs Anda pada hasil pencarian Google
           </p>
         </CardContent>
       </Card>
@@ -113,12 +113,12 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-            Ayarlar kaydedildi!
+            Pengaturan tersimpan!
           </span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

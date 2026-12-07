@@ -22,13 +22,13 @@ interface FooterProps {
 }
 
 const dayNames: Record<string, string> = {
-  monday: "Pazartesi",
-  tuesday: "Salı",
-  wednesday: "Çarşamba",
-  thursday: "Perşembe",
-  friday: "Cuma",
-  saturday: "Cumartesi",
-  sunday: "Pazar",
+  monday: "Senin",
+  tuesday: "Selasa",
+  wednesday: "Rabu",
+  thursday: "Kamis",
+  friday: "Jumat",
+  saturday: "Sabtu",
+  sunday: "Minggu",
 };
 
 const days = [
@@ -95,7 +95,7 @@ export function Footer({
             </Link>
             <p className="mt-5 text-gray-600 leading-relaxed">
               {siteDescription ||
-                "Uzman hizmetlerimizle her zaman yanınızdayız."}
+                "Kami selalu siap membantu Anda dengan layanan profesional."}
             </p>
 
             {/* Social Media Icons */}
@@ -204,7 +204,7 @@ export function Footer({
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
-              Hızlı Bağlantılar
+              Tautan Cepat
             </h3>
             <ul className="mt-5 space-y-3">
               <li>
@@ -213,16 +213,16 @@ export function Footer({
                   className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />
-                  Ana Sayfa
+                  Beranda
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/hakkimda"
+                  href="/tentang"
                   className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />
-                  Hakkımda
+                  Tentang Kami
                 </Link>
               </li>
               {hasBlogPosts && (
@@ -238,11 +238,11 @@ export function Footer({
               )}
               <li>
                 <Link
-                  href="/iletisim"
+                  href="/kontak"
                   className="text-gray-600 hover:text-brand-accent transition-colors inline-flex items-center group"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-accent/50 mr-3 group-hover:bg-brand-accent transition-colors" />
-                  İletişim
+                  Kontak
                 </Link>
               </li>
             </ul>
@@ -251,7 +251,7 @@ export function Footer({
           {/* Contact Info */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
-              İletişim
+              Kontak
             </h3>
             <ul className="mt-5 space-y-3 text-gray-600">
               {contactPhone && (
@@ -367,7 +367,7 @@ export function Footer({
           {/* Working Hours */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider">
-              Çalışma Saatleri
+              Jam Layanan
             </h3>
             <div className="mt-5 rounded-2xl bg-white/80 backdrop-blur-sm p-4 shadow-soft">
               <ul className="space-y-2 text-sm text-gray-600">
@@ -388,7 +388,7 @@ export function Footer({
                           }
                         >
                           {hours.closed
-                            ? "Kapalı"
+                            ? "Tutup"
                             : `${hours.open} - ${hours.close}`}
                         </span>
                       </li>
@@ -398,7 +398,7 @@ export function Footer({
                   <>
                     <li className="flex justify-between py-1">
                       <span className="font-medium text-gray-700">
-                        Pazartesi - Cuma
+                        Senin - Jumat
                       </span>
                       <span className="text-brand-accent font-medium">
                         09:00 - 18:00
@@ -406,15 +406,15 @@ export function Footer({
                     </li>
                     <li className="flex justify-between py-1">
                       <span className="font-medium text-gray-700">
-                        Cumartesi
+                        Sabtu
                       </span>
                       <span className="text-brand-accent font-medium">
                         09:00 - 14:00
                       </span>
                     </li>
                     <li className="flex justify-between py-1">
-                      <span className="font-medium text-gray-700">Pazar</span>
-                      <span className="text-red-500">Kapalı</span>
+                      <span className="font-medium text-gray-700">Minggu</span>
+                      <span className="text-red-500">Tutup</span>
                     </li>
                   </>
                 )}
@@ -426,8 +426,7 @@ export function Footer({
         <div className="mt-14 pt-8 border-t border-gray-200">
           <p className="text-center text-sm text-gray-500">
             © {currentYear}{" "}
-            <span className="font-medium text-gray-700">{siteName}</span>. Tüm
-            hakları saklıdır.
+            <span className="font-medium text-gray-700">{siteName}</span>. Seluruh hak cipta dilindungi.
           </p>
         </div>
       </div>

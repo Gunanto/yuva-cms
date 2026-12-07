@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (existingUser) {
-      return NextResponse.json({ error: "Bu e-posta adresi zaten kullanılıyor" }, { status: 400 });
+      return NextResponse.json({ error: "Alamat email ini sudah digunakan" }, { status: 400 });
     }
 
     // Hash password

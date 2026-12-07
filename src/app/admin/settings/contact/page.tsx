@@ -27,7 +27,7 @@ export default async function ContactSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">İletişim Bilgileri</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Informasi Kontak</h1>
       <ContactSettingsForm initialData={initialData} />
     </div>
   );

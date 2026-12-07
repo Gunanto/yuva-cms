@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drseldaunal.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,7 +23,7 @@ export async function generateMetadata({
   });
 
   if (!post) {
-    return { title: "Yazı Bulunamadı" };
+    return { title: "Artikel Tidak Ditemukan" };
   }
 
   const title = post.metaTitle || post.title;
@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     take: 3,
   });
 
-  const publisherName = settings?.siteName || "Dr. Sunal Dermatoloji";
+  const publisherName = settings?.siteName || "Situs Saya";
   const postUrl = `${BASE_URL}/blog/${slug}`;
 
   return (
@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
       <BreadcrumbJsonLd
         items={[
-          { name: "Ana Sayfa", url: BASE_URL },
+          { name: "Beranda", url: BASE_URL },
           { name: "Blog", url: `${BASE_URL}/blog` },
           { name: post.title, url: postUrl },
         ]}
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-2 text-sm text-gray-600">
               <Link href="/" className="hover:text-brand-accent">
-                Ana Sayfa
+                Beranda
               </Link>
               <ChevronRight className="h-4 w-4" />
               <Link href="/blog" className="hover:text-brand-accent">
@@ -183,7 +183,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       href="/blog"
                       className="text-brand-accent hover:text-brand-secondary font-medium"
                     >
-                      ← Tüm Yazılara Dön
+                      ← Kembali ke Semua Artikel
                     </Link>
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <section className="bg-gray-50 py-12">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-8">
-                Diğer Yazılar
+                Artikel Lainnya
               </h2>
               <div className="grid gap-8 md:grid-cols-3">
                 {relatedPosts.map((relatedPost) => (

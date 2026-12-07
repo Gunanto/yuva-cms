@@ -33,7 +33,7 @@ export default async function EditUserPage({ params }: EditUserPageProps) {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Kullanıcı Düzenle</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Ubah Pengguna</h1>
       <UserForm
         initialData={{
           id: user.id,

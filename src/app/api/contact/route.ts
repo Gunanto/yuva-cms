@@ -7,8 +7,8 @@ import { z } from "zod";
 const phoneRegex = /^(\+90|0)?[5][0-9]{9}$/;
 
 const contactSchema = z.object({
-  name: z.string().min(2, "İsim en az 2 karakter olmalı"),
-  email: z.string().email("Geçerli bir e-posta adresi giriniz"),
+  name: z.string().min(2, "Nama harus minimal 2 karakter"),
+  email: z.string().email("Masukkan alamat email yang valid"),
   phone: z
     .string()
     .optional()
@@ -19,10 +19,10 @@ const contactSchema = z.object({
         const cleaned = val.replace(/[\s\-\(\)]/g, "");
         return phoneRegex.test(cleaned);
       },
-      { message: "Geçerli bir telefon numarası giriniz (örn: 0555 555 5555)" }
+      { message: "Masukkan nomor telepon yang valid (contoh: 0812 3456 7890)" }
     ),
   subject: z.string().optional(),
-  message: z.string().min(10, "Mesaj en az 10 karakter olmalı"),
+  message: z.string().min(10, "Pesan harus minimal 10 karakter"),
 });
 
 export async function POST(request: Request) {
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     if (!rateLimitResult.success) {
       return NextResponse.json(
         {
-          error: "Çok fazla istek gönderdiniz. Lütfen daha sonra tekrar deneyin.",
+          error: "Anda mengirim terlalu banyak permintaan. Silakan coba lagi nanti.",
           retryAfter: rateLimitResult.retryAfter,
         },
         {
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     if (!validationResult.success) {
       return NextResponse.json(
         {
-          error: "Geçersiz form verisi",
+          error: "Data formulir tidak valid",
           details: validationResult.error.flatten().fieldErrors,
         },
         { status: 400 }
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.",
+        message: "Pesan Anda berhasil terkirim. Kami akan segera menghubungi Anda.",
         id: submission.id,
       },
       {
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json(
-      { error: "Mesaj gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin." },
+      { error: "Terjadi kesalahan saat mengirim pesan. Silakan coba lagi nanti." },
       { status: 500 }
     );
   }
@@ -141,7 +141,7 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error("Error fetching contact submissions:", error);
     return NextResponse.json(
-      { error: "İletişim formları yüklenirken bir hata oluştu" },
+      { error: "Terjadi kesalahan saat memuat formulir kontak" },
       { status: 500 }
     );
   }

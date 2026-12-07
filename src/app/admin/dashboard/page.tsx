@@ -11,19 +11,19 @@ export default async function DashboardPage() {
 
   const stats = [
     {
-      name: "Toplam Yazı",
+      name: "Total Artikel",
       value: postsCount,
       icon: FileText,
       color: "bg-blue-500",
     },
     {
-      name: "Yayınlanan Yazı",
+      name: "Artikel Terbit",
       value: publishedPostsCount,
       icon: Eye,
       color: "bg-green-500",
     },
     {
-      name: "Sayfalar",
+      name: "Halaman",
       value: pagesCount,
       icon: FileStack,
       color: "bg-purple-500",
@@ -32,7 +32,7 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Kontrol Paneli</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Dasbor</h1>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (

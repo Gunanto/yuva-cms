@@ -52,7 +52,7 @@ export function HeroForm({ initialData }: HeroFormProps) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -65,10 +65,10 @@ export function HeroForm({ initialData }: HeroFormProps) {
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
               <h3 className="font-medium text-gray-900">
-                Hero Bölümü Görünürlüğü
+                Visibilitas Bagian Hero
               </h3>
               <p className="text-sm text-gray-500">
-                Bu bölümü ana sayfada göster veya gizle
+                Tampilkan atau sembunyikan bagian ini di beranda
               </p>
             </div>
             <Switch
@@ -78,35 +78,35 @@ export function HeroForm({ initialData }: HeroFormProps) {
           </div>
 
           <div>
-            <Label htmlFor="heroTitle">Başlık</Label>
+            <Label htmlFor="heroTitle">Judul</Label>
             <Input
               id="heroTitle"
               {...register("heroTitle")}
-              placeholder="Web Sitemize Hoş Geldiniz"
+              placeholder="Selamat Datang di Situs Kami"
             />
             <p className="mt-1 text-xs text-gray-500">
-              Ana başlık metni. Vurgulanan kelime ayrı ayarlanır.
+              Teks judul utama. Kata yang disorot diatur terpisah.
             </p>
           </div>
 
           <div>
-            <Label htmlFor="heroHighlightedWord">Vurgulanan Kelime</Label>
+            <Label htmlFor="heroHighlightedWord">Kata yang Disorot</Label>
             <Input
               id="heroHighlightedWord"
               {...register("heroHighlightedWord")}
-              placeholder="Hoş Geldiniz"
+              placeholder="Selamat Datang"
             />
             <p className="mt-1 text-xs text-gray-500">
-              Bu kelime vurgu renginde görünecek
+              Kata ini akan tampil dengan warna aksen
             </p>
           </div>
 
           <div>
-            <Label htmlFor="heroSubtitle">Alt Başlık</Label>
+            <Label htmlFor="heroSubtitle">Subjudul</Label>
             <Textarea
               id="heroSubtitle"
               {...register("heroSubtitle")}
-              placeholder="İhtiyaçlarınıza özel profesyonel hizmetler."
+              placeholder="Layanan profesional yang disesuaikan dengan kebutuhan Anda."
               className="min-h-[100px]"
             />
           </div>
@@ -116,24 +116,24 @@ export function HeroForm({ initialData }: HeroFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <h3 className="font-medium text-gray-900 pb-2 border-b">
-            Birincil Buton
+            Tombol Utama
           </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="heroPrimaryBtnText">Buton Metni</Label>
+              <Label htmlFor="heroPrimaryBtnText">Teks Tombol</Label>
               <Input
                 id="heroPrimaryBtnText"
                 {...register("heroPrimaryBtnText")}
-                placeholder="Başlayın"
+                placeholder="Mulai"
               />
             </div>
             <div>
-              <Label htmlFor="heroPrimaryBtnLink">Buton Linki</Label>
+              <Label htmlFor="heroPrimaryBtnLink">Tautan Tombol</Label>
               <Input
                 id="heroPrimaryBtnLink"
                 {...register("heroPrimaryBtnLink")}
-                placeholder="/iletisim"
+                placeholder="/kontak"
               />
             </div>
           </div>
@@ -143,24 +143,24 @@ export function HeroForm({ initialData }: HeroFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <h3 className="font-medium text-gray-900 pb-2 border-b">
-            İkincil Buton
+            Tombol Sekunder
           </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="heroSecondaryBtnText">Buton Metni</Label>
+              <Label htmlFor="heroSecondaryBtnText">Teks Tombol</Label>
               <Input
                 id="heroSecondaryBtnText"
                 {...register("heroSecondaryBtnText")}
-                placeholder="Hakkımda"
+                placeholder="Tentang"
               />
             </div>
             <div>
-              <Label htmlFor="heroSecondaryBtnLink">Buton Linki</Label>
+              <Label htmlFor="heroSecondaryBtnLink">Tautan Tombol</Label>
               <Input
                 id="heroSecondaryBtnLink"
                 {...register("heroSecondaryBtnLink")}
-                placeholder="/hakkimda"
+                placeholder="/tentang"
               />
             </div>
           </div>
@@ -171,18 +171,18 @@ export function HeroForm({ initialData }: HeroFormProps) {
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center gap-2 pb-2 border-b">
             <ImageIcon className="w-5 h-5 text-gray-500" />
-            <h3 className="font-medium text-gray-900">Hero Görseli</h3>
+            <h3 className="font-medium text-gray-900">Gambar Hero</h3>
           </div>
 
           <div>
-            <Label htmlFor="heroImage">Görsel URL</Label>
+            <Label htmlFor="heroImage">URL Gambar</Label>
             <Input
               id="heroImage"
               {...register("heroImage")}
               placeholder="https://example.com/hero-image.jpg"
             />
             <p className="mt-1 text-xs text-gray-500">
-              Hero bölümünde gösterilecek ana görsel
+              Gambar utama yang ditampilkan di bagian hero
             </p>
           </div>
         </CardContent>
@@ -191,24 +191,24 @@ export function HeroForm({ initialData }: HeroFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <h3 className="font-medium text-gray-900 pb-2 border-b">
-            İstatistikler
+            Statistik
           </h3>
           <p className="text-sm text-gray-500 -mt-2">
-            Hero bölümünde gösterilecek istatistik kartları
+            Kartu statistik yang ditampilkan di bagian hero
           </p>
 
           {/* Info box */}
           <div className="rounded-lg bg-blue-50 border border-blue-200 p-3">
             <p className="text-sm text-blue-700">
-              <strong>İpucu:</strong> Bir istatistiği gizlemek için değerini{" "}
-              <strong>0</strong> olarak ayarlayın. Değer 0 olduğunda ilgili kart
-              ana sayfada gösterilmeyecektir.
+              <strong>Tips:</strong> Untuk menyembunyikan statistik, atur nilainya menjadi{" "}
+              <strong>0</strong>. Jika nilainya 0, kartu terkait
+              tidak akan ditampilkan di beranda.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="heroStatsYears">Yıl Deneyim</Label>
+              <Label htmlFor="heroStatsYears">Tahun Pengalaman</Label>
               <Input
                 id="heroStatsYears"
                 type="number"
@@ -217,11 +217,11 @@ export function HeroForm({ initialData }: HeroFormProps) {
                 placeholder="15"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Örn: 15 → &quot;15+ Yıl Deneyim&quot; | 0 = Gizle
+                Contoh: 15 → &quot;15+ Tahun Pengalaman&quot; | 0 = Sembunyikan
               </p>
             </div>
             <div>
-              <Label htmlFor="heroStatsPatients">Hasta Sayısı</Label>
+              <Label htmlFor="heroStatsPatients">Jumlah Pelanggan</Label>
               <Input
                 id="heroStatsPatients"
                 type="number"
@@ -230,7 +230,7 @@ export function HeroForm({ initialData }: HeroFormProps) {
                 placeholder="5000"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Örn: 5000 → &quot;5000+ Mutlu Hasta&quot; | 0 = Gizle
+                Contoh: 5000 → &quot;5000+ Pelanggan Puas&quot; | 0 = Sembunyikan
               </p>
             </div>
           </div>
@@ -239,11 +239,11 @@ export function HeroForm({ initialData }: HeroFormProps) {
 
       <div className="flex items-center justify-end gap-4">
         {success && (
-          <span className="text-sm text-green-600">Ayarlar kaydedildi!</span>
+          <span className="text-sm text-green-600">Pengaturan tersimpan!</span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

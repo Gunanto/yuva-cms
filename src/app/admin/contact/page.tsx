@@ -29,9 +29,9 @@ export default async function AdminContactPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">İletişim Formları</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Formulir Kontak</h1>
         <p className="mt-1 text-gray-500">
-          Ziyaretçilerden gelen iletişim formlarını görüntüleyin ve yönetin
+          Lihat dan kelola formulir kontak dari pengunjung
         </p>
       </div>
 
@@ -39,23 +39,23 @@ export default async function AdminContactPage() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <div className="text-2xl font-bold text-gray-900">{totalCount}</div>
-          <div className="text-sm text-gray-500">Toplam</div>
+          <div className="text-sm text-gray-500">Total</div>
         </div>
         <div className="bg-white rounded-xl border border-blue-200 p-4">
           <div className="text-2xl font-bold text-blue-600">{statusCounts.NEW}</div>
-          <div className="text-sm text-blue-600">Yeni</div>
+          <div className="text-sm text-blue-600">Baru</div>
         </div>
         <div className="bg-white rounded-xl border border-yellow-200 p-4">
           <div className="text-2xl font-bold text-yellow-600">{statusCounts.READ}</div>
-          <div className="text-sm text-yellow-600">Okundu</div>
+          <div className="text-sm text-yellow-600">Sudah Dibaca</div>
         </div>
         <div className="bg-white rounded-xl border border-green-200 p-4">
           <div className="text-2xl font-bold text-green-600">{statusCounts.REPLIED}</div>
-          <div className="text-sm text-green-600">Yanıtlandı</div>
+          <div className="text-sm text-green-600">Sudah Dibalas</div>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <div className="text-2xl font-bold text-gray-400">{statusCounts.ARCHIVED}</div>
-          <div className="text-sm text-gray-400">Arşiv</div>
+          <div className="text-sm text-gray-400">Arsip</div>
         </div>
       </div>
 

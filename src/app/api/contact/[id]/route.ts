@@ -21,7 +21,7 @@ export async function GET(
 
     if (!submission) {
       return NextResponse.json(
-        { error: "İletişim formu bulunamadı" },
+        { error: "Formulir kontak tidak ditemukan" },
         { status: 404 }
       );
     }
@@ -41,7 +41,7 @@ export async function GET(
   } catch (error) {
     console.error("Error fetching contact submission:", error);
     return NextResponse.json(
-      { error: "İletişim formu yüklenirken bir hata oluştu" },
+      { error: "Terjadi kesalahan saat memuat formulir kontak" },
       { status: 500 }
     );
   }
@@ -59,7 +59,7 @@ export async function PATCH(
     const validationResult = updateSchema.safeParse(body);
     if (!validationResult.success) {
       return NextResponse.json(
-        { error: "Geçersiz veri" },
+        { error: "Data tidak valid" },
         { status: 400 }
       );
     }
@@ -72,7 +72,7 @@ export async function PATCH(
 
     if (!existingSubmission) {
       return NextResponse.json(
-        { error: "İletişim formu bulunamadı" },
+        { error: "Formulir kontak tidak ditemukan" },
         { status: 404 }
       );
     }
@@ -103,7 +103,7 @@ export async function PATCH(
   } catch (error) {
     console.error("Error updating contact submission:", error);
     return NextResponse.json(
-      { error: "İletişim formu güncellenirken bir hata oluştu" },
+      { error: "Terjadi kesalahan saat memperbarui formulir kontak" },
       { status: 500 }
     );
   }
@@ -123,7 +123,7 @@ export async function DELETE(
 
     if (!existingSubmission) {
       return NextResponse.json(
-        { error: "İletişim formu bulunamadı" },
+        { error: "Formulir kontak tidak ditemukan" },
         { status: 404 }
       );
     }
@@ -136,7 +136,7 @@ export async function DELETE(
   } catch (error) {
     console.error("Error deleting contact submission:", error);
     return NextResponse.json(
-      { error: "İletişim formu silinirken bir hata oluştu" },
+      { error: "Terjadi kesalahan saat menghapus formulir kontak" },
       { status: 500 }
     );
   }

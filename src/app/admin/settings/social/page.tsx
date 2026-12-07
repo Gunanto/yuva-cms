@@ -17,9 +17,9 @@ export default async function SocialSettingsPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Sosyal Medya</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Media Sosial</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Sosyal medya hesaplarınızı bağlayın ve yönetin
+          Hubungkan dan kelola akun media sosial Anda
         </p>
       </div>
 

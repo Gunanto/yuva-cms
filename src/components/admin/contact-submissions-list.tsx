@@ -35,17 +35,17 @@ interface ContactSubmissionsListProps {
 }
 
 const statusLabels = {
-  NEW: { label: "Yeni", color: "bg-blue-100 text-blue-700" },
-  READ: { label: "Okundu", color: "bg-yellow-100 text-yellow-700" },
-  REPLIED: { label: "Yanıtlandı", color: "bg-green-100 text-green-700" },
-  ARCHIVED: { label: "Arşiv", color: "bg-gray-100 text-gray-600" },
+  NEW: { label: "Baru", color: "bg-blue-100 text-blue-700" },
+  READ: { label: "Sudah Dibaca", color: "bg-yellow-100 text-yellow-700" },
+  REPLIED: { label: "Sudah Dibalas", color: "bg-green-100 text-green-700" },
+  ARCHIVED: { label: "Arsip", color: "bg-gray-100 text-gray-600" },
 };
 
 const subjectLabels: Record<string, string> = {
-  randevu: "Randevu Talebi",
-  bilgi: "Bilgi Talebi",
-  sikayet: "Şikayet/Öneri",
-  diger: "Diğer",
+  randevu: "Permintaan Janji Temu",
+  bilgi: "Permintaan Informasi",
+  sikayet: "Keluhan/Saran",
+  diger: "Lainnya",
 };
 
 export function ContactSubmissionsList({ initialData }: ContactSubmissionsListProps) {
@@ -60,7 +60,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
   });
 
   const formatDate = (date: Date) => {
-    return new Date(date).toLocaleDateString("tr-TR", {
+    return new Date(date).toLocaleDateString("id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -116,7 +116,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bu iletişim formunu silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus formulir kontak ini?")) return;
 
     setLoading(id);
     try {
@@ -144,11 +144,11 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
         {/* Filters */}
         <div className="flex gap-2 mb-4 overflow-x-auto pb-2">
           {[
-            { value: "all", label: "Tümü" },
-            { value: "NEW", label: "Yeni" },
-            { value: "READ", label: "Okundu" },
-            { value: "REPLIED", label: "Yanıtlandı" },
-            { value: "ARCHIVED", label: "Arşiv" },
+            { value: "all", label: "Semua" },
+            { value: "NEW", label: "Baru" },
+            { value: "READ", label: "Sudah Dibaca" },
+            { value: "REPLIED", label: "Sudah Dibalas" },
+            { value: "ARCHIVED", label: "Arsip" },
           ].map((f) => (
             <button
               key={f.value}
@@ -168,7 +168,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {filteredSubmissions.length === 0 ? (
             <div className="p-8 text-center text-gray-500">
-              Henüz iletişim formu bulunmuyor
+              Belum ada formulir kontak
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
@@ -208,7 +208,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
                       </div>
                       {submission.subject && (
                         <div className="text-sm text-gray-600 mb-1">
-                          <strong>Konu:</strong> {subjectLabels[submission.subject] || submission.subject}
+                          <strong>Subjek:</strong> {subjectLabels[submission.subject] || submission.subject}
                         </div>
                       )}
                       <p className="text-sm text-gray-600 line-clamp-2">
@@ -244,7 +244,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
         <div className="fixed inset-0 lg:relative lg:inset-auto lg:w-96 bg-white lg:rounded-xl lg:border lg:border-gray-200 z-50 lg:z-auto flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-200">
-            <h3 className="font-semibold text-gray-900">Detaylar</h3>
+            <h3 className="font-semibold text-gray-900">Detail</h3>
             <button
               onClick={() => setSelectedSubmission(null)}
               className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
@@ -273,11 +273,11 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-medium text-gray-400 uppercase">İsim</label>
+                <label className="text-xs font-medium text-gray-400 uppercase">Nama</label>
                 <p className="text-gray-900 font-medium">{selectedSubmission.name}</p>
               </div>
               <div>
-                <label className="text-xs font-medium text-gray-400 uppercase">E-posta</label>
+                <label className="text-xs font-medium text-gray-400 uppercase">Email</label>
                 <p className="text-gray-900">
                   <a href={`mailto:${selectedSubmission.email}`} className="text-brand-accent hover:underline">
                     {selectedSubmission.email}
@@ -286,7 +286,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
               </div>
               {selectedSubmission.phone && (
                 <div>
-                  <label className="text-xs font-medium text-gray-400 uppercase">Telefon</label>
+                  <label className="text-xs font-medium text-gray-400 uppercase">Telepon</label>
                   <p className="text-gray-900">
                     <a href={`tel:${selectedSubmission.phone}`} className="text-brand-accent hover:underline">
                       {selectedSubmission.phone}
@@ -296,14 +296,14 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
               )}
               {selectedSubmission.subject && (
                 <div>
-                  <label className="text-xs font-medium text-gray-400 uppercase">Konu</label>
+                  <label className="text-xs font-medium text-gray-400 uppercase">Subjek</label>
                   <p className="text-gray-900">
                     {subjectLabels[selectedSubmission.subject] || selectedSubmission.subject}
                   </p>
                 </div>
               )}
               <div>
-                <label className="text-xs font-medium text-gray-400 uppercase">Mesaj</label>
+                <label className="text-xs font-medium text-gray-400 uppercase">Pesan</label>
                 <p className="text-gray-900 whitespace-pre-wrap">{selectedSubmission.message}</p>
               </div>
             </div>
@@ -312,7 +312,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
               <div className="pt-4 border-t border-gray-100">
                 <span className="flex items-center gap-1 text-xs text-gray-400">
                   <Eye className="w-3.5 h-3.5" />
-                  Okunma: {formatDate(selectedSubmission.readAt)}
+                  Dibaca: {formatDate(selectedSubmission.readAt)}
                 </span>
               </div>
             )}
@@ -324,7 +324,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
                 )}
                 {selectedSubmission.userAgent && (
                   <p className="truncate" title={selectedSubmission.userAgent}>
-                    Tarayıcı: {selectedSubmission.userAgent.substring(0, 50)}...
+                    Peramban: {selectedSubmission.userAgent.substring(0, 50)}...
                   </p>
                 )}
               </div>
@@ -341,7 +341,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
                   className="flex items-center justify-center gap-2"
                 >
                   <CheckCircle className="w-4 h-4" />
-                  Yanıtlandı
+                  Sudah Dibalas
                 </Button>
               )}
               {selectedSubmission.status !== "ARCHIVED" ? (
@@ -352,7 +352,7 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
                   className="flex items-center justify-center gap-2"
                 >
                   <Archive className="w-4 h-4" />
-                  Arşivle
+                  Arsipkan
                 </Button>
               ) : (
                 <Button
@@ -362,15 +362,15 @@ export function ContactSubmissionsList({ initialData }: ContactSubmissionsListPr
                   className="flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  Geri Al
+                  Pulihkan
                 </Button>
               )}
             </div>
             <a
-              href={`mailto:${selectedSubmission.email}?subject=Re: ${selectedSubmission.subject || "İletişim Formu"}`}
+              href={`mailto:${selectedSubmission.email}?subject=Re: ${selectedSubmission.subject || "Formulir Kontak"}`}
               className="block w-full text-center px-4 py-2 bg-brand-accent text-white rounded-lg font-medium hover:bg-brand-secondary transition-colors"
             >
-              E-posta Gönder
+              Kirim Email
             </a>
           </div>
         </div>

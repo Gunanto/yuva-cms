@@ -76,7 +76,7 @@ interface RichTextEditorProps {
 export function RichTextEditor({
   content,
   onChange,
-  placeholder = "İçerik yazın...",
+  placeholder = "Tulis konten...",
   error,
 }: RichTextEditorProps) {
   const editor = useEditor({
@@ -124,7 +124,7 @@ export function RichTextEditor({
     if (!editor) return;
 
     const previousUrl = editor.getAttributes("link").href;
-    const url = window.prompt("URL girin:", previousUrl);
+    const url = window.prompt("Masukkan URL:", previousUrl);
 
     if (url === null) return;
 
@@ -139,7 +139,7 @@ export function RichTextEditor({
   const addImage = useCallback(() => {
     if (!editor) return;
 
-    const url = window.prompt("Görsel URL'si girin:");
+    const url = window.prompt("Masukkan URL gambar:");
 
     if (url) {
       editor.chain().focus().setImage({ src: url }).run();
@@ -165,14 +165,14 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().undo().run()}
           disabled={!editor.can().undo()}
-          title="Geri Al"
+          title="Urungkan"
         >
           <Undo className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().redo().run()}
           disabled={!editor.can().redo()}
-          title="İleri Al"
+          title="Ulangi"
         >
           <Redo className="h-4 w-4" />
         </ToolbarButton>
@@ -183,14 +183,14 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
           isActive={editor.isActive("heading", { level: 2 })}
-          title="Başlık 2"
+          title="Judul 2"
         >
           <Heading2 className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
           isActive={editor.isActive("heading", { level: 3 })}
-          title="Başlık 3"
+          title="Judul 3"
         >
           <Heading3 className="h-4 w-4" />
         </ToolbarButton>
@@ -201,35 +201,35 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           isActive={editor.isActive("bold")}
-          title="Kalın"
+          title="Tebal"
         >
           <Bold className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleItalic().run()}
           isActive={editor.isActive("italic")}
-          title="İtalik"
+          title="Miring"
         >
           <Italic className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleUnderline().run()}
           isActive={editor.isActive("underline")}
-          title="Altı Çizili"
+          title="Garis Bawah"
         >
           <UnderlineIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleStrike().run()}
           isActive={editor.isActive("strike")}
-          title="Üstü Çizili"
+          title="Coret"
         >
           <Strikethrough className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleCode().run()}
           isActive={editor.isActive("code")}
-          title="Kod"
+          title="Kode"
         >
           <Code className="h-4 w-4" />
         </ToolbarButton>
@@ -240,21 +240,21 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().setTextAlign("left").run()}
           isActive={editor.isActive({ textAlign: "left" })}
-          title="Sola Hizala"
+          title="Rata Kiri"
         >
           <AlignLeft className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().setTextAlign("center").run()}
           isActive={editor.isActive({ textAlign: "center" })}
-          title="Ortala"
+          title="Rata Tengah"
         >
           <AlignCenter className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().setTextAlign("right").run()}
           isActive={editor.isActive({ textAlign: "right" })}
-          title="Sağa Hizala"
+          title="Rata Kanan"
         >
           <AlignRight className="h-4 w-4" />
         </ToolbarButton>
@@ -265,21 +265,21 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           isActive={editor.isActive("bulletList")}
-          title="Madde İşaretli Liste"
+          title="Daftar Berpoin"
         >
           <List className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           isActive={editor.isActive("orderedList")}
-          title="Numaralı Liste"
+          title="Daftar Bernomor"
         >
           <ListOrdered className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
           isActive={editor.isActive("blockquote")}
-          title="Alıntı"
+          title="Kutipan"
         >
           <Quote className="h-4 w-4" />
         </ToolbarButton>
@@ -290,14 +290,14 @@ export function RichTextEditor({
         <ToolbarButton
           onClick={setLink}
           isActive={editor.isActive("link")}
-          title="Link Ekle"
+          title="Tambah Tautan"
         >
           <LinkIcon className="h-4 w-4" />
         </ToolbarButton>
         <ToolbarButton
           onClick={() => editor.chain().focus().unsetLink().run()}
           disabled={!editor.isActive("link")}
-          title="Link Kaldır"
+          title="Hapus Tautan"
         >
           <Unlink className="h-4 w-4" />
         </ToolbarButton>
@@ -307,7 +307,7 @@ export function RichTextEditor({
         {/* Image */}
         <ToolbarButton
           onClick={addImage}
-          title="Görsel Ekle"
+          title="Tambah Gambar"
         >
           <ImageIcon className="h-4 w-4" />
         </ToolbarButton>

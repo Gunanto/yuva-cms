@@ -19,15 +19,15 @@ export default async function PostsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Blog Yazıları</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Artikel Blog</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Blog yazılarınızı yönetin ve düzenleyin
+            Kelola dan ubah artikel blog Anda
           </p>
         </div>
         <Link href="/admin/posts/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
-            Yeni Yazı
+            Artikel Baru
           </Button>
         </Link>
       </div>
@@ -42,7 +42,7 @@ export default async function PostsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{posts.length}</p>
-                <p className="text-sm text-gray-500">Toplam Yazı</p>
+                <p className="text-sm text-gray-500">Total Artikel</p>
               </div>
             </div>
           </CardContent>
@@ -55,7 +55,7 @@ export default async function PostsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{publishedCount}</p>
-                <p className="text-sm text-gray-500">Yayında</p>
+                <p className="text-sm text-gray-500">Terbit</p>
               </div>
             </div>
           </CardContent>
@@ -68,7 +68,7 @@ export default async function PostsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{draftCount}</p>
-                <p className="text-sm text-gray-500">Taslak</p>
+                <p className="text-sm text-gray-500">Draf</p>
               </div>
             </div>
           </CardContent>
@@ -80,16 +80,16 @@ export default async function PostsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5" />
-            Tüm Yazılar
+            Semua Artikel
           </CardTitle>
         </CardHeader>
         <CardContent>
           {posts.length === 0 ? (
             <div className="text-center py-12">
               <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 mb-4">Henüz yazı bulunmuyor.</p>
+              <p className="text-gray-500 mb-4">Belum ada artikel.</p>
               <Link href="/admin/posts/new">
-                <Button variant="outline">İlk yazınızı oluşturun</Button>
+                <Button variant="outline">Buat artikel pertama Anda</Button>
               </Link>
             </div>
           ) : (
@@ -107,12 +107,12 @@ export default async function PostsPage() {
                       {post.published ? (
                         <span className="flex-shrink-0 flex items-center gap-1 rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-700">
                           <Eye className="h-3 w-3" />
-                          Yayında
+                          Terbit
                         </span>
                       ) : (
                         <span className="flex-shrink-0 flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
                           <EyeOff className="h-3 w-3" />
-                          Taslak
+                          Draf
                         </span>
                       )}
                     </div>
@@ -130,7 +130,7 @@ export default async function PostsPage() {
                   <Link href={`/admin/posts/${post.id}`}>
                     <Button variant="outline" size="sm">
                       <Edit className="mr-1.5 h-4 w-4" />
-                      Düzenle
+                      Ubah
                     </Button>
                   </Link>
                 </div>

@@ -15,7 +15,7 @@ const roleConfig = {
     iconColor: "text-blue-600",
   },
   EDITOR: {
-    label: "Editör",
+    label: "Editor",
     icon: UserCog,
     color: "bg-gray-100 text-gray-700",
     iconBg: "bg-gray-100",
@@ -56,16 +56,16 @@ export default async function UsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Kullanıcılar</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Pengguna</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Sistem kullanıcılarını yönetin
+            Kelola pengguna sistem
           </p>
         </div>
         {isSuperAdmin && (
           <Link href="/admin/users/new">
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Yeni Kullanıcı
+              Pengguna Baru
             </Button>
           </Link>
         )}
@@ -81,7 +81,7 @@ export default async function UsersPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{users.length}</p>
-                <p className="text-sm text-gray-500">Toplam Kullanıcı</p>
+                <p className="text-sm text-gray-500">Total Pengguna</p>
               </div>
             </div>
           </CardContent>
@@ -107,7 +107,7 @@ export default async function UsersPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{editorCount}</p>
-                <p className="text-sm text-gray-500">Editör</p>
+                <p className="text-sm text-gray-500">Editor</p>
               </div>
             </div>
           </CardContent>
@@ -119,14 +119,14 @@ export default async function UsersPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            Tüm Kullanıcılar
+            Semua Pengguna
           </CardTitle>
         </CardHeader>
         <CardContent>
           {users.length === 0 ? (
             <div className="text-center py-12">
               <Users className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500">Henüz kullanıcı bulunmuyor.</p>
+              <p className="text-gray-500">Belum ada pengguna.</p>
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
@@ -148,7 +148,7 @@ export default async function UsersPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3">
                           <h3 className="font-medium text-gray-900 truncate">
-                            {user.name || "İsimsiz"}
+                            {user.name || "Tanpa Nama"}
                           </h3>
                           <span className={`flex-shrink-0 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${role.color}`}>
                             <RoleIcon className="h-3 w-3" />
@@ -168,7 +168,7 @@ export default async function UsersPage() {
                       <Link href={`/admin/users/${user.id}`}>
                         <Button variant="outline" size="sm">
                           <Edit className="mr-1.5 h-4 w-4" />
-                          Düzenle
+                          Ubah
                         </Button>
                       </Link>
                     )}

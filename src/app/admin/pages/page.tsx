@@ -25,15 +25,15 @@ export default async function PagesListPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Sayfalar</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Halaman</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Sayfa içeriklerinizi yönetin ve düzenleyin
+            Kelola dan ubah konten halaman Anda
           </p>
         </div>
         <Link href="/admin/pages/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
-            Yeni Sayfa
+            Halaman Baru
           </Button>
         </Link>
       </div>
@@ -48,7 +48,7 @@ export default async function PagesListPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{totalPages}</p>
-                <p className="text-sm text-gray-500">Toplam Sayfa</p>
+                <p className="text-sm text-gray-500">Total Halaman</p>
               </div>
             </div>
           </CardContent>
@@ -61,7 +61,7 @@ export default async function PagesListPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{pages.length}</p>
-                <p className="text-sm text-gray-500">Ana Sayfa</p>
+                <p className="text-sm text-gray-500">Halaman Utama</p>
               </div>
             </div>
           </CardContent>
@@ -74,7 +74,7 @@ export default async function PagesListPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{publishedCount}</p>
-                <p className="text-sm text-gray-500">Yayında</p>
+                <p className="text-sm text-gray-500">Terbit</p>
               </div>
             </div>
           </CardContent>
@@ -86,16 +86,16 @@ export default async function PagesListPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Layers className="h-5 w-5" />
-            Tüm Sayfalar
+            Semua Halaman
           </CardTitle>
         </CardHeader>
         <CardContent>
           {pages.length === 0 ? (
             <div className="text-center py-12">
               <Layers className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 mb-4">Henüz sayfa bulunmuyor.</p>
+              <p className="text-gray-500 mb-4">Belum ada halaman.</p>
               <Link href="/admin/pages/new">
-                <Button variant="outline">İlk sayfanızı oluşturun</Button>
+                <Button variant="outline">Buat halaman pertama Anda</Button>
               </Link>
             </div>
           ) : (
@@ -116,17 +116,17 @@ export default async function PagesListPage() {
                           {page.published ? (
                             <span className="flex-shrink-0 flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
                               <Eye className="h-3 w-3" />
-                              Yayında
+                              Terbit
                             </span>
                           ) : (
                             <span className="flex-shrink-0 flex items-center gap-1 rounded-full bg-gray-200 px-2 py-0.5 text-xs font-medium text-gray-600">
                               <EyeOff className="h-3 w-3" />
-                              Taslak
+                              Draf
                             </span>
                           )}
                           {page.showInNav && (
                             <span className="flex-shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
-                              Menüde
+                              Di Menu
                             </span>
                           )}
                         </div>
@@ -138,7 +138,7 @@ export default async function PagesListPage() {
                     <Link href={`/admin/pages/${page.id}`}>
                       <Button variant="outline" size="sm">
                         <Edit className="mr-1.5 h-4 w-4" />
-                        Düzenle
+                        Ubah
                       </Button>
                     </Link>
                   </div>

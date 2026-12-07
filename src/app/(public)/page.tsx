@@ -12,15 +12,15 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drseldaunal.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await db.siteSettings.findFirst();
 
-  const siteName = settings?.siteName || "Dr. Sunal Dermatoloji";
+  const siteName = settings?.siteName || "Situs Saya";
   const siteDescription =
     settings?.siteDescription ||
-    "Uzman dermatoloji hizmetleri. Cilt sağlığınız için profesyonel bakım ve tedavi.";
+    "Layanan profesional tepercaya untuk kebutuhan Anda.";
 
   return {
     title: siteName,
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: BASE_URL,
       siteName: siteName,
       type: "website",
-      locale: "tr_TR",
+      locale: "id_ID",
     },
     twitter: {
       card: "summary_large_image",
@@ -62,37 +62,37 @@ export default async function HomePage() {
   ]);
 
   // Hero settings with defaults
-  const heroTitle = settings?.heroTitle || "Web Sitemize Hoş Geldiniz";
-  const heroHighlightedWord = settings?.heroHighlightedWord || "Hoş Geldiniz";
+  const heroTitle = settings?.heroTitle || "Selamat Datang di Situs Kami";
+  const heroHighlightedWord = settings?.heroHighlightedWord || "Selamat Datang";
   const heroSubtitle =
     settings?.heroSubtitle ||
-    "İhtiyaçlarınıza özel profesyonel hizmetler. Modern teknoloji ve uzman ekibimizle yanınızdayız.";
-  const heroPrimaryBtnText = settings?.heroPrimaryBtnText || "Başlayın";
-  const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/iletisim";
-  const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "Hakkımda";
-  const heroSecondaryBtnLink = settings?.heroSecondaryBtnLink || "/hakkimda";
+    "Layanan profesional yang disesuaikan dengan kebutuhan Anda. Kami hadir dengan teknologi modern dan tim ahli.";
+  const heroPrimaryBtnText = settings?.heroPrimaryBtnText || "Mulai";
+  const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/kontak";
+  const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "Tentang Kami";
+  const heroSecondaryBtnLink = settings?.heroSecondaryBtnLink || "/tentang";
   const heroImage = settings?.heroImage || undefined;
   const heroStatsYears = settings?.heroStatsYears ?? 15;
   const heroStatsPatients = settings?.heroStatsPatients ?? 5000;
   const heroVisible = settings?.heroVisible ?? true;
 
   // Pages section settings with defaults
-  const pagesTitle = settings?.pagesTitle || "Hizmetlerimiz";
+  const pagesTitle = settings?.pagesTitle || "Layanan Kami";
   const pagesSubtitle =
-    settings?.pagesSubtitle || "Geniş hizmet yelpazemizi keşfedin";
+    settings?.pagesSubtitle || "Jelajahi beragam layanan kami";
   const pagesLimit = settings?.pagesLimit ?? 6;
-  const pagesReadMoreText = settings?.pagesReadMoreText || "Detaylı Bilgi";
+  const pagesReadMoreText = settings?.pagesReadMoreText || "Info Selengkapnya";
   const pagesVisible = settings?.pagesVisible ?? true;
 
   // Blog settings with defaults
   const blogTitle = settings?.blogTitle || "Blog";
-  const blogSubtitle = settings?.blogSubtitle || "En son haberler ve içgörüler";
+  const blogSubtitle = settings?.blogSubtitle || "Berita dan wawasan terbaru";
   const blogLimit = settings?.blogLimit ?? 3;
-  const blogViewAllText = settings?.blogViewAllText || "Tüm Yazıları Gör";
+  const blogViewAllText = settings?.blogViewAllText || "Lihat Semua Artikel";
   const blogVisible = settings?.blogVisible ?? true;
 
   // About settings with defaults
-  const aboutTitle = settings?.aboutTitle || "Hakkımda";
+  const aboutTitle = settings?.aboutTitle || "Tentang Kami";
   const aboutContent = settings?.aboutContent || "";
   const aboutImage = settings?.aboutImage || null;
   const aboutBtnText = settings?.aboutBtnText || null;
@@ -102,17 +102,17 @@ export default async function HomePage() {
   const aboutVisible = settings?.aboutVisible ?? true;
 
   // FAQ settings with defaults
-  const faqTitle = settings?.faqTitle || "Sık Sorulan Sorular";
+  const faqTitle = settings?.faqTitle || "Pertanyaan yang Sering Diajukan";
   const faqSubtitle = settings?.faqSubtitle || null;
   const faqVisible = settings?.faqVisible ?? true;
 
   // CTA settings with defaults
-  const ctaTitle = settings?.ctaTitle || "Başlamaya Hazır mısınız?";
+  const ctaTitle = settings?.ctaTitle || "Siap untuk Memulai?";
   const ctaSubtitle =
     settings?.ctaSubtitle ||
-    "Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır.";
-  const ctaBtnText = settings?.ctaBtnText || "İletişime Geçin";
-  const ctaBtnLink = settings?.ctaBtnLink || "/iletisim";
+    "Tim ahli kami siap membantu Anda mencapai tujuan.";
+  const ctaBtnText = settings?.ctaBtnText || "Hubungi Kami";
+  const ctaBtnLink = settings?.ctaBtnLink || "/kontak";
   const ctaVisible = settings?.ctaVisible ?? true;
 
   // Apply limits
@@ -121,10 +121,10 @@ export default async function HomePage() {
   const displayedFaqs = faqs;
 
   // Prepare data for JSON-LD
-  const siteName = settings?.siteName || "Dr. Sunal Dermatoloji";
+  const siteName = settings?.siteName || "Situs Saya";
   const siteDescription =
     settings?.siteDescription ||
-    "Uzman dermatoloji hizmetleri. Cilt sağlığınız için profesyonel bakım ve tedavi.";
+    "Layanan profesional tepercaya untuk kebutuhan Anda.";
 
   // Collect social links for schema
   const socialLinks = [
@@ -305,7 +305,7 @@ export default async function HomePage() {
                         </p>
                       )}
                       <span className="mt-4 inline-flex items-center text-sm font-semibold text-brand-accent">
-                        Devamını Oku
+                        Baca Selengkapnya
                         <svg
                           className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1"
                           fill="none"

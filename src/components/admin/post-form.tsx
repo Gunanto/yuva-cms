@@ -74,14 +74,14 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error saving post:", error);
-      alert("Yazı kaydedilemedi");
+      alert("Artikel gagal disimpan");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Bu yazıyı silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus artikel ini?")) return;
 
     setDeleting(true);
     try {
@@ -95,7 +95,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error deleting post:", error);
-      alert("Yazı silinemedi");
+      alert("Artikel gagal dihapus");
     } finally {
       setDeleting(false);
     }
@@ -106,14 +106,14 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="title">Başlık</Label>
+            <Label htmlFor="title">Judul</Label>
             <Input
               id="title"
               {...register("title")}
               onChange={handleTitleChange}
               value={title}
               error={errors.title?.message}
-              placeholder="Yazı başlığı"
+              placeholder="Judul artikel"
             />
           </div>
 
@@ -128,21 +128,21 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
           </div>
 
           <div>
-            <Label htmlFor="excerpt">Özet</Label>
+            <Label htmlFor="excerpt">Ringkasan</Label>
             <Textarea
               id="excerpt"
               {...register("excerpt")}
-              placeholder="Kısa açıklama (isteğe bağlı)"
+              placeholder="Deskripsi singkat (opsional)"
               className="min-h-[80px]"
             />
           </div>
 
           <div>
-            <Label>İçerik</Label>
+            <Label>Konten</Label>
             <RichTextEditor
               content={content}
               onChange={(value) => setValue("content", value)}
-              placeholder="Yazı içeriği..."
+              placeholder="Konten artikel..."
               error={errors.content?.message}
             />
           </div>
@@ -155,7 +155,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
           />
 
           <div>
-            <Label htmlFor="coverImage">Kapak Görseli URL</Label>
+            <Label htmlFor="coverImage">URL Gambar Sampul</Label>
             <Input
               id="coverImage"
               {...register("coverImage")}
@@ -167,7 +167,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
             <Switch
               checked={published}
               onChange={(e) => setValue("published", e.target.checked)}
-              label="Yayınla"
+              label="Terbitkan"
             />
           </div>
         </CardContent>
@@ -185,7 +185,7 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Siliniyor..." : "Sil"}
+              {deleting ? "Menghapus..." : "Hapus"}
             </Button>
           )}
         </div>
@@ -195,10 +195,10 @@ export function PostForm({ initialData, isEditing }: PostFormProps) {
             variant="outline"
             onClick={() => router.push("/admin/posts")}
           >
-            İptal
+            Batal
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
+            {loading ? "Menyimpan..." : isEditing ? "Perbarui" : "Buat"}
           </Button>
         </div>
       </div>

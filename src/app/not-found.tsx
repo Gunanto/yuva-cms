@@ -23,10 +23,10 @@ export default function NotFound() {
 
         {/* Content */}
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-          Sayfa Bulunamadı
+          Halaman Tidak Ditemukan
         </h1>
         <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto">
-          Aradığınız sayfa mevcut değil, taşınmış veya silinmiş olabilir.
+          Halaman yang Anda cari tidak ada, telah dipindahkan, atau telah dihapus.
         </p>
 
         {/* Action Buttons */}
@@ -36,21 +36,21 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-xl bg-brand-accent px-6 py-3 text-base font-semibold text-white shadow-soft hover:shadow-glow transition-all duration-300"
           >
             <Home className="w-5 h-5" />
-            Ana Sayfaya Dön
+            Kembali ke Beranda
           </Link>
           <button
             onClick={() => router.back()}
             className="inline-flex items-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-6 py-3 text-base font-semibold text-gray-700 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
           >
             <ArrowLeft className="w-5 h-5" />
-            Geri Git
+            Kembali
           </button>
         </div>
 
         {/* Helpful Links */}
         <div className="mt-12 pt-8 border-t border-gray-200">
           <p className="text-sm text-gray-500 mb-4">
-            Bunlara bakmak ister misiniz?
+            Mungkin Anda ingin melihat ini?
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -61,17 +61,17 @@ export default function NotFound() {
             </Link>
             <span className="text-gray-300">•</span>
             <Link
-              href="/hakkimda"
+              href="/tentang"
               className="text-brand-accent hover:text-brand-secondary font-medium"
             >
-              Hakkımda
+              Tentang Kami
             </Link>
             <span className="text-gray-300">•</span>
             <Link
-              href="/iletisim"
+              href="/kontak"
               className="text-brand-accent hover:text-brand-secondary font-medium"
             >
-              İletişim
+              Kontak
             </Link>
           </div>
         </div>

@@ -31,7 +31,7 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Yazıyı Düzenle</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Ubah Artikel</h1>
       <PostForm initialData={initialData} isEditing />
     </div>
   );

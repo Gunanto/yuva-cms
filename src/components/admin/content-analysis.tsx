@@ -39,25 +39,25 @@ function getSeoAnalysis(
 
   // Word count analysis
   if (wordCount < 100) {
-    suggestions.push("En az 300 kelime yazmanız SEO için önerilir");
+    suggestions.push("Disarankan menulis minimal 300 kata untuk SEO");
   } else if (wordCount < 300) {
-    suggestions.push("300+ kelime SEO sıralaması için daha iyidir");
+    suggestions.push("300+ kata lebih baik untuk peringkat SEO");
   } else if (wordCount < 600) {
-    suggestions.push("600+ kelime daha iyi SEO performansı sağlar");
+    suggestions.push("600+ kata memberikan performa SEO yang lebih baik");
   }
 
   // Title analysis
   if (!title || title.length < 10) {
-    suggestions.push("Daha açıklayıcı bir başlık ekleyin");
+    suggestions.push("Tambahkan judul yang lebih deskriptif");
   } else if (title.length > 60) {
-    suggestions.push("Başlık 60 karakterden kısa olmalı");
+    suggestions.push("Judul harus kurang dari 60 karakter");
   }
 
   // Excerpt analysis
   if (!excerpt || excerpt.length < 50) {
-    suggestions.push("Özet ekleyin (en az 50 karakter)");
+    suggestions.push("Tambahkan ringkasan (minimal 50 karakter)");
   } else if (excerpt.length > 160) {
-    suggestions.push("Özet 160 karakteri geçmemeli");
+    suggestions.push("Ringkasan tidak boleh melebihi 160 karakter");
   }
 
   // Calculate score
@@ -87,10 +87,10 @@ export function ContentAnalysis({ content, title, excerpt }: ContentAnalysisProp
   const { score, suggestions, color } = getSeoAnalysis(wordCount, title, excerpt);
 
   const scoreLabels = {
-    poor: "Zayıf",
-    fair: "Orta",
-    good: "İyi",
-    excellent: "Mükemmel",
+    poor: "Lemah",
+    fair: "Sedang",
+    good: "Baik",
+    excellent: "Sempurna",
   };
 
   const ScoreIcon = score === "excellent" || score === "good" ? CheckCircle :
@@ -100,21 +100,21 @@ export function ContentAnalysis({ content, title, excerpt }: ContentAnalysisProp
     <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-4">
       <h3 className="font-semibold text-gray-900 flex items-center gap-2">
         <FileText className="h-4 w-4" />
-        İçerik Analizi
+        Analisis Konten
       </h3>
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white rounded-lg p-3 text-center">
           <div className="text-2xl font-bold text-gray-900">{wordCount}</div>
-          <div className="text-xs text-gray-500">Kelime</div>
+          <div className="text-xs text-gray-500">Kata</div>
         </div>
         <div className="bg-white rounded-lg p-3 text-center">
           <div className="text-2xl font-bold text-gray-900 flex items-center justify-center gap-1">
             <Clock className="h-4 w-4" />
             {readingTime}
           </div>
-          <div className="text-xs text-gray-500">Dakika okuma</div>
+          <div className="text-xs text-gray-500">menit membaca</div>
         </div>
         <div className="bg-white rounded-lg p-3 text-center">
           <div className={`text-2xl font-bold ${color} flex items-center justify-center gap-1`}>
@@ -127,8 +127,8 @@ export function ContentAnalysis({ content, title, excerpt }: ContentAnalysisProp
       {/* Word count progress bar */}
       <div>
         <div className="flex justify-between text-xs text-gray-500 mb-1">
-          <span>Kelime sayısı</span>
-          <span>{wordCount} / 600+ önerilen</span>
+          <span>Jumlah kata</span>
+          <span>{wordCount} / 600+ disarankan</span>
         </div>
         <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
           <div
@@ -149,7 +149,7 @@ export function ContentAnalysis({ content, title, excerpt }: ContentAnalysisProp
       {/* Suggestions */}
       {suggestions.length > 0 && (
         <div className="space-y-2">
-          <h4 className="text-sm font-medium text-gray-700">SEO Önerileri:</h4>
+          <h4 className="text-sm font-medium text-gray-700">Saran SEO:</h4>
           <ul className="space-y-1">
             {suggestions.map((suggestion, index) => (
               <li
@@ -168,7 +168,7 @@ export function ContentAnalysis({ content, title, excerpt }: ContentAnalysisProp
       {suggestions.length === 0 && wordCount >= 300 && (
         <div className="flex items-center gap-2 text-sm text-green-600">
           <CheckCircle className="h-4 w-4" />
-          İçeriğiniz SEO için optimize edilmiş görünüyor!
+          Konten Anda tampak sudah dioptimalkan untuk SEO!
         </div>
       )}
     </div>

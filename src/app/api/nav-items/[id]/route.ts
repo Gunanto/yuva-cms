@@ -86,7 +86,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Nav item not found" }, { status: 404 });
     }
     if (navItem.isProtected) {
-      return NextResponse.json({ error: "Bu menü öğesi silinemez" }, { status: 403 });
+      return NextResponse.json({ error: "Item menu ini tidak dapat dihapus" }, { status: 403 });
     }
 
     await db.navItem.delete({ where: { id } });

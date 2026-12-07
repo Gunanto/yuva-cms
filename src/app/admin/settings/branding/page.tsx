@@ -15,7 +15,7 @@ export default async function BrandingSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Marka & Görünüm</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Merek & Tampilan</h1>
       <BrandingSettingsForm initialData={initialData} />
     </div>
   );

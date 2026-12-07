@@ -30,7 +30,7 @@ export async function getThemeSettings(): Promise<ThemeSettings> {
   const settings = await db.siteSettings.findFirst();
 
   return {
-    siteName: settings?.siteName || "Dr. Sunal Dermatoloji",
+    siteName: settings?.siteName || "Situs Saya",
     siteDescription: settings?.siteDescription || null,
     logo: settings?.logo || null,
     logoDark: settings?.logoDark || null,

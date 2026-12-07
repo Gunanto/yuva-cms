@@ -24,26 +24,26 @@ import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
 
 const contentMenu = [
-  { name: "Blog Yazıları", href: "/admin/posts", icon: FileText },
-  { name: "Sayfalar", href: "/admin/pages", icon: FileStack },
-  { name: "SSS", href: "/admin/faqs", icon: HelpCircle },
-  { name: "İletişim Formları", href: "/admin/contact", icon: MessageSquare },
+  { name: "Artikel Blog", href: "/admin/posts", icon: FileText },
+  { name: "Halaman", href: "/admin/pages", icon: FileStack },
+  { name: "FAQ", href: "/admin/faqs", icon: HelpCircle },
+  { name: "Formulir Kontak", href: "/admin/contact", icon: MessageSquare },
 ];
 
 const appearanceMenu = [
-  { name: "Ana Sayfa", href: "/admin/settings/homepage", icon: Home },
-  { name: "Navigasyon", href: "/admin/settings/navigation", icon: Navigation },
-  { name: "Marka", href: "/admin/settings/branding", icon: Palette },
+  { name: "Beranda", href: "/admin/settings/homepage", icon: Home },
+  { name: "Navigasi", href: "/admin/settings/navigation", icon: Navigation },
+  { name: "Merek", href: "/admin/settings/branding", icon: Palette },
 ];
 
 const settingsMenu = [
-  { name: "Genel", href: "/admin/settings/general", icon: Globe },
-  { name: "İletişim", href: "/admin/settings/contact", icon: Phone },
-  { name: "Sosyal Medya", href: "/admin/settings/social", icon: Share2 },
+  { name: "Umum", href: "/admin/settings/general", icon: Globe },
+  { name: "Kontak", href: "/admin/settings/contact", icon: Phone },
+  { name: "Media Sosial", href: "/admin/settings/social", icon: Share2 },
 ];
 
 const managementMenu = [
-  { name: "Kullanıcılar", href: "/admin/users", icon: Users },
+  { name: "Pengguna", href: "/admin/users", icon: Users },
 ];
 
 export function AdminSidebar() {
@@ -101,7 +101,7 @@ export function AdminSidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 overflow-y-auto">
-        {/* Kontrol Paneli */}
+        {/* Dasbor */}
         <Link
           href="/admin/dashboard"
           onClick={() => setMobileMenuOpen(false)}
@@ -113,11 +113,11 @@ export function AdminSidebar() {
           )}
         >
           <LayoutDashboard className="h-5 w-5" />
-          Kontrol Paneli
+          Dasbor
         </Link>
 
         {/* Content Section */}
-        <SectionLabel>İçerik</SectionLabel>
+        <SectionLabel>Konten</SectionLabel>
         <div className="space-y-1">
           {contentMenu.map((item) => (
             <NavLink key={item.name} item={item} />
@@ -125,7 +125,7 @@ export function AdminSidebar() {
         </div>
 
         {/* Appearance Section */}
-        <SectionLabel>Görünüm</SectionLabel>
+        <SectionLabel>Tampilan</SectionLabel>
         <div className="space-y-1">
           {appearanceMenu.map((item) => (
             <NavLink key={item.name} item={item} />
@@ -133,7 +133,7 @@ export function AdminSidebar() {
         </div>
 
         {/* Settings Section */}
-        <SectionLabel>Ayarlar</SectionLabel>
+        <SectionLabel>Pengaturan</SectionLabel>
         <div className="space-y-1">
           {settingsMenu.map((item) => (
             <NavLink key={item.name} item={item} />
@@ -143,7 +143,7 @@ export function AdminSidebar() {
         {/* Management Section - Only for SUPER_ADMIN and ADMIN */}
         {canManageUsers && (
           <>
-            <SectionLabel>Yönetim</SectionLabel>
+            <SectionLabel>Manajemen</SectionLabel>
             <div className="space-y-1">
               {managementMenu.map((item) => (
                 <NavLink key={item.name} item={item} />
@@ -160,7 +160,7 @@ export function AdminSidebar() {
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-all duration-200 hover:bg-red-50 hover:text-red-600"
         >
           <LogOut className="h-5 w-5" />
-          Çıkış Yap
+          Keluar
         </button>
       </div>
     </>

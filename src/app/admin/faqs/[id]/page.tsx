@@ -19,7 +19,7 @@ export default async function EditFAQPage({ params }: EditFAQPageProps) {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Soru Düzenle</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Ubah Pertanyaan</h1>
       <FAQForm
         initialData={{
           id: faq.id,

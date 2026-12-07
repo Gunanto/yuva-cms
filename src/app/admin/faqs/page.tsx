@@ -17,15 +17,15 @@ export default async function FAQsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Sık Sorulan Sorular</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Pertanyaan yang Sering Diajukan</h1>
           <p className="mt-1 text-sm text-gray-500">
-            SSS içeriklerinizi yönetin ve sıralayın
+            Kelola dan urutkan konten FAQ Anda
           </p>
         </div>
         <Link href="/admin/faqs/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
-            Yeni Soru
+            Pertanyaan Baru
           </Button>
         </Link>
       </div>
@@ -40,7 +40,7 @@ export default async function FAQsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{faqs.length}</p>
-                <p className="text-sm text-gray-500">Toplam Soru</p>
+                <p className="text-sm text-gray-500">Total Pertanyaan</p>
               </div>
             </div>
           </CardContent>
@@ -53,7 +53,7 @@ export default async function FAQsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{publishedCount}</p>
-                <p className="text-sm text-gray-500">Yayında</p>
+                <p className="text-sm text-gray-500">Terbit</p>
               </div>
             </div>
           </CardContent>
@@ -66,7 +66,7 @@ export default async function FAQsPage() {
               </div>
               <div>
                 <p className="text-2xl font-bold text-gray-900">{draftCount}</p>
-                <p className="text-sm text-gray-500">Taslak</p>
+                <p className="text-sm text-gray-500">Draf</p>
               </div>
             </div>
           </CardContent>
@@ -78,12 +78,12 @@ export default async function FAQsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <HelpCircle className="h-5 w-5" />
-            Tüm Sorular
+            Semua Pertanyaan
           </CardTitle>
           {faqs.length > 0 && (
             <p className="text-sm text-gray-500 mt-1">
               <GripVertical className="h-4 w-4 inline mr-1" />
-              Sıralamayı değiştirmek için sürükleyip bırakın
+              Seret dan letakkan untuk mengubah urutan
             </p>
           )}
         </CardHeader>
@@ -91,9 +91,9 @@ export default async function FAQsPage() {
           {faqs.length === 0 ? (
             <div className="text-center py-12">
               <HelpCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 mb-4">Henüz soru bulunmuyor.</p>
+              <p className="text-gray-500 mb-4">Belum ada pertanyaan.</p>
               <Link href="/admin/faqs/new">
-                <Button variant="outline">İlk soruyu ekleyin</Button>
+                <Button variant="outline">Tambahkan pertanyaan pertama</Button>
               </Link>
             </div>
           ) : (

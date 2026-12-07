@@ -101,20 +101,20 @@ export function PageForm({
         body: JSON.stringify(submitData),
       });
 
-      if (!response.ok) throw new Error("Sayfa kaydedilemedi");
+      if (!response.ok) throw new Error("Halaman gagal disimpan");
 
       router.push("/admin/pages");
       router.refresh();
     } catch (error) {
       console.error("Error saving page:", error);
-      alert("Sayfa kaydedilemedi");
+      alert("Halaman gagal disimpan");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Bu sayfayı silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus halaman ini?")) return;
 
     setDeleting(true);
     try {
@@ -122,13 +122,13 @@ export function PageForm({
         method: "DELETE",
       });
 
-      if (!response.ok) throw new Error("Sayfa silinemedi");
+      if (!response.ok) throw new Error("Halaman gagal dihapus");
 
       router.push("/admin/pages");
       router.refresh();
     } catch (error) {
       console.error("Error deleting page:", error);
-      alert("Sayfa silinemedi");
+      alert("Halaman gagal dihapus");
     } finally {
       setDeleting(false);
     }
@@ -144,14 +144,14 @@ export function PageForm({
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="title">Başlık</Label>
+            <Label htmlFor="title">Judul</Label>
             <Input
               id="title"
               {...register("title")}
               onChange={handleTitleChange}
               value={title}
               error={errors.title?.message}
-              placeholder="Sayfa başlığı"
+              placeholder="Judul halaman"
             />
           </div>
 
@@ -166,29 +166,29 @@ export function PageForm({
           </div>
 
           <div>
-            <Label htmlFor="description">Kısa Açıklama</Label>
+            <Label htmlFor="description">Deskripsi Singkat</Label>
             <Textarea
               id="description"
               {...register("description")}
               error={errors.description?.message}
-              placeholder="Sayfa hakkında kısa açıklama"
+              placeholder="Deskripsi singkat tentang halaman"
               className="min-h-[80px]"
             />
           </div>
 
           <div>
-            <Label>İçerik</Label>
+            <Label>Konten</Label>
             <RichTextEditor
               content={content}
               onChange={(value) => setValue("content", value)}
-              placeholder="Sayfa içeriği..."
+              placeholder="Konten halaman..."
               error={errors.content?.message}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="icon">İkon (Lucide ikon adı)</Label>
+              <Label htmlFor="icon">Ikon (nama ikon Lucide)</Label>
               <Input
                 id="icon"
                 {...register("icon")}
@@ -196,7 +196,7 @@ export function PageForm({
               />
             </div>
             <div>
-              <Label htmlFor="order">Sıra</Label>
+              <Label htmlFor="order">Urutan</Label>
               <Input
                 id="order"
                 type="number"
@@ -207,7 +207,7 @@ export function PageForm({
           </div>
 
           <div>
-            <Label htmlFor="coverImage">Kapak Görseli URL</Label>
+            <Label htmlFor="coverImage">URL Gambar Sampul</Label>
             <Input
               id="coverImage"
               {...register("coverImage")}
@@ -219,12 +219,12 @@ export function PageForm({
             <Switch
               checked={published}
               onChange={(e) => setValue("published", e.target.checked)}
-              label="Yayınla"
+              label="Terbitkan"
             />
             <Switch
               checked={showInNav}
               onChange={(e) => setValue("showInNav", e.target.checked)}
-              label="Navigasyonda Göster"
+              label="Tampilkan di Navigasi"
             />
           </div>
         </CardContent>
@@ -234,14 +234,14 @@ export function PageForm({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FolderTree className="h-5 w-5" />
-            Sayfa Hiyerarşisi
+            Hierarki Halaman
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label htmlFor="parentId">Üst Sayfa</Label>
+            <Label htmlFor="parentId">Halaman Induk</Label>
             <Select id="parentId" {...register("parentId")}>
-              <option value="">Üst Sayfa Yok (Ana Seviye)</option>
+              <option value="">Tidak Ada Halaman Induk (Tingkat Atas)</option>
               {availableParents.map((parent) => (
                 <option key={parent.id} value={parent.id}>
                   {parent.title}
@@ -249,7 +249,7 @@ export function PageForm({
               ))}
             </Select>
             <p className="mt-1 text-xs text-gray-500">
-              Ana seviye sayfa için boş bırakın. Alt sayfa oluşturmak için bir üst sayfa seçin.
+              Kosongkan untuk halaman tingkat atas. Pilih halaman induk untuk membuat subhalaman.
             </p>
           </div>
         </CardContent>
@@ -267,7 +267,7 @@ export function PageForm({
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Siliniyor..." : "Sil"}
+              {deleting ? "Menghapus..." : "Hapus"}
             </Button>
           )}
         </div>
@@ -277,10 +277,10 @@ export function PageForm({
             variant="outline"
             onClick={() => router.push("/admin/pages")}
           >
-            İptal
+            Batal
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
+            {loading ? "Menyimpan..." : isEditing ? "Perbarui" : "Buat"}
           </Button>
         </div>
       </div>

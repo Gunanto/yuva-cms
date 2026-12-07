@@ -28,10 +28,10 @@ export default function Error({
 
         {/* Content */}
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-          Bir Hata Oluştu
+          Terjadi Kesalahan
         </h1>
         <p className="text-lg text-gray-600 mb-4 max-w-md mx-auto">
-          Üzgünüz, beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.
+          Maaf, terjadi kesalahan tak terduga. Silakan coba lagi.
         </p>
 
         {/* Error Details (only in development) */}
@@ -55,26 +55,26 @@ export default function Error({
             className="inline-flex items-center gap-2 rounded-xl bg-brand-accent px-6 py-3 text-base font-semibold text-white shadow-soft hover:shadow-glow transition-all duration-300"
           >
             <RefreshCw className="w-5 h-5" />
-            Tekrar Dene
+            Coba Lagi
           </button>
           <Link
             href="/"
             className="inline-flex items-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-6 py-3 text-base font-semibold text-gray-700 hover:border-brand-accent hover:text-brand-accent transition-all duration-300"
           >
             <Home className="w-5 h-5" />
-            Ana Sayfaya Dön
+            Kembali ke Beranda
           </Link>
         </div>
 
         {/* Support Info */}
         <div className="mt-12 pt-8 border-t border-gray-200">
           <p className="text-sm text-gray-500">
-            Sorun devam ederse{" "}
+            Jika masalah berlanjut,{" "}
             <Link
-              href="/iletisim"
+              href="/kontak"
               className="text-brand-accent hover:text-brand-secondary font-medium"
             >
-              bizimle iletişime geçin
+              hubungi kami
             </Link>
           </p>
         </div>

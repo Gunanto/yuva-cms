@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Cilt sağlığı ve dermatoloji hakkında faydalı bilgiler.",
+  description: "Informasi dan artikel bermanfaat untuk Anda.",
 };
 
 export default async function BlogPage() {
@@ -28,7 +28,7 @@ export default async function BlogPage() {
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900">Blog</h1>
             <p className="mt-4 text-lg text-gray-600">
-              Cilt sağlığı ve dermatoloji hakkında faydalı bilgiler
+              Informasi dan artikel bermanfaat untuk Anda
             </p>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default async function BlogPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {posts.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-gray-500">Henüz blog yazısı bulunmuyor.</p>
+              <p className="text-gray-500">Belum ada artikel blog.</p>
             </div>
           ) : (
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -89,7 +89,7 @@ export default async function BlogPage() {
                       href={`/blog/${post.slug}`}
                       className="mt-4 inline-flex items-center text-sm font-medium text-brand-accent hover:text-brand-secondary"
                     >
-                      Devamını Oku →
+                      Baca Selengkapnya →
                     </Link>
                   </div>
                 </article>

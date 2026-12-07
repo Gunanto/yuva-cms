@@ -8,14 +8,14 @@ interface ContactFormProps {
 }
 
 const defaultSubjects = [
-  { value: "randevu", label: "Randevu Talebi" },
-  { value: "bilgi", label: "Bilgi Almak İstiyorum" },
-  { value: "sikayet", label: "Şikayet/Öneri" },
-  { value: "diger", label: "Diğer" },
+  { value: "randevu", label: "Permintaan Janji Temu" },
+  { value: "bilgi", label: "Saya Ingin Informasi" },
+  { value: "sikayet", label: "Keluhan/Saran" },
+  { value: "diger", label: "Lainnya" },
 ];
 
-// Phone validation regex: Turkish mobile numbers
-const phoneRegex = /^(\+90|0)?[5][0-9]{9}$/;
+// Phone validation regex: Indonesian mobile numbers
+const phoneRegex = /^(\+62|62|0)8[0-9]{7,12}$/;
 
 const validatePhone = (phone: string): boolean => {
   if (!phone || phone.trim() === "") return true; // Empty is valid (optional field)
@@ -27,29 +27,19 @@ const formatPhoneNumber = (value: string): string => {
   // Remove all non-digit characters except + at the start
   const digits = value.replace(/[^\d+]/g, "");
 
-  // Format as 0XXX XXX XX XX or +90 XXX XXX XX XX
-  if (digits.startsWith("+90")) {
-    const rest = digits.slice(3);
-    if (rest.length <= 3) return `+90 ${rest}`;
-    if (rest.length <= 6) return `+90 ${rest.slice(0, 3)} ${rest.slice(3)}`;
-    if (rest.length <= 8) return `+90 ${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`;
-    return `+90 ${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6, 8)} ${rest.slice(8, 10)}`;
+  // Normalize Indonesian numbers to the 08xx format
+  let normalized = digits;
+  if (digits.startsWith("+62")) {
+    normalized = `0${digits.slice(3)}`;
+  } else if (digits.startsWith("62")) {
+    normalized = `0${digits.slice(2)}`;
+  } else if (digits.startsWith("8")) {
+    normalized = `0${digits}`;
   }
 
-  if (digits.startsWith("0")) {
-    const rest = digits.slice(1);
-    if (rest.length <= 3) return `0${rest}`;
-    if (rest.length <= 6) return `0${rest.slice(0, 3)} ${rest.slice(3)}`;
-    if (rest.length <= 8) return `0${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`;
-    return `0${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6, 8)} ${rest.slice(8, 10)}`;
-  }
-
-  // If starts with 5, assume it's missing the leading 0
-  if (digits.startsWith("5")) {
-    if (digits.length <= 3) return `0${digits}`;
-    if (digits.length <= 6) return `0${digits.slice(0, 3)} ${digits.slice(3)}`;
-    if (digits.length <= 8) return `0${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
-    return `0${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 8)} ${digits.slice(8, 10)}`;
+  if (normalized.startsWith("0")) {
+    // Format as 08XX XXXX XXXX
+    return normalized.replace(/(\d{4})(?=\d)/g, "$1 ");
   }
 
   return value;
@@ -73,7 +63,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
 
     // Validate phone before submission
     if (formData.phone && !validatePhone(formData.phone)) {
-      setPhoneError("Geçerli bir telefon numarası giriniz (örn: 0555 555 5555)");
+      setPhoneError("Masukkan nomor telepon yang valid (cth: 0812 3456 7890)");
       return;
     }
 
@@ -103,7 +93,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           const errors = Object.values(data.details).flat().join(", ");
           setErrorMessage(errors);
         } else {
-          setErrorMessage(data.error || "Bir hata oluştu");
+          setErrorMessage(data.error || "Terjadi kesalahan");
         }
         setStatus("error");
         return;
@@ -123,7 +113,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
         setStatus("idle");
       }, 5000);
     } catch {
-      setErrorMessage("Bağlantı hatası. Lütfen tekrar deneyin.");
+      setErrorMessage("Kesalahan koneksi. Silakan coba lagi.");
       setStatus("error");
     }
   };
@@ -138,7 +128,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
       const sanitized = value.replace(/[^\d\s\-\(\)\+]/g, "");
       const formatted = formatPhoneNumber(sanitized);
 
-      // Limit length (max formatted length is about 17 characters for +90 XXX XXX XX XX)
+      // Limit length (max formatted length is about 17 characters for 08XX XXXX XXXX)
       if (formatted.length <= 17) {
         setFormData((prev) => ({ ...prev, phone: formatted }));
 
@@ -153,7 +143,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
 
   const handlePhoneBlur = () => {
     if (formData.phone && !validatePhone(formData.phone)) {
-      setPhoneError("Geçerli bir telefon numarası giriniz (örn: 0555 555 5555)");
+      setPhoneError("Masukkan nomor telepon yang valid (cth: 0812 3456 7890)");
     } else {
       setPhoneError("");
     }
@@ -164,10 +154,10 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
       <div className="rounded-2xl bg-green-50 border border-green-200 p-8 text-center">
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
         <h3 className="text-xl font-semibold text-green-800 mb-2">
-          Mesajınız Gönderildi!
+          Pesan Anda Terkirim!
         </h3>
         <p className="text-green-600">
-          En kısa sürede size dönüş yapacağız. Teşekkür ederiz.
+          Kami akan segera menghubungi Anda kembali. Terima kasih.
         </p>
       </div>
     );
@@ -179,11 +169,11 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
         <div className="rounded-xl bg-red-50 border border-red-200 p-4 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
           <div>
-            <p className="text-red-700 font-medium">Hata</p>
+            <p className="text-red-700 font-medium">Kesalahan</p>
             <p className="text-red-600 text-sm">{errorMessage}</p>
             {retryAfter && (
               <p className="text-red-500 text-sm mt-1">
-                {Math.ceil(retryAfter / 60)} dakika sonra tekrar deneyebilirsiniz.
+                {Math.ceil(retryAfter / 60)} menit lagi Anda dapat mencoba kembali.
               </p>
             )}
           </div>
@@ -196,7 +186,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
             htmlFor="name"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Ad Soyad <span className="text-red-500">*</span>
+            Nama Lengkap <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
@@ -207,7 +197,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
             onChange={handleChange}
             disabled={status === "loading"}
             className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 focus:outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
-            placeholder="Adınız Soyadınız"
+            placeholder="Nama lengkap Anda"
           />
         </div>
         <div>
@@ -215,7 +205,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
             htmlFor="phone"
             className="block text-sm font-medium text-gray-700 mb-1"
           >
-            Telefon
+            Telepon
           </label>
           <input
             type="tel"
@@ -230,7 +220,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
                 ? "border-red-300 focus:border-red-500 focus:ring-red-200"
                 : "border-gray-300 focus:border-brand-accent focus:ring-brand-accent/20"
             }`}
-            placeholder="0555 555 55 55"
+            placeholder="0812 3456 7890"
           />
           {phoneError && (
             <p className="mt-1 text-sm text-red-500">{phoneError}</p>
@@ -243,7 +233,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           htmlFor="email"
           className="block text-sm font-medium text-gray-700 mb-1"
         >
-          E-posta <span className="text-red-500">*</span>
+          Email <span className="text-red-500">*</span>
         </label>
         <input
           type="email"
@@ -254,7 +244,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           onChange={handleChange}
           disabled={status === "loading"}
           className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 focus:outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
-          placeholder="ornek@email.com"
+          placeholder="contoh@email.com"
         />
       </div>
 
@@ -263,7 +253,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           htmlFor="subject"
           className="block text-sm font-medium text-gray-700 mb-1"
         >
-          Konu
+          Subjek
         </label>
         <select
           id="subject"
@@ -273,7 +263,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           disabled={status === "loading"}
           className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 focus:outline-none transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
         >
-          <option value="">Konu Seçin</option>
+          <option value="">Pilih Subjek</option>
           {subjects.map((subject) => (
             <option key={subject.value} value={subject.value}>
               {subject.label}
@@ -287,7 +277,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           htmlFor="message"
           className="block text-sm font-medium text-gray-700 mb-1"
         >
-          Mesajınız <span className="text-red-500">*</span>
+          Pesan Anda <span className="text-red-500">*</span>
         </label>
         <textarea
           id="message"
@@ -298,7 +288,7 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
           onChange={handleChange}
           disabled={status === "loading"}
           className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 focus:outline-none transition-colors resize-none disabled:bg-gray-100 disabled:cursor-not-allowed"
-          placeholder="Mesajınızı buraya yazın..."
+          placeholder="Tulis pesan Anda di sini..."
         />
       </div>
 
@@ -310,15 +300,15 @@ export function ContactForm({ subjects = defaultSubjects }: ContactFormProps) {
         {status === "loading" ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            Gönderiliyor...
+            Mengirim...
           </>
         ) : (
-          "Gönder"
+          "Kirim"
         )}
       </button>
 
       <p className="text-xs text-gray-500 text-center">
-        <span className="text-red-500">*</span> ile işaretli alanlar zorunludur
+        <span className="text-red-500">*</span> adalah kolom wajib
       </p>
     </form>
   );

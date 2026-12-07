@@ -24,7 +24,7 @@ export default function LoginPage() {
     });
 
     if (result?.error) {
-      setError("Geçersiz e-posta veya şifre");
+      setError("Email atau kata sandi tidak valid");
       setLoading(false);
     } else {
       router.push("/admin/dashboard");
@@ -35,7 +35,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-center text-2xl">Admin Girişi</CardTitle>
+          <CardTitle className="text-center text-2xl">Masuk Admin</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -46,7 +46,7 @@ export default function LoginPage() {
             )}
             <div>
               <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
-                E-posta
+                Email
               </label>
               <Input
                 id="email"
@@ -58,7 +58,7 @@ export default function LoginPage() {
             </div>
             <div>
               <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-700">
-                Şifre
+                Kata Sandi
               </label>
               <Input
                 id="password"
@@ -69,7 +69,7 @@ export default function LoginPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Giriş yapılıyor..." : "Giriş Yap"}
+              {loading ? "Sedang masuk..." : "Masuk"}
             </Button>
           </form>
         </CardContent>

@@ -274,7 +274,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
   const ctaItem = items.find(
     (item) =>
       item.type === "INTERNAL" &&
-      (item.href === "/contact" || item.href === "/iletisim"),
+      (item.href === "/kontak"),
   );
 
   return (
@@ -312,7 +312,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                     {siteName}
                   </span>
                   <span className="text-xs text-gray-400 font-medium">
-                    Dermatoloji Uzmanı
+                    Layanan Profesional
                   </span>
                 </div>
               </Link>
@@ -327,10 +327,10 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
             {ctaItem && (
               <div className="hidden md:block">
                 <Link
-                  href={ctaItem.href || "/contact"}
+                  href={ctaItem.href || "/kontak"}
                   className="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-accent/90 hover:shadow-lg hover:shadow-brand-accent/25"
                 >
-                  İletişim
+                  Kontak
                 </Link>
               </div>
             )}
@@ -380,7 +380,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         >
           {/* Menu Header */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-            <span className="text-lg font-semibold text-gray-900">Menü</span>
+            <span className="text-lg font-semibold text-gray-900">Menu</span>
           </div>
 
           {/* Menu Items */}
@@ -394,11 +394,11 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           {ctaItem && (
             <div className="absolute bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-100">
               <Link
-                href={ctaItem.href || "/contact"}
+                href={ctaItem.href || "/kontak"}
                 className="flex items-center justify-center gap-2 w-full rounded-full bg-brand-accent px-6 py-4 text-base font-semibold text-white transition-all duration-300 active:scale-95"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                İletişim
+                Kontak
                 <svg
                   className="w-5 h-5"
                   fill="none"

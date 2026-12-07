@@ -21,8 +21,8 @@ function CharacterCount({ current, recommended, max }: { current: number; recomm
       isOverMax ? "text-red-500 font-medium" : isOverRecommended ? "text-orange-500" : "text-gray-500"
     )}>
       {current}/{recommended} karakter
-      {isOverRecommended && !isOverMax && " (önerilenden fazla)"}
-      {isOverMax && " (çok uzun!)"}
+      {isOverRecommended && !isOverMax && " (melebihi rekomendasi)"}
+      {isOverMax && " (terlalu panjang!)"}
     </span>
   );
 }
@@ -36,59 +36,59 @@ export function SEOFields({ register, watch, errors }: SEOFieldsProps) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Search className="h-5 w-5" />
-          SEO Ayarları
+          Pengaturan SEO
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
           <div className="flex items-center justify-between mb-1">
-            <Label htmlFor="metaTitle">Meta Başlık</Label>
+            <Label htmlFor="metaTitle">Meta Judul</Label>
             <CharacterCount current={metaTitle.length} recommended={60} max={70} />
           </div>
           <Input
             id="metaTitle"
             {...register("metaTitle")}
-            placeholder="Sayfa başlığı (Google'da görünecek)"
+            placeholder="Judul halaman (akan tampil di Google)"
           />
           <p className="mt-1 text-xs text-gray-500">
-            Boş bırakılırsa sayfa başlığı kullanılır. Önerilen: 50-60 karakter
+            Jika dikosongkan, judul halaman akan digunakan. Disarankan: 50-60 karakter
           </p>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1">
-            <Label htmlFor="metaDescription">Meta Açıklama</Label>
+            <Label htmlFor="metaDescription">Meta Deskripsi</Label>
             <CharacterCount current={metaDescription.length} recommended={160} max={200} />
           </div>
           <Textarea
             id="metaDescription"
             {...register("metaDescription")}
-            placeholder="Sayfa açıklaması (Google arama sonuçlarında görünecek)"
+            placeholder="Deskripsi halaman (akan tampil di hasil pencarian Google)"
             className="min-h-[80px]"
           />
           <p className="mt-1 text-xs text-gray-500">
-            Önerilen: 150-160 karakter
+            Disarankan: 150-160 karakter
           </p>
         </div>
 
         <div>
-          <Label htmlFor="metaKeywords">Anahtar Kelimeler</Label>
+          <Label htmlFor="metaKeywords">Kata Kunci</Label>
           <Input
             id="metaKeywords"
             {...register("metaKeywords")}
-            placeholder="dermatoloji, cilt bakımı, akne tedavisi (virgülle ayırın)"
+            placeholder="pendidikan, sekolah, ppdb (pisahkan dengan koma)"
           />
         </div>
 
         <div>
-          <Label htmlFor="ogImage">Sosyal Medya Görseli (OG Image)</Label>
+          <Label htmlFor="ogImage">Gambar Media Sosial (OG Image)</Label>
           <Input
             id="ogImage"
             {...register("ogImage")}
             placeholder="https://example.com/og-image.jpg"
           />
           <p className="mt-1 text-xs text-gray-500">
-            Sosyal medyada paylaşıldığında görünecek görsel. Önerilen: 1200x630px
+            Gambar yang tampil saat dibagikan di media sosial. Disarankan: 1200x630px
           </p>
         </div>
       </CardContent>

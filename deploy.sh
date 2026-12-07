@@ -239,6 +239,9 @@ log "Membuat Prisma Client dan menerapkan skema ke MariaDB"
 run_as_app bash -lc "cd '$APP_DIR' && '$BUN_BIN' --bun x prisma generate"
 run_as_app bash -lc "cd '$APP_DIR' && '$BUN_BIN' --bun x prisma db push"
 
+log "Menerjemahkan data awal bawaan lama ke Bahasa Indonesia (bila masih ada)"
+run_as_app bash -lc "cd '$APP_DIR' && '$BUN_BIN' prisma/translate-defaults-id.ts"
+
 log "Membangun aplikasi produksi dengan runtime Bun"
 run_as_app bash -lc "cd '$APP_DIR' && '$BUN_BIN' --bun run build"
 

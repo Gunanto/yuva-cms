@@ -12,13 +12,13 @@ interface ContactSettingsFormProps {
 }
 
 const dayNames: Record<string, string> = {
-  monday: "Pazartesi",
-  tuesday: "Salı",
-  wednesday: "Çarşamba",
-  thursday: "Perşembe",
-  friday: "Cuma",
-  saturday: "Cumartesi",
-  sunday: "Pazar",
+  monday: "Senin",
+  tuesday: "Selasa",
+  wednesday: "Rabu",
+  thursday: "Kamis",
+  friday: "Jumat",
+  saturday: "Sabtu",
+  sunday: "Minggu",
 };
 
 const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
@@ -57,7 +57,7 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -69,13 +69,13 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Phone className="h-5 w-5" />
-            İletişim Bilgileri
+            Informasi Kontak
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="contactEmail">E-posta</Label>
+              <Label htmlFor="contactEmail">Email</Label>
               <Input
                 id="contactEmail"
                 type="email"
@@ -86,20 +86,20 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
             </div>
 
             <div>
-              <Label htmlFor="contactPhone">Telefon</Label>
+              <Label htmlFor="contactPhone">Telepon</Label>
               <Input
                 id="contactPhone"
                 {...register("contactPhone")}
-                placeholder="+90 555 555 5555"
+                placeholder="+62 812 3456 7890"
               />
             </div>
 
             <div>
-              <Label htmlFor="contactPhone2">Telefon 2 (İsteğe bağlı)</Label>
+              <Label htmlFor="contactPhone2">Telepon 2 (Opsional)</Label>
               <Input
                 id="contactPhone2"
                 {...register("contactPhone2")}
-                placeholder="+90 555 555 5556"
+                placeholder="+62 812 3456 7891"
               />
             </div>
 
@@ -108,10 +108,10 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
               <Input
                 id="whatsapp"
                 {...register("whatsapp")}
-                placeholder="+905555555555"
+                placeholder="+6281234567890"
               />
               <p className="mt-1 text-xs text-gray-500">
-                Ülke koduyla birlikte, boşluksuz
+                Sertakan kode negara, tanpa spasi
               </p>
             </div>
           </div>
@@ -122,29 +122,29 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
-            Adres
+            Alamat
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <Label htmlFor="address">Adres</Label>
+            <Label htmlFor="address">Alamat</Label>
             <Textarea
               id="address"
               {...register("address")}
-              placeholder="Klinik adresi"
+              placeholder="Alamat kantor"
               className="min-h-[80px]"
             />
           </div>
 
           <div>
-            <Label htmlFor="mapUrl">Harita URL (Google Maps Embed)</Label>
+            <Label htmlFor="mapUrl">URL Peta (Semat Google Maps)</Label>
             <Input
               id="mapUrl"
               {...register("mapUrl")}
               placeholder="https://www.google.com/maps/embed?pb=..."
             />
             <p className="mt-1 text-xs text-gray-500">
-              Google Maps'ten "Paylaş" &gt; "Harita yerleştir" linkini yapıştırın
+              Tempel tautan "Bagikan" &gt; "Sematkan peta" dari Google Maps
             </p>
           </div>
         </CardContent>
@@ -154,7 +154,7 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5" />
-            Çalışma Saatleri
+            Jam Operasional
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -179,7 +179,7 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
                           onChange={(e) => field.onChange(!e.target.checked)}
                         />
                         <span className="text-sm text-gray-600 w-12">
-                          {field.value ? "Kapalı" : "Açık"}
+                          {field.value ? "Tutup" : "Buka"}
                         </span>
                       </div>
                     )}
@@ -209,11 +209,11 @@ export function ContactSettingsForm({ initialData }: ContactSettingsFormProps) {
 
       <div className="flex items-center justify-end gap-4">
         {success && (
-          <span className="text-sm text-green-600">Ayarlar kaydedildi!</span>
+          <span className="text-sm text-green-600">Pengaturan tersimpan!</span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

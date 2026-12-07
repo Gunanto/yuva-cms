@@ -11,7 +11,7 @@ export default async function NewPagePage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-bold text-gray-900">Yeni Sayfa</h1>
+      <h1 className="mb-8 text-2xl font-bold text-gray-900">Halaman Baru</h1>
       <PageForm parentPages={parentPages} />
     </div>
   );

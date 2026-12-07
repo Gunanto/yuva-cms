@@ -83,11 +83,11 @@ function SortableNavItem({
   const getTypeLabel = () => {
     switch (item.type) {
       case "EXTERNAL":
-        return "Harici Link";
+        return "Tautan Eksternal";
       case "PAGE":
-        return "Sayfa";
+        return "Halaman";
       default:
-        return "Dahili Link";
+        return "Tautan Internal";
     }
   };
 
@@ -112,7 +112,7 @@ function SortableNavItem({
             <span className="font-medium text-gray-900">{item.title}</span>
             {item.isProtected && (
               <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
-                Korumalı
+                Terlindungi
               </span>
             )}
           </div>
@@ -251,14 +251,14 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
       resetForm();
     } catch (error) {
       console.error("Error saving nav item:", error);
-      alert("Kaydetme başarısız");
+      alert("Gagal menyimpan");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bu menü öğesini silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus item menu ini?")) return;
 
     try {
       const response = await fetch(`/api/nav-items/${id}`, {
@@ -271,7 +271,7 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
       setItems(items.filter((item) => item.id !== id));
     } catch (error) {
       console.error("Error deleting:", error);
-      alert(error instanceof Error ? error.message : "Silme başarısız");
+      alert(error instanceof Error ? error.message : "Gagal menghapus");
     }
   };
 
@@ -287,11 +287,11 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500">
-          Navigasyon menüsünü sıralamak için öğeleri sürükleyin
+          Seret item untuk mengurutkan menu navigasi
         </p>
         <Button onClick={() => setShowForm(true)}>
           <Plus className="mr-2 h-4 w-4" />
-          Öğe Ekle
+          Tambah Item
         </Button>
       </div>
 
@@ -301,7 +301,7 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
           <CardContent className="pt-6">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-semibold text-gray-900">
-                {editingItem ? "Menü Öğesini Düzenle" : "Yeni Menü Öğesi"}
+                {editingItem ? "Ubah Item Menu" : "Item Menu Baru"}
               </h3>
               <button onClick={resetForm} className="text-gray-400 hover:text-gray-600">
                 <X className="h-5 w-5" />
@@ -310,40 +310,40 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="title">Başlık</Label>
+                <Label htmlFor="title">Judul</Label>
                 <Input
                   id="title"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  placeholder="Menü başlığı"
+                  placeholder="Judul menu"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="type">Tür</Label>
+                <Label htmlFor="type">Jenis</Label>
                 <Select
                   id="type"
                   value={formType}
                   onChange={(e) => setFormType(e.target.value as NavItemType)}
                   disabled={editingItem?.isProtected}
                 >
-                  <option value="INTERNAL">Dahili Link (/sayfa-adi)</option>
-                  <option value="EXTERNAL">Harici Link (https://...)</option>
-                  <option value="PAGE">Sayfa (Açılır Menü)</option>
+                  <option value="INTERNAL">Tautan Internal (/nama-halaman)</option>
+                  <option value="EXTERNAL">Tautan Eksternal (https://...)</option>
+                  <option value="PAGE">Halaman (Menu Dropdown)</option>
                 </Select>
               </div>
 
               {formType === "PAGE" ? (
                 <div>
-                  <Label htmlFor="pageId">Sayfa Seçin</Label>
+                  <Label htmlFor="pageId">Pilih Halaman</Label>
                   <Select
                     id="pageId"
                     value={formPageId}
                     onChange={(e) => setFormPageId(e.target.value)}
                     required
                   >
-                    <option value="">Bir sayfa seçin...</option>
+                    <option value="">Pilih halaman...</option>
                     {availablePages.map((page) => (
                       <option key={page.id} value={page.id}>
                         {page.title}
@@ -354,7 +354,7 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
               ) : (
                 <div>
                   <Label htmlFor="href">
-                    {formType === "EXTERNAL" ? "URL" : "Yol"}
+                    {formType === "EXTERNAL" ? "URL" : "Jalur"}
                   </Label>
                   <Input
                     id="href"
@@ -362,8 +362,8 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
                     onChange={(e) => setFormHref(e.target.value)}
                     placeholder={
                       formType === "EXTERNAL"
-                        ? "https://ornek.com"
-                        : "/sayfa-adi"
+                        ? "https://contoh.com"
+                        : "/nama-halaman"
                     }
                     required
                   />
@@ -376,16 +376,16 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
                     checked={formOpenInNewTab}
                     onChange={(e) => setFormOpenInNewTab(e.target.checked)}
                   />
-                  <span className="text-sm text-gray-700">Yeni sekmede aç</span>
+                  <span className="text-sm text-gray-700">Buka di tab baru</span>
                 </div>
               )}
 
               <div className="flex justify-end gap-3">
                 <Button type="button" variant="outline" onClick={resetForm}>
-                  İptal
+                  Batal
                 </Button>
                 <Button type="submit" disabled={loading}>
-                  {loading ? "Kaydediliyor..." : editingItem ? "Güncelle" : "Ekle"}
+                  {loading ? "Menyimpan..." : editingItem ? "Perbarui" : "Tambah"}
                 </Button>
               </div>
             </form>
@@ -418,10 +418,10 @@ export function NavItemsManager({ initialItems, services: pages }: NavItemsManag
 
       {items.length === 0 && (
         <div className="rounded-lg border border-dashed border-gray-300 p-8 text-center">
-          <p className="text-gray-500">Henüz menü öğesi yok</p>
+          <p className="text-gray-500">Belum ada item menu</p>
           <Button className="mt-4" onClick={() => setShowForm(true)}>
             <Plus className="mr-2 h-4 w-4" />
-            İlk Öğeyi Ekle
+            Tambah Item Pertama
           </Button>
         </div>
       )}

@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 import { DynamicIcon } from "@/components/ui";
 import { MedicalServiceJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drseldaunal.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,7 +23,7 @@ export async function generateMetadata({
   });
 
   if (!page) {
-    return { title: "Sayfa Bulunamadı" };
+    return { title: "Halaman Tidak Ditemukan" };
   }
 
   const title = page.metaTitle || page.title;
@@ -71,7 +71,7 @@ export default async function DynamicPage({ params }: PageProps) {
     notFound();
   }
 
-  const siteName = settings?.siteName || "Dr. Selda Ünal";
+  const siteName = settings?.siteName || "Situs Saya";
   const pageUrl = `${BASE_URL}/${slug}`;
 
   return (
@@ -88,7 +88,7 @@ export default async function DynamicPage({ params }: PageProps) {
       />
       <BreadcrumbJsonLd
         items={[
-          { name: "Ana Sayfa", url: BASE_URL },
+          { name: "Beranda", url: BASE_URL },
           { name: page.title, url: pageUrl },
         ]}
       />
@@ -99,7 +99,7 @@ export default async function DynamicPage({ params }: PageProps) {
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-gray-600">
             <Link href="/" className="hover:text-brand-accent">
-              Ana Sayfa
+              Beranda
             </Link>
             <ChevronRight className="h-4 w-4" />
             <span className="text-gray-900 font-medium">{page.title}</span>
@@ -135,7 +135,7 @@ export default async function DynamicPage({ params }: PageProps) {
               {page.children.length > 0 && (
                 <div className="rounded-xl border border-gray-200 bg-white p-6">
                   <h3 className="text-lg font-semibold text-gray-900">
-                    Hızlı Navigasyon
+                    Navigasi Cepat
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {page.children.map(
@@ -157,15 +157,15 @@ export default async function DynamicPage({ params }: PageProps) {
 
               {/* CTA Card */}
               <div className="mt-6 rounded-xl bg-brand-accent p-6 text-white">
-                <h3 className="text-lg font-semibold">Randevu Alın</h3>
+                <h3 className="text-lg font-semibold">Butuh Bantuan?</h3>
                 <p className="mt-2 text-white/80">
-                  Uzman kadromuzla size en iyi hizmeti sunmak için hazırız.
+                  Tim ahli kami siap memberikan layanan terbaik untuk Anda.
                 </p>
                 <Link
-                  href="/iletisim"
+                  href="/kontak"
                   className="mt-4 inline-block rounded-lg bg-white px-4 py-2 text-sm font-medium text-brand-accent hover:bg-gray-100 transition-colors"
                 >
-                  İletişime Geçin
+                  Hubungi Kami
                 </Link>
               </div>
             </div>

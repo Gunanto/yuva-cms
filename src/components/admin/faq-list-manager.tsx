@@ -70,12 +70,12 @@ function SortableFAQItem({ faq }: { faq: FAQ }) {
             {faq.published ? (
               <span className="flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">
                 <Eye className="h-3 w-3" />
-                Yayında
+                Terbit
               </span>
             ) : (
               <span className="flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
                 <EyeOff className="h-3 w-3" />
-                Taslak
+                Draf
               </span>
             )}
           </div>
@@ -83,7 +83,7 @@ function SortableFAQItem({ faq }: { faq: FAQ }) {
         <Link href={`/admin/faqs/${faq.id}`}>
           <Button variant="outline" size="sm">
             <Edit className="mr-1 h-4 w-4" />
-            Düzenle
+            Ubah
           </Button>
         </Link>
       </div>
@@ -133,7 +133,7 @@ export function FAQListManager({ initialFaqs }: FAQListManagerProps) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-gray-500">
-        Sıralamak için öğeleri sürükleyin
+        Seret item untuk mengurutkan
       </p>
       <DndContext
         sensors={sensors}

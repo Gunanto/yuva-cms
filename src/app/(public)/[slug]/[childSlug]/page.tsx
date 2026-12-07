@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 
   if (!parent) {
-    return { title: "Sayfa Bulunamadı" };
+    return { title: "Halaman Tidak Ditemukan" };
   }
 
   const page = await db.page.findFirst({
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 
   if (!page) {
-    return { title: "Sayfa Bulunamadı" };
+    return { title: "Halaman Tidak Ditemukan" };
   }
 
   return {
@@ -83,7 +83,7 @@ export default async function ChildPage({ params }: PageProps) {
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-gray-600">
             <Link href="/" className="hover:text-brand-accent">
-              Ana Sayfa
+              Beranda
             </Link>
             <ChevronRight className="h-4 w-4" />
             <Link href={`/${parent.slug}`} className="hover:text-brand-accent">
@@ -141,7 +141,7 @@ export default async function ChildPage({ params }: PageProps) {
                       className="flex items-center gap-2 text-gray-600 hover:text-brand-accent transition-colors"
                     >
                       <ChevronRight className="h-4 w-4" />
-                      Genel Bilgi
+                      Informasi Umum
                     </Link>
                   </li>
                   {parent.children.map((child: { id: string; slug: string; title: string }) => (
@@ -164,15 +164,15 @@ export default async function ChildPage({ params }: PageProps) {
 
               {/* CTA Card */}
               <div className="mt-6 rounded-xl bg-brand-accent p-6 text-white">
-                <h3 className="text-lg font-semibold">Randevu Alın</h3>
+                <h3 className="text-lg font-semibold">Butuh Bantuan?</h3>
                 <p className="mt-2 text-white/80">
-                  Bu konu hakkında daha fazla bilgi almak için bizimle iletişime geçin.
+                  Hubungi kami untuk informasi lebih lanjut tentang topik ini.
                 </p>
                 <Link
-                  href="/iletisim"
+                  href="/kontak"
                   className="mt-4 inline-block rounded-lg bg-white px-4 py-2 text-sm font-medium text-brand-accent hover:bg-gray-100 transition-colors"
                 >
-                  İletişime Geçin
+                  Hubungi Kami
                 </Link>
               </div>
             </div>

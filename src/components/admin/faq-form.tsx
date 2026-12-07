@@ -55,14 +55,14 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error saving FAQ:", error);
-      alert("SSS kaydedilemedi");
+      alert("FAQ gagal disimpan");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Bu soruyu silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus pertanyaan ini?")) return;
 
     setDeleting(true);
     try {
@@ -76,7 +76,7 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error deleting FAQ:", error);
-      alert("SSS silinemedi");
+      alert("FAQ gagal dihapus");
     } finally {
       setDeleting(false);
     }
@@ -87,21 +87,21 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="question">Soru</Label>
+            <Label htmlFor="question">Pertanyaan</Label>
             <Input
               id="question"
               {...register("question")}
               error={errors.question?.message}
-              placeholder="Sık sorulan soru..."
+              placeholder="Pertanyaan yang sering diajukan..."
             />
           </div>
 
           <div>
-            <Label>Cevap</Label>
+            <Label>Jawaban</Label>
             <RichTextEditor
               content={answer}
               onChange={(value) => setValue("answer", value)}
-              placeholder="Sorunun cevabı..."
+              placeholder="Jawaban pertanyaan..."
               error={errors.answer?.message}
             />
           </div>
@@ -110,7 +110,7 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
             <Switch
               checked={published}
               onChange={(e) => setValue("published", e.target.checked)}
-              label="Yayınla"
+              label="Terbitkan"
             />
           </div>
         </CardContent>
@@ -126,7 +126,7 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Siliniyor..." : "Sil"}
+              {deleting ? "Menghapus..." : "Hapus"}
             </Button>
           )}
         </div>
@@ -136,10 +136,10 @@ export function FAQForm({ initialData, isEditing }: FAQFormProps) {
             variant="outline"
             onClick={() => router.push("/admin/faqs")}
           >
-            İptal
+            Batal
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
+            {loading ? "Menyimpan..." : isEditing ? "Perbarui" : "Buat"}
           </Button>
         </div>
       </div>

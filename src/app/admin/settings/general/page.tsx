@@ -5,7 +5,7 @@ export default async function GeneralSettingsPage() {
   const settings = await db.siteSettings.findFirst();
 
   const initialData = {
-    siteName: settings?.siteName || "Web Sitem",
+    siteName: settings?.siteName || "Situs Web",
     siteDescription: settings?.siteDescription || "",
   };
 
@@ -13,9 +13,9 @@ export default async function GeneralSettingsPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Genel Ayarlar</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Pengaturan Umum</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Sitenizin temel bilgilerini yapılandırın
+          Atur informasi dasar situs Anda
         </p>
       </div>
 

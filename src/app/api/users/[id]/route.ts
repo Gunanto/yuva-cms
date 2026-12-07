@@ -80,7 +80,7 @@ export async function PUT(
       });
 
       if (emailExists) {
-        return NextResponse.json({ error: "Bu e-posta adresi zaten kullanılıyor" }, { status: 400 });
+        return NextResponse.json({ error: "Alamat email ini sudah digunakan" }, { status: 400 });
       }
     }
 
@@ -136,7 +136,7 @@ export async function DELETE(
 
     // Prevent self-deletion
     if (id === session.user.id) {
-      return NextResponse.json({ error: "Kendi hesabınızı silemezsiniz" }, { status: 400 });
+      return NextResponse.json({ error: "Anda tidak dapat menghapus akun Anda sendiri" }, { status: 400 });
     }
 
     // Check if user exists

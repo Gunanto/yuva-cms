@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dr. Sunal Dermatoloji",
-    template: "%s | Dr. Sunal Dermatoloji",
+    default: "Situs Saya",
+    template: "%s | Situs Saya",
   },
-  description: "Uzman dermatoloji hizmetleri. Cilt sağlığınız için profesyonel bakım ve tedavi.",
+  description: "Layanan profesional tepercaya untuk kebutuhan Anda.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <html lang="id">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

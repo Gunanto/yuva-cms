@@ -15,7 +15,7 @@ export function slugify(text: string): string {
 }
 
 export function formatDate(date: Date | string): string {
-  return new Intl.DateTimeFormat("tr-TR", {
+  return new Intl.DateTimeFormat("id-ID", {
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -257,7 +257,7 @@ export function HeroSection({
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-brand-accent/20 shadow-soft mb-8 animate-fade-in-down">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               <span className="text-sm font-medium text-gray-600">
-                Dermatoloji Uzmanı
+                Layanan Profesional
               </span>
               <Award className="w-4 h-4 text-brand-accent" />
             </div>
@@ -317,7 +317,7 @@ export function HeroSection({
                     icon={Calendar}
                     value={stats.years!}
                     suffix="+"
-                    label="Yıl Deneyim"
+                    label="Tahun Pengalaman"
                     delay={600}
                   />
                 )}
@@ -326,7 +326,7 @@ export function HeroSection({
                     icon={Users}
                     value={stats.patients!}
                     suffix="+"
-                    label="Mutlu Hasta"
+                    label="Pelanggan Puas"
                     delay={800}
                   />
                 )}
@@ -358,17 +358,22 @@ export function HeroSection({
                 }}
               >
                 <div className="relative w-full max-w-lg mx-auto aspect-[3/4]">
-                  <Image
-                    src={
-                      imageUrl ||
-                      "https://www.drozlemtekin.com/wp-content/uploads/2024/02/dr-ozlem-tekin-hakkimda-anasayfa.webp"
-                    }
-                    alt="Hero"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 512px"
-                    priority
-                    className="rounded-3xl shadow-soft-xl object-cover ring-4 ring-white/50"
-                  />
+                  {imageUrl ? (
+                    <Image
+                      src={imageUrl}
+                      alt="Gambar utama"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 512px"
+                      priority
+                      className="rounded-3xl shadow-soft-xl object-cover ring-4 ring-white/50"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label="Gambar utama"
+                      className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-primary via-brand-secondary/60 to-brand-accent/70 shadow-soft-xl ring-4 ring-white/50"
+                    />
+                  )}
                 </div>
 
                 {/* Floating glass card */}
@@ -379,9 +384,9 @@ export function HeroSection({
                     </div>
                     <div>
                       <div className="font-semibold text-gray-900">
-                        Uzman Doktor
+                        Tenaga Ahli
                       </div>
-                      <div className="text-sm text-gray-500">Sertifikalı</div>
+                      <div className="text-sm text-gray-500">Bersertifikat</div>
                     </div>
                   </div>
                 </div>
@@ -401,7 +406,7 @@ export function HeroSection({
                       ))}
                     </div>
                     <span className="text-sm font-medium text-gray-600">
-                      +500 Bu Ay
+                      +500 Bulan Ini
                     </span>
                   </div>
                 </div>
@@ -428,7 +433,7 @@ export function HeroSection({
         className="absolute bottom-32 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400 hover:text-brand-accent transition-colors cursor-pointer group"
       >
         <span className="text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-          Keşfet
+          Jelajahi
         </span>
         <div className="w-8 h-12 rounded-full border-2 border-current flex items-start justify-center p-2">
           <div className="w-1.5 h-3 rounded-full bg-current animate-scroll-indicator" />

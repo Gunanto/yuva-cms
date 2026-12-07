@@ -47,7 +47,7 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -60,8 +60,8 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">Sayfalar Bölümü</h3>
-              <p className="text-sm text-gray-500">Ana sayfada öne çıkan sayfaları göster</p>
+              <h3 className="font-medium text-gray-900">Bagian Halaman</h3>
+              <p className="text-sm text-gray-500">Tampilkan halaman unggulan di beranda</p>
             </div>
             <Switch
               checked={pagesVisible}
@@ -71,15 +71,15 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="pagesTitle">Başlık</Label>
+              <Label htmlFor="pagesTitle">Judul</Label>
               <Input
                 id="pagesTitle"
                 {...register("pagesTitle")}
-                placeholder="Hizmetlerimiz"
+                placeholder="Layanan Kami"
               />
             </div>
             <div>
-              <Label htmlFor="pagesLimit">Gösterilecek Öğe Sayısı</Label>
+              <Label htmlFor="pagesLimit">Jumlah Item yang Ditampilkan</Label>
               <Input
                 id="pagesLimit"
                 type="number"
@@ -91,20 +91,20 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
           </div>
 
           <div>
-            <Label htmlFor="pagesSubtitle">Alt Başlık</Label>
+            <Label htmlFor="pagesSubtitle">Subjudul</Label>
             <Input
               id="pagesSubtitle"
               {...register("pagesSubtitle")}
-              placeholder="Geniş hizmet yelpazemizi keşfedin"
+              placeholder="Jelajahi beragam layanan kami"
             />
           </div>
 
           <div>
-            <Label htmlFor="pagesReadMoreText">Devamını Oku Metni</Label>
+            <Label htmlFor="pagesReadMoreText">Teks Baca Selengkapnya</Label>
             <Input
               id="pagesReadMoreText"
               {...register("pagesReadMoreText")}
-              placeholder="Detaylı Bilgi"
+              placeholder="Informasi Lengkap"
             />
           </div>
         </CardContent>
@@ -115,8 +115,8 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">Blog Bölümü</h3>
-              <p className="text-sm text-gray-500">Ana sayfada blog yazılarını göster</p>
+              <h3 className="font-medium text-gray-900">Bagian Blog</h3>
+              <p className="text-sm text-gray-500">Tampilkan tulisan blog di beranda</p>
             </div>
             <Switch
               checked={blogVisible}
@@ -126,7 +126,7 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="blogTitle">Başlık</Label>
+              <Label htmlFor="blogTitle">Judul</Label>
               <Input
                 id="blogTitle"
                 {...register("blogTitle")}
@@ -134,7 +134,7 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
               />
             </div>
             <div>
-              <Label htmlFor="blogLimit">Gösterilecek Yazı Sayısı</Label>
+              <Label htmlFor="blogLimit">Jumlah Tulisan yang Ditampilkan</Label>
               <Input
                 id="blogLimit"
                 type="number"
@@ -146,20 +146,20 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
           </div>
 
           <div>
-            <Label htmlFor="blogSubtitle">Alt Başlık</Label>
+            <Label htmlFor="blogSubtitle">Subjudul</Label>
             <Input
               id="blogSubtitle"
               {...register("blogSubtitle")}
-              placeholder="En son haberler ve içgörüler"
+              placeholder="Berita dan wawasan terbaru"
             />
           </div>
 
           <div>
-            <Label htmlFor="blogViewAllText">Tümünü Gör Metni</Label>
+            <Label htmlFor="blogViewAllText">Teks Lihat Semua</Label>
             <Input
               id="blogViewAllText"
               {...register("blogViewAllText")}
-              placeholder="Tüm Yazıları Gör"
+              placeholder="Lihat Semua Tulisan"
             />
           </div>
         </CardContent>
@@ -170,8 +170,8 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">SSS Bölümü</h3>
-              <p className="text-sm text-gray-500">Sık sorulan sorular bölümünü göster</p>
+              <h3 className="font-medium text-gray-900">Bagian FAQ</h3>
+              <p className="text-sm text-gray-500">Tampilkan bagian pertanyaan yang sering diajukan</p>
             </div>
             <Switch
               checked={faqVisible}
@@ -180,20 +180,20 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
           </div>
 
           <div>
-            <Label htmlFor="faqTitle">Başlık</Label>
+            <Label htmlFor="faqTitle">Judul</Label>
             <Input
               id="faqTitle"
               {...register("faqTitle")}
-              placeholder="Sık Sorulan Sorular"
+              placeholder="Pertanyaan yang Sering Diajukan"
             />
           </div>
 
           <div>
-            <Label htmlFor="faqSubtitle">Alt Başlık</Label>
+            <Label htmlFor="faqSubtitle">Subjudul</Label>
             <Input
               id="faqSubtitle"
               {...register("faqSubtitle")}
-              placeholder="Merak edilenler"
+              placeholder="Hal-hal yang sering ditanyakan"
             />
           </div>
         </CardContent>
@@ -204,8 +204,8 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
         <CardContent className="pt-6 space-y-4">
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
-              <h3 className="font-medium text-gray-900">CTA Bölümü</h3>
-              <p className="text-sm text-gray-500">Aksiyon çağrısı bölümünü göster</p>
+              <h3 className="font-medium text-gray-900">Bagian CTA</h3>
+              <p className="text-sm text-gray-500">Tampilkan bagian ajakan bertindak (CTA)</p>
             </div>
             <Switch
               checked={ctaVisible}
@@ -214,39 +214,39 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
           </div>
 
           <div>
-            <Label htmlFor="ctaTitle">Başlık</Label>
+            <Label htmlFor="ctaTitle">Judul</Label>
             <Input
               id="ctaTitle"
               {...register("ctaTitle")}
-              placeholder="Başlamaya Hazır mısınız?"
+              placeholder="Siap untuk Memulai?"
             />
           </div>
 
           <div>
-            <Label htmlFor="ctaSubtitle">Alt Başlık</Label>
+            <Label htmlFor="ctaSubtitle">Subjudul</Label>
             <Textarea
               id="ctaSubtitle"
               {...register("ctaSubtitle")}
-              placeholder="Uzman ekibimiz hedeflerinize ulaşmanıza yardımcı olmaya hazır."
+              placeholder="Tim ahli kami siap membantu Anda mencapai tujuan."
               className="min-h-[80px]"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="ctaBtnText">Buton Metni</Label>
+              <Label htmlFor="ctaBtnText">Teks Tombol</Label>
               <Input
                 id="ctaBtnText"
                 {...register("ctaBtnText")}
-                placeholder="İletişime Geçin"
+                placeholder="Hubungi Kami"
               />
             </div>
             <div>
-              <Label htmlFor="ctaBtnLink">Buton Linki</Label>
+              <Label htmlFor="ctaBtnLink">Tautan Tombol</Label>
               <Input
                 id="ctaBtnLink"
                 {...register("ctaBtnLink")}
-                placeholder="/iletisim"
+                placeholder="/kontak"
               />
             </div>
           </div>
@@ -255,11 +255,11 @@ export function HomepageSectionsForm({ initialData }: HomepageSectionsFormProps)
 
       <div className="flex items-center justify-end gap-4">
         {success && (
-          <span className="text-sm text-green-600">Ayarlar kaydedildi!</span>
+          <span className="text-sm text-green-600">Pengaturan tersimpan!</span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

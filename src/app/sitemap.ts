@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { MetadataRoute } from "next";
 
 // Base URL - should be set in environment variable for production
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://drseldaunal.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch all published content in parallel
@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/hakkimda`,
+      url: `${BASE_URL}/tentang`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/iletisim`,
+      url: `${BASE_URL}/kontak`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,

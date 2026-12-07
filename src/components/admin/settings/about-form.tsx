@@ -55,7 +55,7 @@ export function AboutForm({ initialData }: AboutFormProps) {
       setTimeout(() => setSuccess(false), 3000);
     } catch (error) {
       console.error("Error saving settings:", error);
-      alert("Ayarlar kaydedilemedi");
+      alert("Pengaturan gagal disimpan");
     } finally {
       setLoading(false);
     }
@@ -68,10 +68,10 @@ export function AboutForm({ initialData }: AboutFormProps) {
           <div className="flex items-center justify-between pb-4 border-b">
             <div>
               <h3 className="font-medium text-gray-900">
-                Hakkımda Bölümü Görünürlüğü
+                Visibilitas Bagian Tentang
               </h3>
               <p className="text-sm text-gray-500">
-                Bu bölümü ana sayfada göster veya gizle
+                Tampilkan atau sembunyikan bagian ini di beranda
               </p>
             </div>
             <Switch
@@ -81,37 +81,37 @@ export function AboutForm({ initialData }: AboutFormProps) {
           </div>
 
           <div>
-            <Label htmlFor="aboutTitle">Başlık</Label>
+            <Label htmlFor="aboutTitle">Judul</Label>
             <Input
               id="aboutTitle"
               {...register("aboutTitle")}
-              placeholder="Hakkımda"
+              placeholder="Tentang"
             />
           </div>
 
           <div>
-            <Label>İçerik</Label>
+            <Label>Konten</Label>
             <RichTextEditor
               content={aboutContent || ""}
               onChange={(value) => setValue("aboutContent", value)}
-              placeholder="Hakkımda bölümü içeriği..."
+              placeholder="Konten bagian Tentang..."
             />
           </div>
 
           <div>
-            <Label htmlFor="aboutImage">Görsel URL</Label>
+            <Label htmlFor="aboutImage">URL Gambar</Label>
             <Input
               id="aboutImage"
               {...register("aboutImage")}
               placeholder="https://example.com/image.jpg"
             />
             <p className="mt-1 text-xs text-gray-500">
-              Bölümde gösterilecek görsel (isteğe bağlı)
+              Gambar yang ditampilkan di bagian ini (opsional)
             </p>
           </div>
 
           <div>
-            <Label htmlFor="aboutImagePosition">Görsel Konumu</Label>
+            <Label htmlFor="aboutImagePosition">Posisi Gambar</Label>
             <Select
               id="aboutImagePosition"
               value={aboutImagePosition || "right"}
@@ -122,8 +122,8 @@ export function AboutForm({ initialData }: AboutFormProps) {
                 )
               }
             >
-              <option value="right">Sağda</option>
-              <option value="left">Solda</option>
+              <option value="right">Di kanan</option>
+              <option value="left">Di kiri</option>
             </Select>
           </div>
         </CardContent>
@@ -132,24 +132,24 @@ export function AboutForm({ initialData }: AboutFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <h3 className="font-medium text-gray-900 pb-2 border-b">
-            Buton (İsteğe Bağlı)
+            Tombol (Opsional)
           </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="aboutBtnText">Buton Metni</Label>
+              <Label htmlFor="aboutBtnText">Teks Tombol</Label>
               <Input
                 id="aboutBtnText"
                 {...register("aboutBtnText")}
-                placeholder="Daha Fazla Bilgi"
+                placeholder="Informasi Lebih Lanjut"
               />
             </div>
             <div>
-              <Label htmlFor="aboutBtnLink">Buton Linki</Label>
+              <Label htmlFor="aboutBtnLink">Tautan Tombol</Label>
               <Input
                 id="aboutBtnLink"
                 {...register("aboutBtnLink")}
-                placeholder="/hakkimda"
+                placeholder="/tentang"
               />
             </div>
           </div>
@@ -158,11 +158,11 @@ export function AboutForm({ initialData }: AboutFormProps) {
 
       <div className="flex items-center justify-end gap-4">
         {success && (
-          <span className="text-sm text-green-600">Ayarlar kaydedildi!</span>
+          <span className="text-sm text-green-600">Pengaturan tersimpan!</span>
         )}
         <Button type="submit" disabled={loading}>
           <Save className="mr-2 h-4 w-4" />
-          {loading ? "Kaydediliyor..." : "Kaydet"}
+          {loading ? "Menyimpan..." : "Simpan"}
         </Button>
       </div>
     </form>

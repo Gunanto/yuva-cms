@@ -21,7 +21,7 @@ interface UserFormProps {
 
 const roleLabels = {
   ADMIN: "Admin",
-  EDITOR: "Editör",
+  EDITOR: "Editor",
 };
 
 export function UserForm({ initialData, isEditing }: UserFormProps) {
@@ -78,14 +78,14 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error saving user:", error);
-      alert(error instanceof Error ? error.message : "Kullanıcı kaydedilemedi");
+      alert(error instanceof Error ? error.message : "Pengguna gagal disimpan");
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (!confirm("Bu kullanıcıyı silmek istediğinizden emin misiniz?")) return;
+    if (!confirm("Apakah Anda yakin ingin menghapus pengguna ini?")) return;
 
     setDeleting(true);
     try {
@@ -102,7 +102,7 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
       router.refresh();
     } catch (error) {
       console.error("Error deleting user:", error);
-      alert(error instanceof Error ? error.message : "Kullanıcı silinemedi");
+      alert(error instanceof Error ? error.message : "Pengguna gagal dihapus");
     } finally {
       setDeleting(false);
     }
@@ -113,17 +113,17 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
       <Card>
         <CardContent className="pt-6 space-y-4">
           <div>
-            <Label htmlFor="name">İsim</Label>
+            <Label htmlFor="name">Nama</Label>
             <Input
               id="name"
               {...register("name")}
               error={errors.name?.message}
-              placeholder="Kullanıcı adı"
+              placeholder="Nama pengguna"
             />
           </div>
 
           <div>
-            <Label htmlFor="email">E-posta</Label>
+            <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
@@ -135,7 +135,7 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
 
           <div>
             <Label htmlFor="password">
-              {isEditing ? "Şifre (değiştirmek için doldurun)" : "Şifre"}
+              {isEditing ? "Kata sandi (isi untuk mengubah)" : "Kata Sandi"}
             </Label>
             <div className="relative">
               <Input
@@ -143,7 +143,7 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
                 type={showPassword ? "text" : "password"}
                 {...register("password")}
                 error={errors.password?.message}
-                placeholder={isEditing ? "••••••••" : "En az 6 karakter"}
+                placeholder={isEditing ? "••••••••" : "Minimal 6 karakter"}
                 className="pr-10"
               />
               <button
@@ -161,7 +161,7 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
           </div>
 
           <div>
-            <Label htmlFor="role">Rol</Label>
+            <Label htmlFor="role">Peran</Label>
             <select
               id="role"
               value={role}
@@ -172,8 +172,8 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
               <option value="ADMIN">{roleLabels.ADMIN}</option>
             </select>
             <p className="mt-1 text-xs text-gray-500">
-              {role === "ADMIN" && "İçerik ve ayarları yönetebilir. Kullanıcıları görüntüleyebilir."}
-              {role === "EDITOR" && "Sadece içerik oluşturabilir ve düzenleyebilir."}
+              {role === "ADMIN" && "Dapat mengelola konten dan pengaturan. Dapat melihat pengguna."}
+              {role === "EDITOR" && "Hanya dapat membuat dan mengubah konten."}
             </p>
           </div>
         </CardContent>
@@ -189,7 +189,7 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
               disabled={deleting}
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              {deleting ? "Siliniyor..." : "Sil"}
+              {deleting ? "Menghapus..." : "Hapus"}
             </Button>
           )}
         </div>
@@ -199,10 +199,10 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
             variant="outline"
             onClick={() => router.push("/admin/users")}
           >
-            İptal
+            Batal
           </Button>
           <Button type="submit" disabled={loading}>
-            {loading ? "Kaydediliyor..." : isEditing ? "Güncelle" : "Oluştur"}
+            {loading ? "Menyimpan..." : isEditing ? "Perbarui" : "Buat"}
           </Button>
         </div>
       </div>
