@@ -4,22 +4,29 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const hashedPassword = await bcrypt.hash("admin123", 12);
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@example.com";
+  const adminName = process.env.ADMIN_NAME ?? "Super Admin";
+  const adminPassword = process.env.ADMIN_PASSWORD ?? "admin123";
+  const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@example.com" },
+    where: { email: adminEmail },
     update: {
+      name: adminName,
       role: "SUPER_ADMIN",
+      // Hanya ganti password akun yang sudah ada bila ADMIN_PASSWORD
+      // memang diberikan secara eksplisit, misalnya oleh skrip deploy.
+      ...(process.env.ADMIN_PASSWORD ? { password: hashedPassword } : {}),
     },
     create: {
-      email: "admin@example.com",
+      email: adminEmail,
       password: hashedPassword,
-      name: "Super Admin",
+      name: adminName,
       role: "SUPER_ADMIN",
     },
   });
 
-  console.log({ admin });
+  console.log({ admin: { email: admin.email, role: admin.role } });
 
   // Create initial site settings
   const settings = await prisma.siteSettings.upsert({
@@ -74,7 +81,7 @@ async function main() {
     },
   });
 
-  console.log({ settings });
+  console.log({ settings: { id: settings.id, siteName: settings.siteName } });
 
   // Create default nav items
   const existingNavItems = await prisma.navItem.count();
