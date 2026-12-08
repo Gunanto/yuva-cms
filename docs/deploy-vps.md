@@ -20,7 +20,7 @@ Arahkan record DNS `A` domain ke IP VPS terlebih dahulu, lalu jalankan:
 ```bash
 git clone https://github.com/Gunanto/yuva-cms.git
 cd yuva-cms
-sudo DOMAIN=web.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
+sudo DOMAIN=site.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
 ```
 
 Perintah di atas memakai domain dan email produksi SMPN 1 Punggur.
@@ -41,7 +41,7 @@ Jalankan skrip yang sama lagi dari direktori aplikasi:
 
 ```bash
 cd /var/www/yuva-cms   # atau direktori clone yang dipakai
-sudo DOMAIN=web.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
+sudo DOMAIN=site.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh
 ```
 
 Skrip akan mengambil commit terbaru dari branch `main`, memasang dependensi,
@@ -69,7 +69,7 @@ otomatis.
 Contoh menentukan email admin sendiri:
 
 ```bash
-sudo DOMAIN=web.smpn1punggur.web.id ADMIN_EMAIL=gunanto1010@gmail.com ./deploy.sh
+sudo DOMAIN=site.smpn1punggur.web.id ADMIN_EMAIL=gunanto1010@gmail.com ./deploy.sh
 ```
 
 ## Pemeriksaan dan log
