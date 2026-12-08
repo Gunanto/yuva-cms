@@ -2,6 +2,8 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { SessionProvider } from "next-auth/react";
+import { ThemeProvider } from "@/components/theme-provider";
+import { getThemeSettings } from "@/lib/theme";
 
 export default async function AdminLayout({
   children,
@@ -14,7 +16,10 @@ export default async function AdminLayout({
     redirect("/login");
   }
 
+  const settings = await getThemeSettings();
+
   return (
+    <ThemeProvider settings={settings}>
     <SessionProvider session={session}>
       <div className="min-h-screen bg-gray-50">
         <AdminSidebar />
@@ -24,5 +29,6 @@ export default async function AdminLayout({
         </main>
       </div>
     </SessionProvider>
+    </ThemeProvider>
   );
 }
