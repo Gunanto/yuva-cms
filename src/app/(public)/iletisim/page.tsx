@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/public/contact-form";
 export const metadata: Metadata = {
   title: "Kontak",
   description:
-    "Hubungi kami. Anda dapat menghubungi kami untuk membuat janji temu atau mengajukan pertanyaan.",
+    "Hubungi kami untuk informasi seputar sekolah, PPDB, dan layanan administrasi.",
 };
 
 const defaultWorkingHours: WorkingHours = {
@@ -77,7 +77,7 @@ export default async function ContactPage() {
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900">Kontak</h1>
             <p className="mt-4 text-lg text-gray-600">
-              Hubungi kami untuk pertanyaan atau membuat janji temu
+              Hubungi kami untuk informasi seputar sekolah, PPDB, dan layanan administrasi
             </p>
           </div>
         </div>

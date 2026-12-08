@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteName = settings?.siteName || "Situs Saya";
   const siteDescription =
     settings?.siteDescription ||
-    "Layanan profesional tepercaya untuk kebutuhan Anda.";
+    "Website resmi sekolah untuk murid, orang tua, dan masyarakat.";
 
   return {
     title: { absolute: siteName },
@@ -66,7 +66,7 @@ export default async function HomePage() {
   const heroHighlightedWord = settings?.heroHighlightedWord || "Selamat Datang";
   const heroSubtitle =
     settings?.heroSubtitle ||
-    "Layanan profesional yang disesuaikan dengan kebutuhan Anda. Kami hadir dengan teknologi modern dan tim ahli.";
+    "Profil, berita, dan informasi sekolah untuk murid, orang tua, dan masyarakat.";
   const heroPrimaryBtnText = settings?.heroPrimaryBtnText || "Mulai";
   const heroPrimaryBtnLink = settings?.heroPrimaryBtnLink || "/kontak";
   const heroSecondaryBtnText = settings?.heroSecondaryBtnText || "Tentang Kami";
@@ -124,7 +124,7 @@ export default async function HomePage() {
   const siteName = settings?.siteName || "Situs Saya";
   const siteDescription =
     settings?.siteDescription ||
-    "Layanan profesional tepercaya untuk kebutuhan Anda.";
+    "Website resmi sekolah untuk murid, orang tua, dan masyarakat.";
 
   // Collect social links for schema
   const socialLinks = [

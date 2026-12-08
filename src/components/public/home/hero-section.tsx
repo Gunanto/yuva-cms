@@ -257,7 +257,7 @@ export function HeroSection({
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-brand-accent/20 shadow-soft mb-8 animate-fade-in-down">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               <span className="text-sm font-medium text-gray-600">
-                Layanan Profesional
+                Sekolah Berakreditasi A
               </span>
               <Award className="w-4 h-4 text-brand-accent" />
             </div>
@@ -317,7 +317,7 @@ export function HeroSection({
                     icon={Calendar}
                     value={stats.years!}
                     suffix="+"
-                    label="Tahun Pengalaman"
+                    label="Tahun Mengabdi"
                     delay={600}
                   />
                 )}
@@ -326,7 +326,7 @@ export function HeroSection({
                     icon={Users}
                     value={stats.patients!}
                     suffix="+"
-                    label="Pelanggan Puas"
+                    label="Murid Terlayani"
                     delay={800}
                   />
                 )}
@@ -384,9 +384,9 @@ export function HeroSection({
                     </div>
                     <div>
                       <div className="font-semibold text-gray-900">
-                        Tenaga Ahli
+                        Guru Berdedikasi
                       </div>
-                      <div className="text-sm text-gray-500">Bersertifikat</div>
+                      <div className="text-sm text-gray-500">Mendampingi Murid</div>
                     </div>
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export function HeroSection({
                       ))}
                     </div>
                     <span className="text-sm font-medium text-gray-600">
-                      +500 Bulan Ini
+                      Murid Berkarakter
                     </span>
                   </div>
                 </div>

@@ -312,7 +312,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                     {siteName}
                   </span>
                   <span className="text-xs text-gray-400 font-medium">
-                    Layanan Profesional
+                    Kec. Punggur, Lampung Tengah
                   </span>
                 </div>
               </Link>

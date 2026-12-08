@@ -5,6 +5,10 @@ import { RunningText } from "@/components/public/running-text";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getThemeSettings } from "@/lib/theme";
 
+// Pengaturan admin (warna merek, teks berjalan, menu) langsung berlaku
+// tanpa membangun ulang situs.
+export const dynamic = "force-dynamic";
+
 export default async function PublicLayout({
   children,
 }: {

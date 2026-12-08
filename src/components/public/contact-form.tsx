@@ -8,7 +8,7 @@ interface ContactFormProps {
 }
 
 const defaultSubjects = [
-  { value: "randevu", label: "Permintaan Janji Temu" },
+  { value: "randevu", label: "Informasi PPDB" },
   { value: "bilgi", label: "Saya Ingin Informasi" },
   { value: "sikayet", label: "Keluhan/Saran" },
   { value: "diger", label: "Lainnya" },

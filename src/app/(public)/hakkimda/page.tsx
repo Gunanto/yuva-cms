@@ -66,7 +66,7 @@ export default async function HakkimdaPage() {
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl font-bold text-gray-900">{aboutTitle}</h1>
               <p className="mt-4 text-lg text-gray-600">
-                {siteName} - Layanan Profesional
+                Profil {siteName}
               </p>
             </div>
           </div>

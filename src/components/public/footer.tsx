@@ -95,7 +95,7 @@ export function Footer({
             </Link>
             <p className="mt-5 text-gray-600 leading-relaxed">
               {siteDescription ||
-                "Kami selalu siap membantu Anda dengan layanan profesional."}
+                "Mewujudkan murid yang bertakwa, cerdas, terampil, sehat, ramah, dan berbudaya."}
             </p>
 
             {/* Social Media Icons */}
