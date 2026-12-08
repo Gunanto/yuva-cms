@@ -651,3 +651,28 @@ body {
   animation: blink 1s infinite;
   color: var(--color-accent);
 }
+
+/* Running text (teks berjalan di bagian bawah situs) */
+@keyframes running-text-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.running-text-track {
+  animation: running-text-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.running-text:hover .running-text-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-text-track {
+    animation: none;
+  }
+}

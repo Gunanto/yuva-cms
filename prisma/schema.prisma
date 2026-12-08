@@ -210,6 +210,10 @@ model SiteSettings {
   ctaBtnText           String?  @default("Contact Us")
   ctaBtnLink           String?  @default("/contact")
   ctaVisible           Boolean  @default(true)
+
+  // Running text (teks berjalan di bagian bawah situs)
+  runningText          String?  @db.Text @default("Selamat datang di website resmi SMP Negeri 1 Punggur — Terwujudnya murid yang bertakwa, cerdas, terampil, sehat, ramah, dan berbudaya.")
+  runningTextVisible   Boolean  @default(true)
 }
 
 enum Role {

@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     "Layanan profesional tepercaya untuk kebutuhan Anda.";
 
   return {
-    title: siteName,
+    title: { absolute: siteName },
     description: siteDescription,
     openGraph: {
       title: siteName,

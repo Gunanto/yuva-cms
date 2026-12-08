@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button, Input, Textarea, Label, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { generalSettingsSchema, GeneralSettingsFormData } from "@/lib/validations";
-import { Save, Globe, FileText } from "lucide-react";
+import { Save, Globe, FileText, Megaphone } from "lucide-react";
 
 interface GeneralSettingsFormProps {
   initialData: GeneralSettingsFormData;
@@ -18,11 +18,15 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm<GeneralSettingsFormData>({
     resolver: zodResolver(generalSettingsSchema),
     defaultValues: initialData,
   });
+
+  const runningTextVisible = watch("runningTextVisible");
 
   const onSubmit = async (data: GeneralSettingsFormData) => {
     setLoading(true);
@@ -81,6 +85,43 @@ export function GeneralSettingsForm({ initialData }: GeneralSettingsFormProps) {
               Deskripsi ini akan muncul di bawah situs Anda pada hasil mesin pencari
             </p>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Megaphone className="h-5 w-5" />
+            Teks Berjalan
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div>
+            <Label htmlFor="runningText">Isi Teks Berjalan</Label>
+            <Textarea
+              id="runningText"
+              {...register("runningText")}
+              error={errors.runningText?.message}
+              placeholder="Contoh: Selamat datang di website resmi sekolah kami"
+              className="min-h-[80px]"
+            />
+            <p className="mt-1.5 text-xs text-gray-500">
+              Tulisan yang berjalan di bagian bawah semua halaman situs,
+              cocok untuk pengumuman singkat
+            </p>
+          </div>
+
+          <label className="flex items-center gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={runningTextVisible}
+              onChange={(e) => setValue("runningTextVisible", e.target.checked)}
+              className="h-4 w-4 rounded border-gray-300 text-brand-accent focus:ring-brand-accent"
+            />
+            <span className="text-sm text-gray-700">
+              Tampilkan teks berjalan di situs
+            </span>
+          </label>
         </CardContent>
       </Card>
 

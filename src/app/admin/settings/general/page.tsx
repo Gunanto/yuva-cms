@@ -7,6 +7,8 @@ export default async function GeneralSettingsPage() {
   const initialData = {
     siteName: settings?.siteName || "Situs Web",
     siteDescription: settings?.siteDescription || "",
+    runningText: settings?.runningText || "",
+    runningTextVisible: settings?.runningTextVisible ?? true,
   };
 
   return (

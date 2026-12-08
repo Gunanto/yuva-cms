@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { db } from "@/lib/db";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,13 +13,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Situs Saya",
-    template: "%s | Situs Saya",
-  },
-  description: "Layanan profesional tepercaya untuk kebutuhan Anda.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await db.siteSettings.findFirst().catch(() => null);
+  const siteName = settings?.siteName || "Situs Saya";
+
+  return {
+    title: {
+      default: siteName,
+      template: `%s | ${siteName}`,
+    },
+    description:
+      settings?.siteDescription ||
+      "Layanan profesional tepercaya untuk kebutuhan Anda.",
+  };
+}
 
 export default function RootLayout({
   children,

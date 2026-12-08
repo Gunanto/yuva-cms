@@ -60,13 +60,11 @@ export default async function ContactPage() {
   const settings = await db.siteSettings.findFirst();
 
   const contactData = {
-    email: settings?.contactEmail || "info@example.com",
-    phone: settings?.contactPhone || "+62 812-3456-7890",
+    email: settings?.contactEmail || null,
+    phone: settings?.contactPhone || null,
     phone2: settings?.contactPhone2,
     whatsapp: settings?.whatsapp,
-    address:
-      settings?.address ||
-      "Jl. Contoh No. 1<br />Kota Contoh, Indonesia",
+    address: settings?.address || null,
     mapUrl: settings?.mapUrl,
     workingHours:
       (settings?.workingHours as WorkingHours) || defaultWorkingHours,
@@ -103,6 +101,7 @@ export default async function ContactPage() {
                 Informasi Kontak
               </h2>
               <div className="space-y-6">
+                {(contactData.phone || contactData.whatsapp) && (
                 <div className="flex items-start gap-4">
                   <div className="rounded-lg bg-brand-primary p-3">
                     <Phone className="h-6 w-6 text-brand-accent" />
@@ -125,6 +124,8 @@ export default async function ContactPage() {
                     )}
                   </div>
                 </div>
+                )}
+                {contactData.email && (
                 <div className="flex items-start gap-4">
                   <div className="rounded-lg bg-brand-primary p-3">
                     <Mail className="h-6 w-6 text-brand-accent" />
@@ -134,6 +135,8 @@ export default async function ContactPage() {
                     <p className="mt-1 text-gray-600">{contactData.email}</p>
                   </div>
                 </div>
+                )}
+                {contactData.address && (
                 <div className="flex items-start gap-4">
                   <div className="rounded-lg bg-brand-primary p-3">
                     <MapPin className="h-6 w-6 text-brand-accent" />
@@ -146,6 +149,7 @@ export default async function ContactPage() {
                     />
                   </div>
                 </div>
+                )}
                 <div className="flex items-start gap-4">
                   <div className="rounded-lg bg-brand-primary p-3">
                     <Clock className="h-6 w-6 text-brand-accent" />

@@ -38,6 +38,8 @@ export const pageSchema = z.object({
 export const generalSettingsSchema = z.object({
   siteName: z.string().min(1, "Nama situs wajib diisi"),
   siteDescription: z.string().optional(),
+  runningText: z.string().max(500, "Teks berjalan maksimal 500 karakter").optional(),
+  runningTextVisible: z.boolean(),
 });
 
 export const brandingSettingsSchema = z.object({
