@@ -13,9 +13,11 @@ import {
   isPlaceholderEmail,
   mapGezyLoginRoles,
   placeholderEmail,
+  publicOrigin,
   resolveGezyLoginUser,
   resolveLocalRole,
   stripIdToken,
+  useSecureCookies,
   type GezyLoginUserStore,
   type LocalRole,
   type LocalUserRecord,
@@ -478,7 +480,10 @@ function cookieHeader(jar: Map<string, string>) {
   return [...jar.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
 }
 
-async function runSsoFlow(profile: Record<string, unknown>) {
+async function runSsoFlow(
+  profile: Record<string, unknown>,
+  behindProxy = false
+) {
   const { store, users } = fakeStore();
   const tokenBodies: URLSearchParams[] = [];
   const mockFetch = (async (input: string, init?: RequestInit) => {
@@ -508,6 +513,11 @@ async function runSsoFlow(profile: Record<string, unknown>) {
     secret: "rahasia-sesi-uji-yang-cukup-panjang",
     basePath: "/api/auth",
     trustHost: true,
+    // Sama seperti src/lib/auth.ts: cookie aman dari origin publik.
+    useSecureCookies: useSecureCookies({
+      AUTH_URL: ORIGIN,
+      NEXT_PUBLIC_SITE_URL: ORIGIN,
+    }),
     providers: [gezyLoginProvider(gezyLoginConfig({}), mockFetch)],
     callbacks: {
       ...gezyLoginCallbacks(store),
@@ -546,17 +556,33 @@ async function runSsoFlow(profile: Record<string, unknown>) {
 
   // 2. GezyLogin mengalihkan balik ke /auth/callback terdaftar;
   //    rute callback meneruskannya ke handler Auth.js.
-  const callbackRequest = new Request(
-    `${ORIGIN}/auth/callback?code=kode-uji&state=${authorizeUrl.searchParams.get("state")}`,
-    { headers: { cookie: cookieHeader(jar) } }
-  );
-  const callbackRes = await Auth(
-    buildCallbackForwardRequest(callbackRequest),
-    config
-  );
+  // Di belakang nginx callback tiba sebagai http://localhost:3002
+  // (origin upstream), lengkap dengan header forwarded publik.
+  const callbackRequest = behindProxy
+    ? new Request(
+        `http://localhost:3002/auth/callback?code=kode-uji&state=${authorizeUrl.searchParams.get("state")}`,
+        {
+          headers: {
+            cookie: cookieHeader(jar),
+            host: "localhost:3002",
+            "x-forwarded-host": "site.smpn1punggur.web.id",
+            "x-forwarded-proto": "https",
+          },
+        }
+      )
+    : new Request(
+        `${ORIGIN}/auth/callback?code=kode-uji&state=${authorizeUrl.searchParams.get("state")}`,
+        { headers: { cookie: cookieHeader(jar) } }
+      );
+  const forwarded = buildCallbackForwardRequest(callbackRequest, {
+    AUTH_URL: ORIGIN,
+    NEXT_PUBLIC_SITE_URL: ORIGIN,
+    GEZYLOGIN_REDIRECT_URI: `${ORIGIN}/auth/callback`,
+  });
+  const callbackRes = await Auth(forwarded, config);
   cookieJar(callbackRes, jar);
 
-  return { authorizeUrl, callbackRes, jar, users, tokenBodies, config };
+  return { authorizeUrl, callbackRes, forwarded, jar, users, tokenBodies, config };
 }
 
 describe("alur SSO Auth.js penuh (GezyLogin tiruan)", () => {
@@ -626,5 +652,72 @@ describe("alur SSO Auth.js penuh (GezyLogin tiruan)", () => {
       "/login?error=AccessDenied"
     );
     expect(users).toHaveLength(0);
+  });
+
+  test("di belakang nginx: callback localhost:3002 tetap menemukan cookie state __Secure-*", async () => {
+    const { callbackRes, forwarded, jar, users } = await runSsoFlow(
+      {
+        sub: "102",
+        name: "Pak Guru",
+        username: "19850202",
+        roles: ["guru"],
+        aud: "gezyweb",
+      },
+      true
+    );
+    // Signin (https publik) memasang cookie aman; inilah yang dulu
+    // tidak ditemukan callback http://localhost:3002 (InvalidCheck).
+    expect([...jar.keys()]).toContain("__Secure-authjs.session-token");
+    // Request terusan memakai origin publik, bukan upstream.
+    expect(new URL(forwarded.url).origin).toBe(ORIGIN);
+    expect(callbackRes.status).toBe(302);
+    expect(callbackRes.headers.get("location")).toBe(
+      `${ORIGIN}/admin/dashboard`
+    );
+    expect(callbackRes.headers.get("location")).not.toContain("localhost");
+    expect(users).toHaveLength(1);
+    expect(users[0].role).toBe("EDITOR");
+  });
+
+  test("di belakang nginx: galat murid mengalihkan ke login publik, bukan localhost", async () => {
+    const { callbackRes, users } = await runSsoFlow(
+      { sub: "202", username: "0011", roles: ["murid"], aud: "gezyweb" },
+      true
+    );
+    expect(callbackRes.headers.get("location")).toBe(
+      `${ORIGIN}/login?error=AccessDenied`
+    );
+    expect(users).toHaveLength(0);
+  });
+});
+
+describe("origin publik & cookie aman", () => {
+  test("AUTH_URL https menang; dev http tidak memaksa cookie aman", () => {
+    expect(publicOrigin({ AUTH_URL: `${ORIGIN}/` })).toBe(ORIGIN);
+    expect(useSecureCookies({ AUTH_URL: ORIGIN })).toBe(true);
+    expect(
+      useSecureCookies({ NEXT_PUBLIC_SITE_URL: "http://localhost:3000" })
+    ).toBe(false);
+    expect(useSecureCookies({})).toBeUndefined();
+    expect(
+      publicOrigin({
+        GEZYLOGIN_REDIRECT_URI: `${ORIGIN}/auth/callback`,
+      })
+    ).toBe(ORIGIN);
+  });
+
+  test("callback tanpa env origin memakai header forwarded, bukan localhost", () => {
+    const forwarded = buildCallbackForwardRequest(
+      new Request("http://localhost:3002/auth/callback?code=a&state=b", {
+        headers: {
+          "x-forwarded-host": "site.smpn1punggur.web.id",
+          "x-forwarded-proto": "https",
+        },
+      }),
+      {}
+    );
+    expect(forwarded.url).toBe(
+      `${ORIGIN}/api/auth/callback/gezylogin?code=a&state=b`
+    );
   });
 });

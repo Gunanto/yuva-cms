@@ -187,7 +187,13 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
   sandi lokal. Tautan disimpan di kolom `User.gezylogin_sub`
   (migrasi aditif `prisma/migrations/20261212213000_gezylogin_sub`).
   Akun lokal yang sudah dihapus (`deletedAt`) ditolak.
-- Konfigurasi env (semua opsional, bawaan sudah produksi):
+- `AUTH_URL` wajib origin publik https di produksi
+  (`https://site.smpn1punggur.web.id`); `deploy.sh` menambahkannya
+  ke `.env` lama yang belum punya. Tanpa itu, callback di belakang
+  nginx terbaca `http://localhost:3002`, cookie state `__Secure-*`
+  dari signin tidak ditemukan callback (`InvalidCheck: state value
+  could not be parsed`), dan galat mengalihkan ke localhost.
+- Konfigurasi env SSO (semua opsional, bawaan sudah produksi):
   `GEZYLOGIN_BASE_URL` (bawaan `https://sso.pakgun.web.id`),
   `GEZYLOGIN_CLIENT_ID` (bawaan `gezyweb`),
   `GEZYLOGIN_CLIENT_SECRET` (kosong = klien public PKCE; isi hanya
@@ -211,8 +217,11 @@ terbuat otomatis, aditif). Urutannya:
    `sudo DOMAIN=site.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh`
    (tambahkan `GEZYLOGIN_CLIENT_SECRET=...` di depan perintah hanya
    bila klien confidential dan kunci itu belum ada di `.env`).
-3. Periksa `.env`: `GEZYLOGIN_REDIRECT_URI` harus persis
-   `https://site.smpn1punggur.web.id/auth/callback`.
+3. Periksa `.env`: `AUTH_URL` harus
+   `https://site.smpn1punggur.web.id` dan `GEZYLOGIN_REDIRECT_URI`
+   persis `https://site.smpn1punggur.web.id/auth/callback`. Hapus
+   cookie situs lama di browser sebelum uji ulang (cookie state
+   lama bisa tertinggal).
 4. Uji: buka `/login`, klik **Masuk dengan GezyLogin**, masuk sebagai
    guru — harus mendarat di `/admin/dashboard` sebagai `EDITOR`
    (footer sidebar menampilkan versi). Akun murid harus ditolak.

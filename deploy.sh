@@ -195,6 +195,7 @@ if [[ ! -f "$ENV_FILE" ]]; then
 DATABASE_URL="mysql://$DB_USER:$DB_PASSWORD@localhost:3306/$DB_NAME"
 AUTH_SECRET="$AUTH_SECRET"
 AUTH_TRUST_HOST="true"
+AUTH_URL="$SITE_URL"
 NEXT_PUBLIC_SITE_URL="$SITE_URL"
 NODE_ENV="production"
 PORT="$PORT"
@@ -217,6 +218,12 @@ else
       log "Menambahkan $key ke $ENV_FILE"
     fi
   }
+  # AUTH_URL: base URL publik Auth.js. Tanpa ini callback SSO di
+  # belakang nginx terbaca http://localhost:3002 dan cookie state
+  # __Secure-* dari signin tidak ditemukan (InvalidCheck).
+  append_env_if_missing AUTH_URL \
+    "${SITE_URL_EXISTING:-https://site.smpn1punggur.web.id}"
+  append_env_if_missing AUTH_TRUST_HOST "true"
   append_env_if_missing GEZYLOGIN_BASE_URL "$GEZYLOGIN_BASE_URL"
   append_env_if_missing GEZYLOGIN_CLIENT_ID "$GEZYLOGIN_CLIENT_ID"
   append_env_if_missing GEZYLOGIN_CLIENT_SECRET "$GEZYLOGIN_CLIENT_SECRET"

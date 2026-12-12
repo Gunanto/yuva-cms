@@ -54,6 +54,54 @@ export interface GezyLoginConfig {
   redirectUri: string;
 }
 
+/**
+ * Origin publik aplikasi (tanpa path), untuk base URL Auth.js.
+ *
+ * Di belakang nginx, request yang tiba di aplikasi terbaca
+ * http://localhost:3002, sedangkan signIn() Auth.js membangun URL
+ * dari x-forwarded-proto/x-forwarded-host sehingga melihat
+ * https://site.smpn1punggur.web.id. Perbedaan protokol itu membuat
+ * nama cookie state/PKCE tidak konsisten: signin memasang
+ * __Secure-authjs.state, callback mencari authjs.state, cookie
+ * "hilang" dan Auth.js melempar InvalidCheck (state value could
+ * not be parsed) lalu mengalihkan galat ke localhost. Karena itu
+ * origin publik ditetapkan eksplisit dari env, bukan ditebak dari
+ * request upstream.
+ */
+export function publicOrigin(
+  env: Record<string, string | undefined> = process.env
+): string | null {
+  const candidates = [
+    env.AUTH_URL,
+    env.NEXTAUTH_URL,
+    env.NEXT_PUBLIC_SITE_URL,
+    env.GEZYLOGIN_PUBLIC_URL,
+    env.GEZYLOGIN_REDIRECT_URI,
+  ];
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    try {
+      return new URL(candidate).origin;
+    } catch {
+      // Nilai env rusak: coba kandidat berikutnya, jangan jatuhkan login.
+    }
+  }
+  return null;
+}
+
+/**
+ * Cookie aman (__Secure-*) hanya bila origin publik https. Dev lokal
+ * http tetap memakai cookie biasa; tanpa env origin sama sekali,
+ * kembalikan undefined agar Auth.js memutuskan dari request.
+ */
+export function useSecureCookies(
+  env: Record<string, string | undefined> = process.env
+): boolean | undefined {
+  const origin = publicOrigin(env);
+  if (!origin) return undefined;
+  return origin.startsWith("https://");
+}
+
 export function gezyLoginConfig(
   env: Record<string, string | undefined> = process.env
 ): GezyLoginConfig {
@@ -402,9 +450,26 @@ export function gezyLoginProvider(
  * diteruskan apa adanya. Respons handler (redirect ke callbackUrl +
  * Set-Cookie sesi) dikembalikan ke browser tanpa diubah.
  */
-export function buildCallbackForwardRequest(request: Request): Request {
-  const url = new URL(request.url);
-  url.pathname = "/api/auth/callback/gezylogin";
+export function buildCallbackForwardRequest(
+  request: Request,
+  env: Record<string, string | undefined> = process.env
+): Request {
+  const incoming = new URL(request.url);
+  // Origin publik eksplisit (AUTH_URL/NEXT_PUBLIC_SITE_URL/redirect
+  // terdaftar) mengalahkan origin upstream nginx (localhost:3002);
+  // header forwarded hanya cadangan bila env belum diatur.
+  const forwardedHost =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  const origin =
+    publicOrigin(env) ??
+    (forwardedHost && forwardedProto
+      ? `${forwardedProto.split(",")[0].trim()}://${forwardedHost.split(",")[0].trim()}`
+      : incoming.origin);
+  const url = new URL(
+    `/api/auth/callback/gezylogin${incoming.search}`,
+    origin
+  );
   return new Request(url, {
     method: request.method,
     headers: request.headers,

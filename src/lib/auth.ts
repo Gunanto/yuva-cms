@@ -5,6 +5,7 @@ import { db } from "./db";
 import {
   gezyLoginCallbacks,
   gezyLoginProvider,
+  useSecureCookies,
   type GezyLoginUserStore,
   type LocalRole,
 } from "./gezylogin";
@@ -38,6 +39,12 @@ const gezyLoginStore: GezyLoginUserStore = {
 };
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  // Di belakang nginx request terbaca http://localhost:3002; host
+  // publik dipercaya dari AUTH_URL/header forwarded, dan cookie
+  // aman ditetapkan dari origin publik (https) agar nama cookie
+  // state/PKCE/sesi konsisten antara signin dan callback.
+  trustHost: true,
+  useSecureCookies: useSecureCookies(),
   providers: [
     Credentials({
       name: "credentials",

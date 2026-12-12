@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { NextRequest } from "next/server";
 import { handlers } from "@/lib/auth";
 import { buildCallbackForwardRequest } from "@/lib/gezylogin";
 
@@ -12,5 +12,7 @@ import { buildCallbackForwardRequest } from "@/lib/gezylogin";
  * dikembalikan ke browser tanpa diubah.
  */
 export async function GET(request: Request) {
-  return handlers.GET(buildCallbackForwardRequest(request) as NextRequest);
+  // NextRequest (bukan Request polos) wajib: handler next-auth
+  // membaca req.nextUrl saat AUTH_URL diatur.
+  return handlers.GET(new NextRequest(buildCallbackForwardRequest(request)));
 }
