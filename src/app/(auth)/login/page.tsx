@@ -1,13 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input, Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
 
-export default function LoginPage() {
+/** Pesan untuk galat yang dikembalikan Auth.js lewat ?error=… */
+function ssoErrorMessage(error: string | null): string {
+  switch (error) {
+    case "AccessDenied":
+      return "Peran akun GezyLogin Anda tidak diizinkan memakai panel admin ini (khusus guru, admin, dan superadmin), atau akun lokal Anda sudah dinonaktifkan. Hubungi admin bila Anda merasa seharusnya punya akses.";
+    case "OAuthCallbackError":
+    case "OAuthSignin":
+    case "Callback":
+      return "Login GezyLogin gagal diselesaikan (kode login mungkin kedaluwarsa atau sudah dipakai). Silakan coba masuk lagi.";
+    case "Configuration":
+      return "Login GezyLogin belum terkonfigurasi dengan benar di server. Hubungi admin.";
+    default:
+      return error ? "Login gagal. Silakan coba lagi." : "";
+  }
+}
+
+function LoginForm() {
   const router = useRouter();
-  const [error, setError] = useState("");
+  const searchParams = useSearchParams();
+  const [error, setError] = useState(() =>
+    ssoErrorMessage(searchParams.get("error"))
+  );
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -72,8 +91,33 @@ export default function LoginPage() {
               {loading ? "Sedang masuk..." : "Masuk"}
             </Button>
           </form>
+
+          <div className="my-4 flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-gray-200" />
+            <span className="text-xs text-gray-400">atau</span>
+            <span className="h-px flex-1 bg-gray-200" />
+          </div>
+
+          {/* SSO GezyLogin untuk guru/admin/superadmin; mulai dari rute
+              seragam /auth/sso/start. */}
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => window.location.assign("/auth/sso/start")}
+          >
+            Masuk dengan GezyLogin
+          </Button>
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   );
 }

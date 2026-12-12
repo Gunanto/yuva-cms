@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
+import { version as appVersion } from "../../../package.json";
 
 const contentMenu = [
   { name: "Artikel Blog", href: "/admin/posts", icon: FileText },
@@ -162,6 +163,9 @@ export function AdminSidebar() {
           <LogOut className="h-5 w-5" />
           Keluar
         </button>
+        <p className="px-3 pt-2 text-center text-xs text-gray-400">
+          Gezy-Web versi {appVersion}
+        </p>
       </div>
     </>
   );

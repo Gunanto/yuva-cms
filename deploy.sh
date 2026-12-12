@@ -25,6 +25,13 @@ ADMIN_PASSWORD="${ADMIN_PASSWORD:-}"
 RUN_SEED="${RUN_SEED:-auto}"          # auto | 1 | 0
 ENABLE_HTTPS="${ENABLE_HTTPS:-0}"      # 1 untuk meminta sertifikat Let's Encrypt
 CERTBOT_EMAIL="${CERTBOT_EMAIL:-}"
+# SSO GezyLogin (guru/admin/superadmin saja). Bawaan kode sudah benar
+# untuk produksi; secret hanya diisi bila klien gezyweb dijadikan
+# confidential di Panel Admin GezyLogin.
+GEZYLOGIN_BASE_URL="${GEZYLOGIN_BASE_URL:-https://sso.pakgun.web.id}"
+GEZYLOGIN_CLIENT_ID="${GEZYLOGIN_CLIENT_ID:-gezyweb}"
+GEZYLOGIN_CLIENT_SECRET="${GEZYLOGIN_CLIENT_SECRET:-}"
+GEZYLOGIN_REDIRECT_URI="${GEZYLOGIN_REDIRECT_URI:-}"
 
 SCRIPT_DIR="${YUVA_SCRIPT_DIR:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)}"
 if [[ -z "${APP_DIR:-}" ]]; then
@@ -60,6 +67,10 @@ Variabel opsional:
   RUN_SEED        auto (default), 1, atau 0
   ENABLE_HTTPS    1 untuk memasang sertifikat Let's Encrypt via Certbot
   CERTBOT_EMAIL   Email untuk Let's Encrypt (wajib bila ENABLE_HTTPS=1)
+  GEZYLOGIN_BASE_URL     URL GezyLogin (default: https://sso.pakgun.web.id)
+  GEZYLOGIN_CLIENT_ID    Client ID GezyLogin (default: gezyweb)
+  GEZYLOGIN_CLIENT_SECRET Secret klien confidential (kosong = klien public)
+  GEZYLOGIN_REDIRECT_URI Redirect URI terdaftar (default: <situs>/auth/callback)
 EOF
 }
 
@@ -187,11 +198,31 @@ AUTH_TRUST_HOST="true"
 NEXT_PUBLIC_SITE_URL="$SITE_URL"
 NODE_ENV="production"
 PORT="$PORT"
+GEZYLOGIN_BASE_URL="$GEZYLOGIN_BASE_URL"
+GEZYLOGIN_CLIENT_ID="$GEZYLOGIN_CLIENT_ID"
+GEZYLOGIN_CLIENT_SECRET="$GEZYLOGIN_CLIENT_SECRET"
+GEZYLOGIN_REDIRECT_URI="${GEZYLOGIN_REDIRECT_URI:-$SITE_URL/auth/callback}"
 EOF
   chmod 600 "$ENV_FILE"
   chown "$APP_USER:$APP_USER" "$ENV_FILE"
 else
   log "Memakai .env yang sudah ada (tidak ditimpa)"
+  # SSO GezyLogin: tambahkan kunci yang belum ada saja. Nilai lama
+  # tidak diubah; secret yang sudah terisi tidak pernah ditimpa.
+  SITE_URL_EXISTING="$(sed -n 's/^NEXT_PUBLIC_SITE_URL="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$ENV_FILE" | head -n 1)"
+  append_env_if_missing() {
+    local key="$1" value="$2"
+    if ! grep -q "^${key}=" "$ENV_FILE"; then
+      printf '%s="%s"\n' "$key" "$value" >>"$ENV_FILE"
+      log "Menambahkan $key ke $ENV_FILE"
+    fi
+  }
+  append_env_if_missing GEZYLOGIN_BASE_URL "$GEZYLOGIN_BASE_URL"
+  append_env_if_missing GEZYLOGIN_CLIENT_ID "$GEZYLOGIN_CLIENT_ID"
+  append_env_if_missing GEZYLOGIN_CLIENT_SECRET "$GEZYLOGIN_CLIENT_SECRET"
+  append_env_if_missing GEZYLOGIN_REDIRECT_URI \
+    "${GEZYLOGIN_REDIRECT_URI:-${SITE_URL_EXISTING:-https://site.smpn1punggur.web.id}/auth/callback}"
+  chown "$APP_USER:$APP_USER" "$ENV_FILE"
 fi
 
 # Ambil konfigurasi database dari .env agar update berikutnya tetap memakai

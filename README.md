@@ -158,6 +158,66 @@ prisma/
 5. Batasi aturan gambar jarak jauh di `next.config.ts` ke sumber yang
    digunakan proyek bila perlu.
 
+
+## SSO GezyLogin (guru saja)
+
+Sejak versi 0.2.0 panel admin bisa dimasuki lewat SSO GezyLogin
+(https://sso.pakgun.web.id) selain login email lama, yang tetap
+berjalan berdampingan. Hanya peran **guru, admin, dan superadmin**
+yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
+`allowed_roles` klien, dan sekali lagi di aplikasi ini).
+
+- Tombol **Masuk dengan GezyLogin** di `/login` memulai alur lewat
+  rute seragam `GET /auth/sso/start` (provider OAuth Auth.js,
+  Authorization Code + PKCE S256 + state).
+- Redirect URI terdaftar di GezyLogin adalah
+  `https://site.smpn1punggur.web.id/auth/callback`. Rute
+  `/auth/callback` meneruskan `code`/`state` ke handler Auth.js
+  (`/api/auth/callback/gezylogin`).
+- Pemetaan peran: `guru` → `EDITOR`, `admin` → `ADMIN`,
+  `superadmin` → `SUPER_ADMIN`. Peran lokal mengikuti pusat pada
+  setiap login, kecuali `SUPER_ADMIN` lokal tidak pernah diturunkan
+  oleh login SSO berperan lebih rendah.
+- Akun lokal dibuat otomatis (JIT) pada login SSO pertama, atau
+  ditautkan ke akun lama yang emailnya cocok dengan email pusat.
+  Userinfo GezyLogin saat ini tidak memuat email, jadi akun JIT
+  memakai email penanda lokal unik dari username
+  (`<username>@sso.gezyweb.invalid`) dan kata sandi acak tak terpakai
+  — akun itu hanya bisa masuk lewat SSO sampai admin mengatur kata
+  sandi lokal. Tautan disimpan di kolom `User.gezylogin_sub`
+  (migrasi aditif `prisma/migrations/20261212213000_gezylogin_sub`).
+  Akun lokal yang sudah dihapus (`deletedAt`) ditolak.
+- Konfigurasi env (semua opsional, bawaan sudah produksi):
+  `GEZYLOGIN_BASE_URL` (bawaan `https://sso.pakgun.web.id`),
+  `GEZYLOGIN_CLIENT_ID` (bawaan `gezyweb`),
+  `GEZYLOGIN_CLIENT_SECRET` (kosong = klien public PKCE; isi hanya
+  bila klien dijadikan confidential di Panel Admin GezyLogin),
+  `GEZYLOGIN_REDIRECT_URI` (bawaan `<NEXT_PUBLIC_SITE_URL>/auth/callback`,
+  harus sama persis dengan yang terdaftar).
+
+### Urutan deploy SSO
+
+Deploy memakai `deploy.sh` seperti biasa (lihat
+[docs/deploy-vps.md](docs/deploy-vps.md)); skrip itu sudah
+menambahkan kunci `GEZYLOGIN_*` ke `.env` yang belum punya dan
+menerapkan skema lewat `prisma db push` (kolom `gezylogin_sub`
+terbuat otomatis, aditif). Urutannya:
+
+1. Pastikan di Panel Admin GezyLogin klien `gezyweb` aktif,
+   `allowed_roles` guru/admin/superadmin, redirect URI
+   `https://site.smpn1punggur.web.id/auth/callback`, dan SSO ditandai
+   siap. Bila klien confidential, siapkan secret-nya.
+2. Di VPS: `git pull` lalu jalankan ulang
+   `sudo DOMAIN=site.smpn1punggur.web.id ENABLE_HTTPS=1 CERTBOT_EMAIL=gunanto1010@gmail.com ./deploy.sh`
+   (tambahkan `GEZYLOGIN_CLIENT_SECRET=...` di depan perintah hanya
+   bila klien confidential dan kunci itu belum ada di `.env`).
+3. Periksa `.env`: `GEZYLOGIN_REDIRECT_URI` harus persis
+   `https://site.smpn1punggur.web.id/auth/callback`.
+4. Uji: buka `/login`, klik **Masuk dengan GezyLogin**, masuk sebagai
+   guru — harus mendarat di `/admin/dashboard` sebagai `EDITOR`
+   (footer sidebar menampilkan versi). Akun murid harus ditolak.
+   Login email lama juga diuji sekali.
+
 ## Rencana Migrasi Database ke MariaDB
 
 **Status: rencana — kode belum diubah.** Bagian ini hanya mendokumentasikan

@@ -2,6 +2,40 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { db } from "./db";
+import {
+  gezyLoginCallbacks,
+  gezyLoginProvider,
+  type GezyLoginUserStore,
+  type LocalRole,
+} from "./gezylogin";
+
+/** Store akun lokal berbasis Prisma untuk JIT/penautan GezyLogin. */
+const gezyLoginStore: GezyLoginUserStore = {
+  async findBySub(sub) {
+    const user = await db.user.findUnique({ where: { gezyloginSub: sub } });
+    return user && { ...user, role: user.role as LocalRole };
+  },
+  async findByEmail(email) {
+    const user = await db.user.findUnique({ where: { email } });
+    return user && { ...user, role: user.role as LocalRole };
+  },
+  async create(data) {
+    const user = await db.user.create({
+      data: {
+        email: data.email,
+        password: data.passwordHash,
+        name: data.name,
+        role: data.role,
+        gezyloginSub: data.gezyloginSub,
+      },
+    });
+    return { ...user, role: user.role as LocalRole };
+  },
+  async update(id, data) {
+    const user = await db.user.update({ where: { id }, data });
+    return { ...user, role: user.role as LocalRole };
+  },
+};
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -44,14 +78,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         };
       },
     }),
+    // SSO GezyLogin (guru/admin/superadmin saja). Login email lama di
+    // atas tetap jalan berdampingan.
+    gezyLoginProvider(),
   ],
   callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.role = user.role;
-      }
-      return token;
-    },
+    ...gezyLoginCallbacks(gezyLoginStore),
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.sub!;
@@ -62,6 +94,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   pages: {
     signIn: "/login",
+    // Galat SSO (mis. AccessDenied untuk murid) tampil sebagai pesan
+    // jelas di halaman login, bukan halaman galat bawaan Auth.js.
+    error: "/login",
   },
   session: {
     strategy: "jwt",
