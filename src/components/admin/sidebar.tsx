@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
+import { AppSwitcher } from "./app-switcher";
 import { version as appVersion } from "../../../package.json";
 
 const contentMenu = [
@@ -47,20 +48,24 @@ const managementMenu = [
   { name: "Pengguna", href: "/admin/users", icon: Users },
 ];
 
-export function AdminSidebar() {
-  const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { data: session } = useSession();
+type MenuItem = { name: string; href: string; icon: React.ElementType };
 
-  const userRole = session?.user?.role;
-  const canManageUsers = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
-
-  const NavLink = ({ item }: { item: { name: string; href: string; icon: React.ElementType } }) => {
-    const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
-    return (
+// Komponen di luar AdminSidebar (bukan dibuat saat render) supaya
+// state pengalih aplikasi di header tidak ter-reset tiap render ulang.
+function NavLink({
+  item,
+  pathname,
+  onNavigate,
+}: {
+  item: MenuItem;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+  return (
       <Link
         href={item.href}
-        onClick={() => setMobileMenuOpen(false)}
+        onClick={onNavigate}
         className={cn(
           "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
           isActive
@@ -71,18 +76,29 @@ export function AdminSidebar() {
         <item.icon className="h-5 w-5" />
         {item.name}
       </Link>
-    );
-  };
+  );
+}
 
-  const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
     <div className="px-3 py-2 mt-6 first:mt-0">
       <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
         {children}
       </span>
     </div>
   );
+}
 
-  const SidebarContent = () => (
+function SidebarContent({
+  pathname,
+  canManageUsers,
+  onNavigate,
+}: {
+  pathname: string;
+  canManageUsers: boolean;
+  onNavigate: () => void;
+}) {
+  return (
     <>
       {/* Header */}
       <div className="flex h-16 items-center justify-between border-b border-gray-200 px-4 lg:px-6">
@@ -92,12 +108,20 @@ export function AdminSidebar() {
           </div>
           <span className="text-lg font-bold text-gray-900">Admin</span>
         </Link>
-        <button
-          className="lg:hidden p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex items-center">
+          {/* Di HP pengalih aplikasi ada di bilah atas; di sidebar
+              panelnya tidak muat. Desktop: panel membuka ke kanan. */}
+          <div className="hidden lg:flex">
+            <AppSwitcher panelAlign="left" />
+          </div>
+          <button
+            className="lg:hidden p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
+            onClick={onNavigate}
+            aria-label="Tutup menu"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* Navigation */}
@@ -105,7 +129,7 @@ export function AdminSidebar() {
         {/* Dasbor */}
         <Link
           href="/admin/dashboard"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={onNavigate}
           className={cn(
             "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
             pathname === "/admin/dashboard"
@@ -121,7 +145,7 @@ export function AdminSidebar() {
         <SectionLabel>Konten</SectionLabel>
         <div className="space-y-1">
           {contentMenu.map((item) => (
-            <NavLink key={item.name} item={item} />
+            <NavLink key={item.name} item={item} pathname={pathname} onNavigate={onNavigate} />
           ))}
         </div>
 
@@ -129,7 +153,7 @@ export function AdminSidebar() {
         <SectionLabel>Tampilan</SectionLabel>
         <div className="space-y-1">
           {appearanceMenu.map((item) => (
-            <NavLink key={item.name} item={item} />
+            <NavLink key={item.name} item={item} pathname={pathname} onNavigate={onNavigate} />
           ))}
         </div>
 
@@ -137,7 +161,7 @@ export function AdminSidebar() {
         <SectionLabel>Pengaturan</SectionLabel>
         <div className="space-y-1">
           {settingsMenu.map((item) => (
-            <NavLink key={item.name} item={item} />
+            <NavLink key={item.name} item={item} pathname={pathname} onNavigate={onNavigate} />
           ))}
         </div>
 
@@ -147,7 +171,7 @@ export function AdminSidebar() {
             <SectionLabel>Manajemen</SectionLabel>
             <div className="space-y-1">
               {managementMenu.map((item) => (
-                <NavLink key={item.name} item={item} />
+                <NavLink key={item.name} item={item} pathname={pathname} onNavigate={onNavigate} />
               ))}
             </div>
           </>
@@ -169,6 +193,16 @@ export function AdminSidebar() {
       </div>
     </>
   );
+}
+
+export function AdminSidebar() {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { data: session } = useSession();
+
+  const userRole = session?.user?.role;
+  const canManageUsers = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <>
@@ -180,19 +214,23 @@ export function AdminSidebar() {
           </div>
           <span className="text-lg font-bold text-gray-900">Admin</span>
         </Link>
-        <button
-          className="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
-          onClick={() => setMobileMenuOpen(true)}
-        >
-          <Menu className="h-6 w-6" />
-        </button>
+        <div className="flex items-center">
+          <AppSwitcher />
+          <button
+            className="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Buka menu"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
+          onClick={closeMobileMenu}
         />
       )}
 
@@ -204,14 +242,14 @@ export function AdminSidebar() {
         )}
       >
         <div className="flex h-full flex-col">
-          <SidebarContent />
+          <SidebarContent pathname={pathname} canManageUsers={canManageUsers} onNavigate={closeMobileMenu} />
         </div>
       </aside>
 
       {/* Desktop Sidebar */}
       <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 border-r border-gray-200 bg-white lg:block">
         <div className="flex h-full flex-col">
-          <SidebarContent />
+          <SidebarContent pathname={pathname} canManageUsers={canManageUsers} onNavigate={closeMobileMenu} />
         </div>
       </aside>
     </>
