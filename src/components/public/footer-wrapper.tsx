@@ -1,18 +1,25 @@
 import { Footer } from "./footer";
-import { getThemeSettings } from "@/lib/theme";
+import { getSekolahPusat, getThemeSettings } from "@/lib/theme";
 import { db } from "@/lib/db";
 
 export async function FooterWrapper() {
-  const [settings, postCount] = await Promise.all([
+  const [settings, postCount, sekolah] = await Promise.all([
     getThemeSettings(),
     db.post.count({
       where: { published: true },
     }),
+    getSekolahPusat(),
   ]);
 
   return (
     <Footer
-      siteName={settings.siteName}
+      // Nama di footer publik dari pusat GezyLogin (0.4.0). Baris
+      // hak cipta sekolah yang ada ("© tahun <nama>. Seluruh hak
+      // cipta dilindungi.") dipertahankan apa adanya — footer_text
+      // pusat adalah footer panel aplikasi Gezy, bukan pengganti
+      // footer publik sekolah; deskripsi/kontak/sosial tetap konten
+      // yang ditulis admin.
+      siteName={sekolah.namaSekolah}
       siteDescription={settings.siteDescription}
       logo={settings.logo}
       contactEmail={settings.contactEmail}

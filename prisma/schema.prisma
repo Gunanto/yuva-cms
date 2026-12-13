@@ -213,6 +213,14 @@ model SiteSettings {
   ctaBtnLink           String?  @default("/contact")
   ctaVisible           Boolean  @default(true)
 
+  // Cache nama sekolah + footer panel dari pusat GezyLogin
+  // (GET /api/directory/school, 0.4.0). Hanya ditulis sinkronisasi
+  // server-side; bukan konten yang diedit admin. Null = belum pernah
+  // berhasil mengambil dari pusat (tampil bawaan).
+  centralSchoolName     String?   @map("central_school_name")
+  centralFooterText     String?   @db.Text @map("central_footer_text")
+  centralSchoolSyncedAt DateTime? @map("central_school_synced_at")
+
   // Running text (teks berjalan di bagian bawah situs)
   runningText          String?  @db.Text @default("Selamat datang di website resmi SMP Negeri 1 Punggur — Terwujudnya murid yang bertakwa, cerdas, terampil, sehat, ramah, dan berbudaya.")
   runningTextVisible   Boolean  @default(true)

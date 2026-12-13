@@ -2,6 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 
+// Kolom cache pusat GezyLogin (0.4.0) hanya ditulis sinkronisasi
+// server-side; form pengaturan tidak boleh menimpanya (termasuk
+// round-trip GET -> PATCH yang membawa nilai cache basi).
+function tanpaKolomPusat(body: Record<string, unknown>) {
+  const bersih = { ...body };
+  delete bersih.centralSchoolName;
+  delete bersih.centralFooterText;
+  delete bersih.centralSchoolSyncedAt;
+  return bersih;
+}
+
 export async function GET() {
   try {
     const settings = await db.siteSettings.findFirst();
@@ -20,7 +31,7 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await request.json();
+    const body = tanpaKolomPusat(await request.json());
     const existingSettings = await db.siteSettings.findFirst();
 
     const settings = existingSettings
@@ -47,7 +58,7 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await request.json();
+    const body = tanpaKolomPusat(await request.json());
     const existingSettings = await db.siteSettings.findFirst();
 
     const settings = existingSettings

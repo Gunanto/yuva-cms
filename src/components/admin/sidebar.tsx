@@ -93,20 +93,37 @@ function SidebarContent({
   pathname,
   canManageUsers,
   onNavigate,
+  namaSekolah,
+  footerPanel,
 }: {
   pathname: string;
   canManageUsers: boolean;
   onNavigate: () => void;
+  namaSekolah: string;
+  footerPanel: string;
 }) {
   return (
     <>
       {/* Header */}
       <div className="flex h-16 items-center justify-between border-b border-gray-200 px-4 lg:px-6">
-        <Link href="/admin/dashboard" className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
+        <Link
+          href="/admin/dashboard"
+          className="flex min-w-0 items-center gap-2"
+        >
+          <div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
             <span className="text-white font-bold text-sm">A</span>
           </div>
-          <span className="text-lg font-bold text-gray-900">Admin</span>
+          <span className="min-w-0">
+            <span className="block text-lg font-bold leading-tight text-gray-900">
+              Admin
+            </span>
+            <span
+              className="block truncate text-xs leading-tight text-gray-500"
+              title={namaSekolah}
+            >
+              {namaSekolah}
+            </span>
+          </span>
         </Link>
         <div className="flex items-center">
           {/* Di HP pengalih aplikasi ada di bilah atas; di sidebar
@@ -188,14 +205,23 @@ function SidebarContent({
           Keluar
         </button>
         <p className="px-3 pt-2 text-center text-xs text-gray-400">
-          Gezy-Web versi {appVersion}
+          {footerPanel}
+        </p>
+        <p className="px-3 text-center text-xs text-gray-400">
+          Versi {appVersion}
         </p>
       </div>
     </>
   );
 }
 
-export function AdminSidebar() {
+export function AdminSidebar({
+  namaSekolah,
+  footerPanel,
+}: {
+  namaSekolah: string;
+  footerPanel: string;
+}) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { data: session } = useSession();
@@ -208,11 +234,24 @@ export function AdminSidebar() {
     <>
       {/* Mobile Menu Button */}
       <div className="fixed top-0 left-0 right-0 z-50 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 lg:hidden">
-        <Link href="/admin/dashboard" className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
+        <Link
+          href="/admin/dashboard"
+          className="flex min-w-0 items-center gap-2"
+        >
+          <div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-brand-accent to-brand-secondary flex items-center justify-center">
             <span className="text-white font-bold text-sm">A</span>
           </div>
-          <span className="text-lg font-bold text-gray-900">Admin</span>
+          <span className="min-w-0">
+            <span className="block text-lg font-bold leading-tight text-gray-900">
+              Admin
+            </span>
+            <span
+              className="block truncate text-xs leading-tight text-gray-500"
+              title={namaSekolah}
+            >
+              {namaSekolah}
+            </span>
+          </span>
         </Link>
         <div className="flex items-center">
           <AppSwitcher />
@@ -242,14 +281,26 @@ export function AdminSidebar() {
         )}
       >
         <div className="flex h-full flex-col">
-          <SidebarContent pathname={pathname} canManageUsers={canManageUsers} onNavigate={closeMobileMenu} />
+          <SidebarContent
+            pathname={pathname}
+            canManageUsers={canManageUsers}
+            onNavigate={closeMobileMenu}
+            namaSekolah={namaSekolah}
+            footerPanel={footerPanel}
+          />
         </div>
       </aside>
 
       {/* Desktop Sidebar */}
       <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 border-r border-gray-200 bg-white lg:block">
         <div className="flex h-full flex-col">
-          <SidebarContent pathname={pathname} canManageUsers={canManageUsers} onNavigate={closeMobileMenu} />
+          <SidebarContent
+            pathname={pathname}
+            canManageUsers={canManageUsers}
+            onNavigate={closeMobileMenu}
+            namaSekolah={namaSekolah}
+            footerPanel={footerPanel}
+          />
         </div>
       </aside>
     </>

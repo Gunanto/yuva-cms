@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getThemeSettings } from "@/lib/theme";
+import { getSekolahPusat, getThemeSettings } from "@/lib/theme";
 
 export default async function AdminLayout({
   children,
@@ -16,13 +16,19 @@ export default async function AdminLayout({
     redirect("/login");
   }
 
-  const settings = await getThemeSettings();
+  const [settings, sekolah] = await Promise.all([
+    getThemeSettings(),
+    getSekolahPusat(),
+  ]);
 
   return (
     <ThemeProvider settings={settings}>
     <SessionProvider session={session}>
       <div className="min-h-screen bg-gray-50">
-        <AdminSidebar />
+        <AdminSidebar
+          namaSekolah={sekolah.namaSekolah}
+          footerPanel={sekolah.footerPanel}
+        />
         {/* Main content - with responsive padding */}
         <main className="min-h-screen pt-16 px-4 pb-8 lg:pt-0 lg:pl-64 lg:pr-0">
           <div className="lg:p-8">{children}</div>

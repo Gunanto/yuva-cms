@@ -1,9 +1,9 @@
 import { db } from "@/lib/db";
 import { Navbar } from "./navbar";
-import { getThemeSettings } from "@/lib/theme";
+import { getSekolahPusat, getThemeSettings } from "@/lib/theme";
 
 export async function NavbarWrapper() {
-  const [navItems, settings, postCount] = await Promise.all([
+  const [navItems, settings, postCount, sekolah] = await Promise.all([
     db.navItem.findMany({
       orderBy: { order: "asc" },
       include: {
@@ -25,6 +25,7 @@ export async function NavbarWrapper() {
     db.post.count({
       where: { published: true },
     }),
+    getSekolahPusat(),
   ]);
 
   // Filter out blog link if there are no published posts
@@ -38,7 +39,9 @@ export async function NavbarWrapper() {
   return (
     <Navbar
       items={filteredItems}
-      siteName={settings.siteName}
+      // Nama di header publik dari pusat GezyLogin (0.4.0); konten
+      // halaman/deskripsi yang ditulis admin tidak diubah.
+      siteName={sekolah.namaSekolah}
       logo={settings.logo}
     />
   );

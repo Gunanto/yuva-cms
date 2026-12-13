@@ -1,5 +1,10 @@
 import { db } from "./db";
 import { WorkingHours } from "./validations";
+import {
+  ambilSekolahPusat,
+  type CacheSekolah,
+  type SekolahPusat,
+} from "./sekolah";
 
 export interface ThemeSettings {
   siteName: string;
@@ -64,4 +69,50 @@ export function generateThemeCSS(settings: ThemeSettings): string {
       --color-accent: ${settings.accentColor};
     }
   `;
+}
+
+/**
+ * Nama sekolah + footer panel dari pusat GezyLogin, dengan cache
+ * persisten kolom central_* SiteSettings (lihat sekolah.ts untuk
+ * pola penyegaran/fallback). Baris settings yang belum ada tidak
+ * dibuatkan di sini — membuat baris hanya demi cache akan mengubah
+ * nama situs bawaan; tanpa baris, hasil pusat hidup di memori saja
+ * sampai admin/seed membuat baris settings.
+ */
+export async function getSekolahPusat(): Promise<SekolahPusat> {
+  return ambilSekolahPusat({
+    store: {
+      async baca(): Promise<CacheSekolah | null> {
+        const settings = await db.siteSettings.findFirst({
+          select: {
+            centralSchoolName: true,
+            centralFooterText: true,
+            centralSchoolSyncedAt: true,
+          },
+        });
+        if (!settings?.centralSchoolName || !settings.centralSchoolSyncedAt) {
+          return null;
+        }
+        return {
+          namaSekolah: settings.centralSchoolName,
+          footerPanel: settings.centralFooterText,
+          disinkronkanPada: settings.centralSchoolSyncedAt.getTime(),
+        };
+      },
+      async simpan(cache: CacheSekolah): Promise<void> {
+        const settings = await db.siteSettings.findFirst({
+          select: { id: true },
+        });
+        if (!settings) return;
+        await db.siteSettings.update({
+          where: { id: settings.id },
+          data: {
+            centralSchoolName: cache.namaSekolah,
+            centralFooterText: cache.footerPanel,
+            centralSchoolSyncedAt: new Date(cache.disinkronkanPada),
+          },
+        });
+      },
+    },
+  });
 }

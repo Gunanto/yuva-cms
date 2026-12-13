@@ -163,6 +163,11 @@ export interface OpsiAmbilAplikasi {
   sekarang?: number;
 }
 
+/** Token mungkin kedaluwarsa/ditolak — jangan pakai ulang. */
+export function lupakanTokenDirectory(): void {
+  cacheToken = null;
+}
+
 /** Tautan Portal GezyLogin — selalu ada, juga pada hasil cadangan. */
 export function portalGezyLogin(
   env: Record<string, string | undefined> = process.env
@@ -170,11 +175,17 @@ export function portalGezyLogin(
   return `${gezyLoginConfig(env).baseUrl}/portal`;
 }
 
-async function mintaToken(
+/**
+ * Token client_credentials directory:read, dipakai bersama pengalih
+ * aplikasi dan nama sekolah/footer pusat (sekolah.ts). Token cache
+ * dipakai ulang sampai dekat kedaluwarsa; melempar bila ditolak.
+ */
+export async function ambilTokenDirectory(
   cfg: ReturnType<typeof gezyLoginConfig>,
   fetchFn: typeof fetch,
   sekarang: number
 ): Promise<string> {
+  if (cacheToken && cacheToken.sampai > sekarang) return cacheToken.token;
   const res = await fetchFn(`${cfg.baseUrl}/oauth/token`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -228,10 +239,7 @@ export async function ambilDaftarAplikasi(
 
   const fetchFn = opts.fetchFn ?? fetch;
   try {
-    const token =
-      cacheToken && cacheToken.sampai > sekarang
-        ? cacheToken.token
-        : await mintaToken(cfg, fetchFn, sekarang);
+    const token = await ambilTokenDirectory(cfg, fetchFn, sekarang);
     const res = await fetchFn(
       `${cfg.baseUrl}/api/directory/users/${encodeURIComponent(subBersih)}/apps`,
       {

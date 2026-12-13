@@ -196,10 +196,29 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
 - Konfigurasi env SSO (semua opsional, bawaan sudah produksi):
   `GEZYLOGIN_BASE_URL` (bawaan `https://sso.pakgun.web.id`),
   `GEZYLOGIN_CLIENT_ID` (bawaan `gezyweb`),
-  `GEZYLOGIN_CLIENT_SECRET` (kosong = klien public PKCE; isi hanya
-  bila klien dijadikan confidential di Panel Admin GezyLogin),
+  `GEZYLOGIN_CLIENT_SECRET` (klien `gezyweb` confidential; kosong =
+  SSO public PKCE saja, Directory API tidak bisa dipakai),
   `GEZYLOGIN_REDIRECT_URI` (bawaan `<NEXT_PUBLIC_SITE_URL>/auth/callback`,
   harus sama persis dengan yang terdaftar).
+
+- Nama sekolah + footer panel dari pusat (0.4.0): server mengambil
+  `GET /api/directory/school` (`{name, footer_text}`, token
+  client_credentials scope `directory:read`, secret yang sama)
+  dan menyimpannya sebagai cache persisten di kolom `central_*`
+  `SiteSettings` (migrasi aditif
+  `prisma/migrations/20261213183600_sekolah_pusat`; `deploy.sh`
+  menerapkannya lewat `prisma db push`). Disegarkan berkala tiap
+  1 jam (stale-while-revalidate); pusat mati memakai cache
+  terakhir, belum pernah berhasil memakai bawaan
+  `SMPN 1 Punggur` / `© 2026 GezyTech App · Dikembangkan oleh
+  PakGun`. `footer_text` menyusul di GezyLogin 1.37.0 — sebelum
+  itu footer panel memakai bawaan. Nama pusat tampil di header
+  sidebar/bilah atas panel admin, footer panel (diikuti baris
+  `Versi x.x.x`), serta header/footer situs publik. Konten yang
+  ditulis admin (halaman, deskripsi, kontak, nama situs di
+  Pengaturan Umum) tidak diubah; baris hak cipta footer publik
+  sekolah yang ada dipertahankan — `footer_text` pusat adalah
+  footer panel aplikasi, bukan pengganti footer publik sekolah.
 
 ### Urutan deploy SSO
 
