@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { db } from "@/lib/db";
+import { SKRIP_ANTI_FLASH } from "@/lib/tema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,7 +35,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        {/* Anti-flash tema gelap/terang (0.5.0): pasang kelas .dark
+            sebelum render pertama dari localStorage/sistem. */}
+        <script dangerouslySetInnerHTML={{ __html: SKRIP_ANTI_FLASH }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

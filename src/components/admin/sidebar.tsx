@@ -23,6 +23,7 @@ import {
 import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
 import { AppSwitcher } from "./app-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { version as appVersion } from "../../../package.json";
 
 const contentMenu = [
@@ -128,6 +129,7 @@ function SidebarContent({
         <div className="flex items-center">
           {/* Di HP pengalih aplikasi ada di bilah atas; di sidebar
               panelnya tidak muat. Desktop: panel membuka ke kanan. */}
+          <ThemeToggle className="hidden lg:inline-flex" />
           <div className="hidden lg:flex">
             <AppSwitcher panelAlign="left" />
           </div>
@@ -254,6 +256,7 @@ export function AdminSidebar({
           </span>
         </Link>
         <div className="flex items-center">
+          <ThemeToggle />
           <AppSwitcher />
           <button
             className="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"

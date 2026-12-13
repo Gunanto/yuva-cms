@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ChevronDown, Menu, X, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -86,7 +87,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           >
             <button
               className={cn(
-                "relative flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium transition-all duration-300",
+                "relative flex items-center gap-1.5 px-3 lg:px-5 py-2.5 text-sm font-medium transition-all duration-300",
                 openDropdown === item.id
                   ? "text-brand-accent"
                   : "text-gray-600 hover:text-gray-900",
@@ -141,7 +142,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         <Link
           key={item.id}
           href={`/${item.page.slug}`}
-          className="group relative px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
+          className="group relative px-3 lg:px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
         >
           {item.title}
           <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100" />
@@ -157,7 +158,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
           href={item.href}
           target={item.openInNewTab ? "_blank" : undefined}
           rel={item.openInNewTab ? "noopener noreferrer" : undefined}
-          className="group relative flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
+          className="group relative flex items-center gap-1.5 px-3 lg:px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
         >
           {item.title}
           <ExternalLink className="h-3.5 w-3.5 opacity-40 group-hover:opacity-70 transition-opacity" />
@@ -171,7 +172,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
       <Link
         key={item.id}
         href={item.href || "/"}
-        className="group relative px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
+        className="group relative px-3 lg:px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors duration-300"
       >
         {item.title}
         <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-brand-accent rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100" />
@@ -290,7 +291,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
             {/* Logo */}
-            <div className="flex-shrink-0">
+            <div className="min-w-0 shrink">
               <Link href="/" className="flex items-center gap-3 group">
                 {logo ? (
                   <Image
@@ -308,7 +309,7 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
                   </div>
                 )}
                 <div className="flex flex-col">
-                  <span className="text-xl font-bold text-gray-900">
+                  <span className="block max-w-[46vw] truncate text-xl font-bold text-gray-900 sm:max-w-none">
                     {siteName}
                   </span>
                   <span className="text-xs text-gray-400 font-medium">
@@ -322,6 +323,8 @@ export function Navbar({ items, siteName, logo }: NavbarProps) {
             <div className="hidden md:flex md:items-center">
               {items.map(renderDesktopItem)}
             </div>
+
+            <ThemeToggle />
 
             {/* CTA Button */}
             {ctaItem && (

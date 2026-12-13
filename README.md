@@ -220,6 +220,15 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
   sekolah yang ada dipertahankan — `footer_text` pusat adalah
   footer panel aplikasi, bukan pengganti footer publik sekolah.
 
+- Tema gelap/terang (0.5.0): tombol bulan/matahari di header
+  situs publik, sidebar/bilah atas panel admin, dan halaman
+  login. Pilihan tersimpan di localStorage (`gezyweb-tema`),
+  bawaan mengikuti `prefers-color-scheme`, skrip anti-flash di
+  layout akar memasang kelas `.dark` sebelum render pertama.
+  Warna merek admin tidak diubah; permukaan/teks/border dipetakan
+  ulang di `globals.css`. Responsif laptop/tablet/HP diaudit pada
+  lebar 1366/820/390.
+
 ### Urutan deploy SSO
 
 Deploy memakai `deploy.sh` seperti biasa (lihat

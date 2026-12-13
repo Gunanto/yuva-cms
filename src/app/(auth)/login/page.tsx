@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input, Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 /** Pesan untuk galat yang dikembalikan Auth.js lewat ?error=… */
 function ssoErrorMessage(error: string | null): string {
@@ -51,7 +52,8 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-gray-50 px-4">
+      <ThemeToggle className="absolute right-4 top-4" />
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-center text-2xl">Masuk Admin</CardTitle>
