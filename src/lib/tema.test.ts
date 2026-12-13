@@ -78,7 +78,35 @@ describe("tema gelap/terang", () => {
     }
   });
 
-  test("versi 0.6.0 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.6.0");
+  test("teks gradien nama sekolah diterangkan di tema gelap (0.6.1)", () => {
+    const css = readFileSync(
+      join(import.meta.dir, "..", "app", "globals.css"),
+      "utf8",
+    );
+    // Gradien hero memakai variabel yang diterangkan khusus .dark;
+    // tema terang tetap warna merek asli.
+    expect(css).toContain("--teks-gradien-awal: var(--color-accent)");
+    expect(css).toContain("html.dark .gradient-text");
+    expect(css).toContain(
+      "--teks-gradien-awal: color-mix(in srgb, var(--color-accent) 38%, #ffffff)",
+    );
+    expect(css).toContain(
+      "--teks-gradien-akhir: color-mix(in srgb, var(--color-secondary) 38%, #ffffff)",
+    );
+    // Saudara teks merek ikut terpetakan, tombol 0.5.1 tidak rusak.
+    expect(css).toContain("html.dark .group:hover .group-hover\\:text-brand-accent");
+    expect(css).toContain("html.dark .hover\\:text-brand-secondary:hover");
+    expect(css).toContain("html.dark .btn-di-merek.text-brand-accent { color: var(--color-accent); }");
+    // Garis bawah dekoratif hero memakai variabel gradien yang sama.
+    const hero = readFileSync(
+      join(import.meta.dir, "..", "components", "public", "home", "hero-section.tsx"),
+      "utf8",
+    );
+    expect(hero).toContain('stopColor="var(--teks-gradien-awal)"');
+    expect(hero).toContain('stopColor="var(--teks-gradien-akhir)"');
+  });
+
+  test("versi 0.7.0 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.0");
   });
 });

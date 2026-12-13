@@ -193,7 +193,9 @@ html {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  --teks-gradien-awal: var(--color-accent);
+  --teks-gradien-akhir: var(--color-secondary);
+  background: linear-gradient(135deg, var(--teks-gradien-awal) 0%, var(--teks-gradien-akhir) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -825,6 +827,36 @@ html.dark .hover\:text-brand-accent:hover {
   color: color-mix(in srgb, var(--color-accent) 45%, #ffffff);
 }
 html.dark .btn-di-merek.text-brand-accent { color: var(--color-accent); }
+
+/* Teks gradien warna merek (nama sekolah di hero) diterangkan di
+   tema gelap (0.6.1): aksen/secondary pilihan admin bisa sangat
+   gelap (biru navy/ungu) sehingga gradien aslinya tenggelam di
+   latar hero gelap (screenshot Pak Gun 13 Des 2026). Dicampur
+   putih, hue tetap; tema terang tidak berubah. Variabel yang
+   sama dipakai garis bawah dekoratif hero (stopColor SVG). */
+html.dark .gradient-text {
+  --teks-gradien-awal: color-mix(in srgb, var(--color-accent) 38%, #ffffff);
+  --teks-gradien-akhir: color-mix(in srgb, var(--color-secondary) 38%, #ffffff);
+}
+
+/* Saudara teks merek lain yang belum terpetakan: hover grup,
+   hover secondary, dan teks aksen beralpha (ikon/dekorasi
+   not-found) ikut diterangkan supaya tidak gelap di gelap. */
+html.dark .group:hover .group-hover\:text-brand-accent {
+  color: color-mix(in srgb, var(--color-accent) 45%, #ffffff);
+}
+html.dark .hover\:text-brand-secondary:hover {
+  color: color-mix(in srgb, var(--color-secondary) 45%, #ffffff);
+}
+html.dark .text-brand-accent\/50 {
+  color: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 45%, #ffffff) 65%, transparent);
+}
+html.dark .text-brand-accent\/10 {
+  color: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 45%, #ffffff) 22%, transparent);
+}
+html.dark .border-brand-accent\/20 {
+  border-color: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 45%, #ffffff) 35%, transparent);
+}
 
 /* Knob switch tetap terang di tema gelap (bukan permukaan). */
 html.dark .knob-switch { background-color: #f8fafc; }

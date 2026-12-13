@@ -236,7 +236,16 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
   kartu warna merek (CTA "Hubungi Kami") memakai kelas
   `.btn-di-merek` agar latar putihnya tidak ikut dibalik menjadi
   permukaan gelap; teks warna merek di permukaan gelap
-  diterangkan, knob switch tetap terang.
+  diterangkan, knob switch tetap terang. Perbaikan 0.6.1: teks
+  gradien nama sekolah di hero (`.gradient-text`) dan garis
+  bawah dekoratifnya diterangkan khusus tema gelap
+  (`color-mix` aksen/secondary + putih, hue tetap), tema terang
+  tidak berubah; hover grup/secondary dan teks aksen beralpha
+  ikut terpetakan. Judul hero (0.7.0): nama sekolah pada judul
+  beranda berasal dari Pengaturan > Beranda > Hero (Judul + Kata
+  yang Disorot) bila terisi — pilihan lokal yang menang dan tidak
+  ditimpa perubahan nama di pusat; kosongkan keduanya untuk
+  mengikuti nama sekolah pusat GezyLogin seperti navbar/footer.
 
 ### Urutan deploy SSO
 

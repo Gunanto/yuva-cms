@@ -9,6 +9,8 @@ import {
 import { DynamicIcon } from "@/components/ui";
 import { db } from "@/lib/db";
 import { normalisasiGaleriHero } from "@/lib/hero-galeri";
+import { judulHero } from "@/lib/hero-judul";
+import { getSekolahPusat } from "@/lib/theme";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,9 +69,16 @@ export default async function HomePage() {
   });
   const galeriHero = normalisasiGaleriHero(settings);
 
-  // Hero settings with defaults
-  const heroTitle = settings?.heroTitle || "Selamat Datang di Situs Kami";
-  const heroHighlightedWord = settings?.heroHighlightedWord || "Selamat Datang";
+  // Judul hero: terisi di panel = pilihan lokal menang; kosong =
+  // mengikuti nama sekolah pusat GezyLogin (lihat hero-judul.ts).
+  const sekolahPusat = await getSekolahPusat();
+  const heroJudul = judulHero(
+    settings?.heroTitle,
+    settings?.heroHighlightedWord,
+    sekolahPusat.namaSekolah,
+  );
+  const heroTitle = heroJudul.judul;
+  const heroHighlightedWord = heroJudul.disorot;
   const heroSubtitle =
     settings?.heroSubtitle ||
     "Profil, berita, dan informasi sekolah untuk murid, orang tua, dan masyarakat.";

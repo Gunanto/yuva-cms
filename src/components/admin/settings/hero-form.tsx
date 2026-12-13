@@ -18,9 +18,11 @@ import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 interface HeroFormProps {
   initialData: HeroSettingsFormData;
+  /** Nama sekolah pusat GezyLogin saat ini (cadangan judul kosong). */
+  namaSekolahPusat?: string;
 }
 
-export function HeroForm({ initialData }: HeroFormProps) {
+export function HeroForm({ initialData, namaSekolahPusat }: HeroFormProps) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -83,11 +85,32 @@ export function HeroForm({ initialData }: HeroFormProps) {
             <Input
               id="heroTitle"
               {...register("heroTitle")}
-              placeholder="Selamat Datang di Situs Kami"
+              placeholder={
+                namaSekolahPusat
+                  ? `Selamat Datang di ${namaSekolahPusat}`
+                  : "Selamat Datang di Situs Kami"
+              }
             />
             <p className="mt-1 text-xs text-gray-500">
-              Teks judul utama. Kata yang disorot diatur terpisah.
+              Nama sekolah pada judul hero. Terisi di sini = pilihan
+              lokal yang menang dan tidak berubah saat nama di pusat
+              GezyLogin diganti. Kosongkan judul dan kata yang disorot
+              untuk mengikuti nama sekolah pusat
+              {namaSekolahPusat ? ` (sekarang: ${namaSekolahPusat})` : ""},
+              sama seperti navbar dan footer.
             </p>
+            {namaSekolahPusat ? (
+              <button
+                type="button"
+                className="mt-2 min-h-11 text-sm font-medium text-brand-accent hover:underline"
+                onClick={() => {
+                  setValue("heroTitle", "");
+                  setValue("heroHighlightedWord", "");
+                }}
+              >
+                Kosongkan, ikuti nama sekolah pusat ({namaSekolahPusat})
+              </button>
+            ) : null}
           </div>
 
           <div>
@@ -95,10 +118,12 @@ export function HeroForm({ initialData }: HeroFormProps) {
             <Input
               id="heroHighlightedWord"
               {...register("heroHighlightedWord")}
-              placeholder="Selamat Datang"
+              placeholder={namaSekolahPusat || "Selamat Datang"}
             />
             <p className="mt-1 text-xs text-gray-500">
-              Kata ini akan tampil dengan warna aksen
+              Bagian judul yang tampil dengan gradien warna aksen,
+              biasanya nama sekolah. Kosong = nama sekolah pusat bila
+              ada di dalam judul.
             </p>
           </div>
 

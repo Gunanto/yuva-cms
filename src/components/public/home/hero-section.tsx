@@ -205,8 +205,8 @@ export function HeroSection({
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="var(--color-accent)" />
-                <stop offset="100%" stopColor="var(--color-secondary)" />
+                <stop offset="0%" stopColor="var(--teks-gradien-awal)" />
+                <stop offset="100%" stopColor="var(--teks-gradien-akhir)" />
               </linearGradient>
             </defs>
           </svg>
