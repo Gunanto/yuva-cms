@@ -177,6 +177,12 @@ model SiteSettings {
   heroStatsYears       Int?     @default(15)
   heroStatsPatients    Int?     @default(5000)
   heroVisible          Boolean  @default(true)
+  // Galeri foto hero (0.6.0): jeda slideshow + palet garis tepi foto,
+  // diatur admin di Pengaturan > Beranda > Hero.
+  heroSlideSeconds     Int      @default(5)
+  heroFrameColor       String   @default("#ffffff")
+  heroFrameWidth       Int      @default(4)
+  heroFrameRadius      Int      @default(24)
 
   // Pages Section (featured pages on homepage)
   pagesTitle        String?  @default("Our Services") @map("servicesTitle")
@@ -230,4 +236,14 @@ enum Role {
   SUPER_ADMIN
   ADMIN
   EDITOR
+}
+
+// Foto galeri hero beranda (0.6.0). Berkas selalu WebP hasil konversi
+// server di folder uploads; url = /uploads/<uuid>.webp.
+model HeroPhoto {
+  id        String   @id @default(cuid())
+  url       String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
 }

@@ -8,6 +8,7 @@ import {
 } from "@/components/seo/json-ld";
 import { DynamicIcon } from "@/components/ui";
 import { db } from "@/lib/db";
+import { normalisasiGaleriHero } from "@/lib/hero-galeri";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,6 +61,11 @@ export default async function HomePage() {
       orderBy: { order: "asc" },
     }),
   ]);
+  const heroPhotos = await db.heroPhoto.findMany({
+    where: { active: true },
+    orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+  });
+  const galeriHero = normalisasiGaleriHero(settings);
 
   // Hero settings with defaults
   const heroTitle = settings?.heroTitle || "Selamat Datang di Situs Kami";
@@ -179,6 +185,11 @@ export default async function HomePage() {
             secondaryBtnText={heroSecondaryBtnText}
             secondaryBtnLink={heroSecondaryBtnLink}
             imageUrl={heroImage}
+            images={heroPhotos.map((f) => f.url)}
+            slideSeconds={galeriHero.heroSlideSeconds}
+            frameColor={galeriHero.heroFrameColor}
+            frameWidth={galeriHero.heroFrameWidth}
+            frameRadius={galeriHero.heroFrameRadius}
             stats={{
               years: heroStatsYears,
               patients: heroStatsPatients,

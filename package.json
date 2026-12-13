@@ -1,13 +1,13 @@
 {
   "name": "sunal",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "bun test src/lib/gezylogin.test.ts src/lib/aplikasi.test.ts src/lib/sekolah.test.ts src/lib/tema.test.ts",
+    "test": "bun test src/lib/gezylogin.test.ts src/lib/aplikasi.test.ts src/lib/sekolah.test.ts src/lib/tema.test.ts src/lib/hero-galeri.test.ts",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
@@ -42,7 +42,8 @@
     "react-hook-form": "^7.71.1",
     "slugify": "^1.6.6",
     "tailwind-merge": "^3.4.0",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

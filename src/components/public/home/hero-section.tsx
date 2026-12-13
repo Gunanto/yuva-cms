@@ -38,6 +38,11 @@ interface HeroSectionProps {
   secondaryBtnText: string;
   secondaryBtnLink: string;
   imageUrl?: string;
+  images?: string[];
+  slideSeconds?: number;
+  frameColor?: string;
+  frameWidth?: number;
+  frameRadius?: number;
   stats?: {
     years?: number;
     patients?: number;
@@ -132,8 +137,25 @@ export function HeroSection({
   secondaryBtnText,
   secondaryBtnLink,
   imageUrl,
+  images = [],
+  slideSeconds = 5,
+  frameColor = "#ffffff",
+  frameWidth = 4,
+  frameRadius = 24,
   stats = { years: 15, patients: 5000 },
 }: HeroSectionProps) {
+  // Galeri foto hero (0.6.0): daftar kosong -> foto tunggal lama.
+  const daftarFoto = images.length > 0 ? images : imageUrl ? [imageUrl] : [];
+  const [indeksFoto, setIndeksFoto] = useState(0);
+  useEffect(() => {
+    if (daftarFoto.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      setIndeksFoto((i) => (i + 1) % daftarFoto.length);
+    }, Math.max(2, slideSeconds) * 1000);
+    return () => window.clearInterval(timer);
+  }, [daftarFoto.length, slideSeconds]);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isImageHovered, setIsImageHovered] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -357,22 +379,50 @@ export function HeroSection({
                     : "rotateY(0) rotateX(0)",
                 }}
               >
-                <div className="relative w-full max-w-lg mx-auto aspect-[3/4]">
-                  {imageUrl ? (
-                    <Image
-                      src={imageUrl}
-                      alt="Gambar utama"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 512px"
-                      priority
-                      className="rounded-3xl shadow-soft-xl object-cover ring-4 ring-white/50"
-                    />
+                <div
+                  className="relative w-full max-w-lg mx-auto aspect-[3/4] overflow-hidden shadow-soft-xl"
+                  style={{
+                    border: `${frameWidth}px solid ${frameColor}`,
+                    borderRadius: frameRadius,
+                  }}
+                >
+                  {daftarFoto.length > 0 ? (
+                    daftarFoto.map((src, i) => (
+                      <Image
+                        key={src}
+                        src={src}
+                        alt="Gambar utama"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 512px"
+                        priority={i === 0}
+                        loading={i === 0 ? undefined : "lazy"}
+                        aria-hidden={i !== indeksFoto}
+                        className={`object-cover transition-opacity duration-1000 ${
+                          i === indeksFoto ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                    ))
                   ) : (
                     <div
                       role="img"
                       aria-label="Gambar utama"
-                      className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-primary via-brand-secondary/60 to-brand-accent/70 shadow-soft-xl ring-4 ring-white/50"
+                      className="absolute inset-0 bg-gradient-to-br from-brand-primary via-brand-secondary/60 to-brand-accent/70"
                     />
+                  )}
+                  {daftarFoto.length > 1 && (
+                    <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+                      {daftarFoto.map((src, i) => (
+                        <button
+                          key={src}
+                          type="button"
+                          aria-label={`Foto ${i + 1}`}
+                          onClick={() => setIndeksFoto(i)}
+                          className={`h-2.5 rounded-full transition-all ${
+                            i === indeksFoto ? "w-7 bg-white" : "w-2.5 bg-white/60"
+                          }`}
+                        />
+                      ))}
+                    </div>
                   )}
                 </div>
 

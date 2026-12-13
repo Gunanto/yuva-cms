@@ -22,6 +22,11 @@ berbasis konten — termasuk website sekolah.
 - Pengaturan navigasi dan urutan FAQ dengan drag-and-drop
 - Editor teks kaya berbasis Tiptap
 - Pengaturan bagian beranda, branding, kontak, dan media sosial
+- Galeri foto hero (0.6.0): unggah banyak foto di Pengaturan > Beranda >
+  Hero, server mengubahnya menjadi WebP (maks 1600px), slideshow
+  crossfade dengan jeda 2–30 detik, palet garis tepi foto (warna,
+  tebal 0–24px, radius) diatur admin; daftar kosong memakai gambar
+  hero tunggal lama
 - Pengiriman formulir kontak dan pembatasan laju (rate limiting)
 - Metadata dinamis, Open Graph, JSON-LD, sitemap, dan robots.txt
 - Lapisan data PostgreSQL yang didukung Prisma

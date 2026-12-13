@@ -58,7 +58,7 @@ describe("tema gelap/terang", () => {
     expect(css).toContain("color-scheme: dark");
   });
 
-  test("tombol CTA di atas warna merek tetap terang di tema gelap (0.5.1)", () => {
+  test("tombol CTA di atas warna merek tetap terang di tema gelap (0.6.0)", () => {
     const css = readFileSync(
       join(import.meta.dir, "..", "app", "globals.css"),
       "utf8",
@@ -78,7 +78,7 @@ describe("tema gelap/terang", () => {
     }
   });
 
-  test("versi 0.5.1 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.5.1");
+  test("versi 0.6.0 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.6.0");
   });
 });

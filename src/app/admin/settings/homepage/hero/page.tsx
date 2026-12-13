@@ -1,8 +1,13 @@
 import { HeroForm } from "@/components/admin/settings/hero-form";
+import { HeroGaleriForm } from "@/components/admin/settings/hero-galeri-form";
+import { normalisasiGaleriHero } from "@/lib/hero-galeri";
 import { db } from "@/lib/db";
 
 export default async function HeroSettingsPage() {
-  const settings = await db.siteSettings.findFirst();
+  const [settings, heroPhotos] = await Promise.all([
+    db.siteSettings.findFirst(),
+    db.heroPhoto.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] }),
+  ]);
 
   const initialData = {
     heroTitle: settings?.heroTitle || "Selamat Datang di Situs Web Kami",
@@ -22,6 +27,12 @@ export default async function HeroSettingsPage() {
     <div>
       <h1 className="mb-8 text-2xl font-bold text-gray-900">Bagian Hero</h1>
       <HeroForm initialData={initialData} />
+      <div className="mt-6">
+        <HeroGaleriForm
+          initialPhotos={heroPhotos}
+          initialSettings={normalisasiGaleriHero(settings)}
+        />
+      </div>
     </div>
   );
 }
