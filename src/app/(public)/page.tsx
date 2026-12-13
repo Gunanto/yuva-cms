@@ -369,7 +369,7 @@ export default async function HomePage() {
                   )}
                   <Link
                     href={ctaBtnLink}
-                    className="mt-10 inline-flex items-center rounded-xl bg-white px-8 py-4 text-base font-semibold text-brand-accent shadow-soft-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+                    className="mt-10 inline-flex items-center rounded-xl btn-di-merek px-8 py-4 text-base font-semibold text-brand-accent shadow-soft-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
                   >
                     {ctaBtnText}
                     <svg

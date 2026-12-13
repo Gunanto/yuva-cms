@@ -58,7 +58,27 @@ describe("tema gelap/terang", () => {
     expect(css).toContain("color-scheme: dark");
   });
 
-  test("versi 0.5.0 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.5.0");
+  test("tombol CTA di atas warna merek tetap terang di tema gelap (0.5.1)", () => {
+    const css = readFileSync(
+      join(import.meta.dir, "..", "app", "globals.css"),
+      "utf8",
+    );
+    // Latar putih dipertahankan dan teks merek tidak ikut diterangkan.
+    expect(css).toContain("html.dark .btn-di-merek");
+    expect(css).toContain("html.dark .btn-di-merek.text-brand-accent");
+    for (const berkas of [
+      ["..", "app", "(public)", "page.tsx"],
+      ["..", "app", "(public)", "[slug]", "page.tsx"],
+      ["..", "app", "(public)", "[slug]", "[childSlug]", "page.tsx"],
+    ]) {
+      const isi = readFileSync(join(import.meta.dir, ...berkas), "utf8");
+      expect(isi).toContain("btn-di-merek");
+      expect(isi).not.toContain("bg-white px-8 py-4 text-base font-semibold text-brand-accent");
+      expect(isi).not.toContain("bg-white px-4 py-2 text-sm font-medium text-brand-accent");
+    }
+  });
+
+  test("versi 0.5.1 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.5.1");
   });
 });

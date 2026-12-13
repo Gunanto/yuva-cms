@@ -799,3 +799,32 @@ html.dark .shadow-soft-lg,
 html.dark .shadow-soft-xl {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
 }
+
+/* Tombol terang di atas kartu gradien/warna merek (0.5.1):
+   latarnya memang putih di dua tema, teksnya warna merek.
+   Tanpa kelas ini pemetaan .bg-white di atas mengubah latarnya
+   menjadi permukaan gelap sementara teks merek tetap gelap,
+   sehingga tombol CTA "Hubungi Kami" tak terbaca di tema gelap
+   (screenshot Pak Gun 13 Des 2026). */
+.btn-di-merek { background-color: #ffffff; }
+.btn-di-merek:hover { background-color: #f3f4f6; }
+html.dark .btn-di-merek {
+  background-color: #ffffff;
+  color: var(--color-accent);
+}
+html.dark .btn-di-merek:hover { background-color: #f3f4f6; }
+
+/* Teks warna merek di permukaan gelap diterangkan (hue tetap)
+   supaya aksen gelap pilihan admin tetap terbaca sebagai
+   tautan/ikon; tombol .btn-di-merek di atas dikecualikan
+   karena latarnya putih. */
+html.dark .text-brand-accent {
+  color: color-mix(in srgb, var(--color-accent) 45%, #ffffff);
+}
+html.dark .hover\:text-brand-accent:hover {
+  color: color-mix(in srgb, var(--color-accent) 45%, #ffffff);
+}
+html.dark .btn-di-merek.text-brand-accent { color: var(--color-accent); }
+
+/* Knob switch tetap terang di tema gelap (bukan permukaan). */
+html.dark .knob-switch { background-color: #f8fafc; }

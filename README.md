@@ -227,7 +227,11 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
   layout akar memasang kelas `.dark` sebelum render pertama.
   Warna merek admin tidak diubah; permukaan/teks/border dipetakan
   ulang di `globals.css`. Responsif laptop/tablet/HP diaudit pada
-  lebar 1366/820/390.
+  lebar 1366/820/390. Perbaikan 0.5.1: tombol terang di atas
+  kartu warna merek (CTA "Hubungi Kami") memakai kelas
+  `.btn-di-merek` agar latar putihnya tidak ikut dibalik menjadi
+  permukaan gelap; teks warna merek di permukaan gelap
+  diterangkan, knob switch tetap terang.
 
 ### Urutan deploy SSO
 

@@ -163,7 +163,7 @@ export default async function DynamicPage({ params }: PageProps) {
                 </p>
                 <Link
                   href="/kontak"
-                  className="mt-4 inline-block rounded-lg bg-white px-4 py-2 text-sm font-medium text-brand-accent hover:bg-gray-100 transition-colors"
+                  className="mt-4 inline-block rounded-lg btn-di-merek px-4 py-2 text-sm font-medium text-brand-accent transition-colors"
                 >
                   Hubungi Kami
                 </Link>

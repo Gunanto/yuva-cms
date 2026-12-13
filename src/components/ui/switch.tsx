@@ -26,7 +26,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
               className
             )}
           />
-          <div className="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5" />
+          <div className="absolute left-0.5 top-0.5 w-5 h-5 bg-white knob-switch rounded-full shadow transition-transform peer-checked:translate-x-5" />
         </div>
         {label && <span className="text-sm font-medium text-gray-700">{label}</span>}
       </label>
