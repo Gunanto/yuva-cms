@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Button, Input, Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
+import { Button, Input, PasswordInput, Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 /** Pesan untuk galat yang dikembalikan Auth.js lewat ?error=… */
@@ -81,10 +81,10 @@ function LoginForm() {
               <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-700">
                 Kata Sandi
               </label>
-              <Input
+              <PasswordInput
                 id="password"
                 name="password"
-                type="password"
+                autoComplete="current-password"
                 required
                 placeholder="••••••••"
               />

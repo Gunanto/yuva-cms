@@ -4,9 +4,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Input, Label, Card, CardContent } from "@/components/ui";
+import { Button, Input, PasswordInput, Label, Card, CardContent } from "@/components/ui";
 import { userSchema, userCreateSchema, UserFormData } from "@/lib/validations";
-import { Trash2, Eye, EyeOff } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { z } from "zod";
 
 interface UserFormProps {
@@ -28,7 +28,6 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   // Use different schema for create vs edit
   const schema = isEditing ? userSchema : userCreateSchema;
@@ -137,27 +136,13 @@ export function UserForm({ initialData, isEditing }: UserFormProps) {
             <Label htmlFor="password">
               {isEditing ? "Kata sandi (isi untuk mengubah)" : "Kata Sandi"}
             </Label>
-            <div className="relative">
-              <Input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                {...register("password")}
-                error={errors.password?.message}
-                placeholder={isEditing ? "••••••••" : "Minimal 6 karakter"}
-                className="pr-10"
-              />
-              <button
-                type="button"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
-              </button>
-            </div>
+            <PasswordInput
+              id="password"
+              autoComplete="new-password"
+              {...register("password")}
+              error={errors.password?.message}
+              placeholder={isEditing ? "••••••••" : "Minimal 6 karakter"}
+            />
           </div>
 
           <div>
