@@ -3,10 +3,19 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { Plus, Edit, Shield, UserCog, Users, Calendar } from "lucide-react";
+import { Plus, Edit, Shield, ShieldCheck, UserCog, Users, Calendar, Link2 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { akunPusatLabel } from "@/lib/lepas-tautan";
+import { LepasTautanButton } from "@/components/admin/lepas-tautan-button";
 
 const roleConfig = {
+  SUPER_ADMIN: {
+    label: "Super Admin",
+    icon: ShieldCheck,
+    color: "bg-purple-100 text-purple-700",
+    iconBg: "bg-purple-100",
+    iconColor: "text-purple-600",
+  },
   ADMIN: {
     label: "Admin",
     icon: Shield,
@@ -31,22 +40,26 @@ export default async function UsersPage() {
     redirect("/admin/dashboard");
   }
 
+  const isSuperAdmin = session.user.role === "SUPER_ADMIN";
+
   const users = await db.user.findMany({
     where: {
       deletedAt: null,
-      role: { not: "SUPER_ADMIN" }, // Hide SUPER_ADMIN from list
+      // SUPER_ADMIN hanya tampil untuk SUPER_ADMIN (supaya tautan
+      // SSO-nya bisa dilihat/dilepas super admin lain); ADMIN tetap
+      // tidak melihatnya seperti sebelumnya.
+      ...(isSuperAdmin ? {} : { role: { not: "SUPER_ADMIN" as const } }),
     },
     select: {
       id: true,
       email: true,
       name: true,
       role: true,
+      gezyloginSub: true,
       createdAt: true,
     },
     orderBy: { createdAt: "desc" },
   });
-
-  const isSuperAdmin = session.user.role === "SUPER_ADMIN";
 
   const adminCount = users.filter((u) => u.role === "ADMIN").length;
   const editorCount = users.filter((u) => u.role === "EDITOR").length;
@@ -58,7 +71,9 @@ export default async function UsersPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Pengguna</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Kelola pengguna sistem
+            Kelola pengguna sistem. Pengguna tertaut GezyLogin yang
+            tautannya salah bisa dilepas dengan tombol Lepas tautan —
+            sesinya ikut dicabut.
           </p>
         </div>
         {isSuperAdmin && (
@@ -162,16 +177,41 @@ export default async function UsersPage() {
                             {formatDate(user.createdAt)}
                           </span>
                         </div>
+                        <div className="mt-1 text-sm text-gray-500">
+                          {user.gezyloginSub ? (
+                            <span className="inline-flex items-center gap-1">
+                              <Link2 className="h-3.5 w-3.5" />
+                              Tertaut GezyLogin · akun pusat:{" "}
+                              {akunPusatLabel(user.email, user.gezyloginSub)}
+                            </span>
+                          ) : (
+                            <span>Lokal (tidak tertaut GezyLogin)</span>
+                          )}
+                        </div>
                       </div>
                     </div>
-                    {isSuperAdmin && (
-                      <Link href={`/admin/users/${user.id}`}>
-                        <Button variant="outline" size="sm">
-                          <Edit className="mr-1.5 h-4 w-4" />
-                          Ubah
-                        </Button>
-                      </Link>
-                    )}
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-2">
+                      {user.gezyloginSub &&
+                        (user.id === session.user.id ? (
+                          <span className="text-xs text-gray-500 max-w-xs">
+                            Akun Anda tertaut GezyLogin — minta admin lain
+                            bila tautannya perlu dilepas.
+                          </span>
+                        ) : (
+                          <LepasTautanButton
+                            userId={user.id}
+                            nama={user.name || user.email}
+                          />
+                        ))}
+                      {isSuperAdmin && (
+                        <Link href={`/admin/users/${user.id}`}>
+                          <Button variant="outline" size="sm">
+                            <Edit className="mr-1.5 h-4 w-4" />
+                            Ubah
+                          </Button>
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 );
               })}

@@ -15,6 +15,11 @@ model User {
   role      Role      @default(EDITOR)
   // Tautan SSO GezyLogin (sub pengguna pusat); null = belum tertaut.
   gezyloginSub String? @unique @map("gezylogin_sub")
+  // Versi sesi (0.7.2): sesi berupa JWT tanpa tabel sesi, jadi
+  // pencabutan sesi dilakukan dengan menaikkan angka ini (mis. saat
+  // admin melepas tautan SSO); token lama berangka lebih kecil
+  // ditolak callback JWT. Token sebelum 0.7.2 tanpa angka dianggap 0.
+  sessionVersion Int @default(0) @map("session_version")
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?

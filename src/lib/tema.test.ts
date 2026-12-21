@@ -106,7 +106,7 @@ describe("tema gelap/terang", () => {
     expect(hero).toContain('stopColor="var(--teks-gradien-akhir)"');
   });
 
-  test("versi 0.7.1 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.1");
+  test("versi 0.7.2 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.2");
   });
 });

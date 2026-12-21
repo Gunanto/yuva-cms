@@ -212,12 +212,15 @@ export interface LocalUserRecord {
   name: string | null;
   role: LocalRole;
   gezyloginSub: string | null;
+  /** Versi sesi (0.7.2): dinaikkan untuk mencabut sesi JWT pengguna. */
+  sessionVersion: number;
   deletedAt: Date | null;
 }
 
 export interface GezyLoginUserStore {
   findBySub(sub: string): Promise<LocalUserRecord | null>;
   findByEmail(email: string): Promise<LocalUserRecord | null>;
+  findById(id: string): Promise<LocalUserRecord | null>;
   create(data: {
     email: string;
     passwordHash: string;
@@ -515,11 +518,41 @@ export function gezyLoginCallbacks(
           token.email = local.email;
           token.name = local.name;
           token.role = local.role;
+          token.sv = local.sessionVersion;
         } else if (user) {
           token.role = user.role;
         }
       } else if (user) {
+        // Login kata sandi lokal: cap versi sesi akun saat ini.
         token.role = user.role;
+        token.sv = user.sessionVersion ?? 0;
+      } else if (token.sub) {
+        // Sesi berjalan: cocokkan dengan akun lokal. Mengembalikan
+        // null membuat Auth.js membatalkan sesi + membersihkan cookie
+        // — inilah pencabutan sesi saat admin melepas tautan SSO
+        // (session_version dinaikkan, token lama berangka lebih kecil
+        // ditolak), sekaligus menutup sesi akun yang sudah dihapus.
+        // Token sebelum 0.7.2 tidak punya cap sv dan dianggap 0,
+        // jadi deploy tidak mengeluarkan semua orang.
+        try {
+          const local = await store.findById(token.sub);
+          if (
+            !local ||
+            local.deletedAt ||
+            (token.sv ?? 0) !== local.sessionVersion
+          ) {
+            return null;
+          }
+          // Peran/nama/email mengikuti akun lokal terkini, bukan
+          // salinan lama di token.
+          token.role = local.role;
+          token.name = local.name;
+          token.email = local.email;
+        } catch {
+          // Database sedang gangguan: jangan keluarkan semua orang
+          // permanen hanya karena satu pemeriksaan gagal; pencabutan
+          // berlaku lagi begitu database pulih.
+        }
       }
       return token;
     },

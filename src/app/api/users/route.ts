@@ -27,6 +27,7 @@ export async function GET() {
         email: true,
         name: true,
         role: true,
+        gezyloginSub: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -80,6 +81,7 @@ export async function POST(request: NextRequest) {
         email: true,
         name: true,
         role: true,
+        gezyloginSub: true,
         createdAt: true,
       },
     });

@@ -41,6 +41,9 @@ function fakeStore(seed: StoredUser[] = []) {
     async findByEmail(email) {
       return users.find((u) => u.email === email) ?? null;
     },
+    async findById(id) {
+      return users.find((u) => u.id === id) ?? null;
+    },
     async create(data) {
       const user: StoredUser = {
         id: `lokal-${++seq}`,
@@ -48,6 +51,7 @@ function fakeStore(seed: StoredUser[] = []) {
         name: data.name,
         role: data.role,
         gezyloginSub: data.gezyloginSub,
+        sessionVersion: 0,
         deletedAt: null,
         passwordHash: data.passwordHash,
       };
@@ -70,6 +74,7 @@ function seedUser(partial: Partial<StoredUser>): StoredUser {
     name: "Seed",
     role: "EDITOR" as LocalRole,
     gezyloginSub: null,
+    sessionVersion: 0,
     deletedAt: null,
     passwordHash: "$2a$10$seedseedseedseedseedseedseedseedseedseedse",
     ...partial,

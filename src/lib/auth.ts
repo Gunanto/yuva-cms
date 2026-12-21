@@ -20,6 +20,10 @@ const gezyLoginStore: GezyLoginUserStore = {
     const user = await db.user.findUnique({ where: { email } });
     return user && { ...user, role: user.role as LocalRole };
   },
+  async findById(id) {
+    const user = await db.user.findUnique({ where: { id } });
+    return user && { ...user, role: user.role as LocalRole };
+  },
   async create(data) {
     const user = await db.user.create({
       data: {
@@ -82,6 +86,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           email: user.email,
           name: user.name,
           role: user.role,
+          sessionVersion: user.sessionVersion,
         };
       },
     }),
