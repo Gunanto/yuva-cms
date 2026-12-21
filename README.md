@@ -108,9 +108,10 @@ default di `prisma/seed.ts` dengan nilai yang aman dan spesifik untuk proyek.
 | Perintah | Deskripsi |
 | --- | --- |
 | `npm run dev` | Menjalankan server pengembangan |
-| `npm run build` | Membuat Prisma Client dan build produksi |
+| `npm run build` | Membuat Prisma Client dan build produksi (tanpa pemeriksaan TypeScript sejak 0.7.4 supaya ringan di VPS) |
 | `npm run start` | Menjalankan server produksi |
 | `npm run lint` | Menjalankan pemeriksaan ESLint |
+| `bun run typecheck` | Pemeriksaan TypeScript — **wajib lolos sebelum push** (build VPS tidak memeriksanya lagi sejak 0.7.4) |
 | `npm run db:generate` | Membuat Prisma Client |
 | `npm run db:push` | Menerapkan skema ke database |
 | `npm run db:migrate` | Membuat dan menerapkan migrasi pengembangan |
