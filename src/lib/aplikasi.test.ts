@@ -277,8 +277,8 @@ describe("ambilDaftarAplikasi", () => {
 });
 
 describe("versi", () => {
-  test("versi 0.7.2 (footer sidebar membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.2");
+  test("versi 0.7.3 (footer sidebar membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.3");
   });
 });
 

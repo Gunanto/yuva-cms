@@ -319,6 +319,64 @@ describe("resolveGezyLoginUser", () => {
     expect(byEmail.users).toHaveLength(1);
   });
 
+  test("status pusat nonaktif + belum ada lokal: ditolak, akun JIT tidak dibuat (0.7.3)", async () => {
+    const { store, users } = fakeStore();
+    const result = await resolveGezyLoginUser(
+      {
+        sub: "401",
+        name: "Guru Keluar",
+        username: "19600101",
+        roles: ["guru"],
+        status: "nonaktif",
+      },
+      store
+    );
+    expect(result).toEqual({ ok: false, reason: "nonaktif" });
+    expect(users).toHaveLength(0);
+  });
+
+  test("status pusat nonaktif + sudah tertaut: ditolak dan sesi dicabut (0.7.3)", async () => {
+    const { store, users } = fakeStore([
+      seedUser({ gezyloginSub: "402", sessionVersion: 3 }),
+    ]);
+    const result = await resolveGezyLoginUser(
+      { sub: "402", username: "guru402", roles: ["guru"], status: "nonaktif" },
+      store
+    );
+    expect(result).toEqual({ ok: false, reason: "nonaktif" });
+    // sessionVersion naik -> token JWT lama ditolak callback jwt.
+    expect(users[0].sessionVersion).toBe(4);
+    expect(users).toHaveLength(1);
+  });
+
+  test("status pusat nonaktif + hanya cocok email: ditolak, tidak ditautkan/disentuh (0.7.3)", async () => {
+    const { store, users } = fakeStore([
+      seedUser({ email: "guru@smpn1punggur.web.id", sessionVersion: 2 }),
+    ]);
+    const result = await resolveGezyLoginUser(
+      {
+        sub: "403",
+        username: "guru403",
+        roles: ["guru"],
+        status: "nonaktif",
+        email: "guru@smpn1punggur.web.id",
+      },
+      store
+    );
+    expect(result).toEqual({ ok: false, reason: "nonaktif" });
+    expect(users[0].gezyloginSub).toBeNull();
+    expect(users[0].sessionVersion).toBe(2);
+  });
+
+  test("status pusat aktif: JIT jalan seperti biasa (0.7.3)", async () => {
+    const { store } = fakeStore();
+    const result = await resolveGezyLoginUser(
+      { sub: "404", username: "guru404", roles: ["guru"], status: "aktif" },
+      store
+    );
+    expect(result.ok && result.created).toBe(true);
+  });
+
   test("email penanda JIT unik walau username tersanitasi bertabrakan", async () => {
     const { store } = fakeStore([
       seedUser({ email: "bu-guru@sso.gezyweb.invalid", gezyloginSub: "300" }),

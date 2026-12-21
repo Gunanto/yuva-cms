@@ -202,6 +202,15 @@ export interface GezyLoginProfile {
   roles?: string[];
   school?: string;
   aud?: string;
+  /**
+   * Status akun pusat. Userinfo GezyLogin saat ini TIDAK menerbitkan
+   * klaim ini — akun nonaktif ditolak pusat sendiri saat login/
+   * authorize/penukaran code, jadi JIT di sini normalnya tidak
+   * pernah melihatnya. Dibaca sebagai pertahanan lapis kedua
+   * (0.7.3, pola GezyRaport 1.1.3): bila klaim ini kelak ada dan
+   * bernilai "nonaktif", login ditolak sebelum akun lokal dibuat.
+   */
+  status?: string;
   /** Tidak diterbitkan GezyLogin saat ini; dibaca bila suatu saat ada. */
   email?: string;
 }
@@ -235,13 +244,18 @@ export interface GezyLoginUserStore {
       name: string | null;
       role: LocalRole;
       gezyloginSub: string;
+      /** Dinaikkan untuk mencabut sesi JWT (0.7.2/0.7.3). */
+      sessionVersion: number;
     }>
   ): Promise<LocalUserRecord>;
 }
 
 export type ResolveResult =
   | { ok: true; user: LocalUserRecord; created: boolean; linked: boolean }
-  | { ok: false; reason: "role" | "deleted" | "conflict" | "invalid-profile" };
+  | {
+      ok: false;
+      reason: "role" | "deleted" | "conflict" | "invalid-profile" | "nonaktif";
+    };
 
 async function randomPasswordHash(): Promise<string> {
   // Kata sandi acak yang tidak pernah diketahui siapa pun: akun JIT
@@ -256,6 +270,12 @@ async function randomPasswordHash(): Promise<string> {
  * Tentukan akun lokal untuk satu profil GezyLogin yang sudah lolos
  * penukaran code + userinfo:
  *
+ * - Status pusat "nonaktif" (klaim status, 0.7.3) -> ditolak
+ *   ("nonaktif") SEBELUM akun lokal dibuat/ditautkan; akun lokal
+ *   yang sudah tertaut sub itu sesinya dicabut (sessionVersion
+ *   dinaikkan). Gezy-Web tidak punya sinkronisasi Directory, jadi
+ *   inilah padanan "sudah ada lokal ditandai nonaktif + sesi
+ *   dicabut" di jalur JIT — tanpa kolom status lokal baru.
  * - Peran murid/ortu/lainnya -> ditolak ("role").
  * - Cocok gezylogin_sub -> akun itu dipakai; peran mengikuti pusat
  *   (dengan pengecualian SUPER_ADMIN lokal), nama diperbarui, email
@@ -276,14 +296,28 @@ export async function resolveGezyLoginUser(
   const sub = typeof profile.sub === "string" ? profile.sub.trim() : "";
   if (!sub) return { ok: false, reason: "invalid-profile" };
 
-  const mappedRole = mapGezyLoginRoles(profile.roles);
-  if (!mappedRole) return { ok: false, reason: "role" };
-
   const username = (profile.username ?? "").trim();
   const name = (profile.name ?? "").trim() || username || null;
   const centerEmail = isPlaceholderEmail(profile.email)
     ? null
     : profile.email!.trim().toLowerCase();
+
+  // Akun pusat nonaktif: jangan masuk, jangan dibuatkan/ditautkan
+  // akun lokal. Yang sudah tertaut sub ini dicabut sesinya; baris
+  // lokal yang hanya cocok email (belum tertaut) tidak disentuh —
+  // penautan tidak boleh lahir dari akun yang sedang nonaktif.
+  if (profile.status === "nonaktif") {
+    const linked = await store.findBySub(sub);
+    if (linked && !linked.deletedAt) {
+      await store.update(linked.id, {
+        sessionVersion: linked.sessionVersion + 1,
+      });
+    }
+    return { ok: false, reason: "nonaktif" };
+  }
+
+  const mappedRole = mapGezyLoginRoles(profile.roles);
+  if (!mappedRole) return { ok: false, reason: "role" };
 
   const applyCenterData = async (
     existing: LocalUserRecord,
