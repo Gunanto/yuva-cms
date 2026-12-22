@@ -860,3 +860,71 @@ html.dark .border-brand-accent\/20 {
 
 /* Knob switch tetap terang di tema gelap (bukan permukaan). */
 html.dark .knob-switch { background-color: #f8fafc; }
+
+/* Kartu dasbor admin (0.7.5): gradasi warna-warni teks di tengah
+   pola kartu dasbor GezyAsko 0.2.1 — ikon dalam lingkaran tembus
+   pandang, angka besar, label, sublabel, semuanya putih di atas
+   gradasi gelap yang sama di tema terang dan gelap supaya terbaca
+   di kedua tema. Palet sama dengan kartu Beranda GezyLogin. */
+.kartu-dasbor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 168px;
+  padding: 20px 12px;
+  border-radius: 14px;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kartu-dasbor:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+}
+.kartu-dasbor:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.kartu-dasbor-1 { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+.kartu-dasbor-2 { background: linear-gradient(135deg, #047857, #065f46); }
+.kartu-dasbor-3 { background: linear-gradient(135deg, #b45309, #92400e); }
+.kartu-dasbor-4 { background: linear-gradient(135deg, #6d28d9, #5b21b6); }
+.kartu-dasbor-5 { background: linear-gradient(135deg, #be185d, #9d174d); }
+.kartu-dasbor-6 { background: linear-gradient(135deg, #0e7490, #155e75); }
+.kartu-dasbor-ikon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+.kartu-dasbor-angka {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.kartu-dasbor-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+.kartu-dasbor-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+html.dark .kartu-dasbor {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+/* HP: kartu tetap dua sebaris (grid-cols-2), sedikit lebih ringkas. */
+@media (max-width: 640px) {
+  .kartu-dasbor { min-height: 148px; padding: 16px 8px; }
+  .kartu-dasbor-ikon { width: 44px; height: 44px; }
+  .kartu-dasbor-angka { font-size: 28px; }
+}
