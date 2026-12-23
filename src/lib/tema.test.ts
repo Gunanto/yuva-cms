@@ -109,7 +109,7 @@ describe("tema gelap/terang", () => {
     expect(hero).toContain('stopColor="var(--teks-gradien-akhir)"');
   });
 
-  test("tombol tema ikon tunggal berbingkai, label menyebut keadaan (0.7.7)", () => {
+  test("tombol tema ikon tunggal berbingkai, label menyebut keadaan (0.7.8)", () => {
     const html = renderToString(React.createElement(ThemeToggle));
     expect(html).toContain("h-11 w-11");
     expect(html).toContain("border-gray-300");
@@ -117,7 +117,7 @@ describe("tema gelap/terang", () => {
     expect(html).toContain("ketuk untuk mengganti");
   });
 
-  test("versi 0.7.7 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.7");
+  test("versi 0.7.8 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.8");
   });
 });

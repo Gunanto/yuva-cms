@@ -64,6 +64,12 @@ export async function POST(
       data: {
         gezyloginSub: null,
         sessionVersion: { increment: 1 },
+        // Salinan foto pusat ikut dilepas (0.7.8).
+        centralPictureUrl: null,
+        fotoPusat: null,
+        fotoPusatTipe: null,
+        fotoPusatUpdatedAt: null,
+        fotoPusatAda: false,
       },
     });
     if (hasil.count !== 1) {

@@ -20,6 +20,15 @@ model User {
   // admin melepas tautan SSO); token lama berangka lebih kecil
   // ditolak callback JWT. Token sebelum 0.7.2 tanpa angka dianggap 0.
   sessionVersion Int @default(0) @map("session_version")
+  // Foto pengguna pusat (0.7.8): URL klaim picture terakhir +
+  // salinan berkas Directory hasil login SSO (picture bukan tautan
+  // publik) + penanda picture_updated_at. fotoPusatAda membedakan
+  // "punya salinan" tanpa membaca blob tiap pemeriksaan sesi.
+  centralPictureUrl String? @map("central_picture_url") @db.VarChar(1024)
+  fotoPusat Bytes? @map("foto_pusat") @db.MediumBlob
+  fotoPusatTipe String? @map("foto_pusat_tipe") @db.VarChar(64)
+  fotoPusatUpdatedAt String? @map("foto_pusat_updated_at") @db.VarChar(64)
+  fotoPusatAda Boolean @default(false) @map("foto_pusat_ada")
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   deletedAt DateTime?

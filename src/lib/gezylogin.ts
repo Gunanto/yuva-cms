@@ -1,4 +1,11 @@
 import bcrypt from "bcryptjs";
+import {
+  FOTO_PUSAT_MAKS_BYTES,
+  keputusanFotoPusat,
+  normalisasiPicture,
+  tipeFotoDariBytes,
+  urlFotoHeader,
+} from "./foto-pusat";
 import { customFetch } from "next-auth";
 import type { NextAuthConfig } from "next-auth";
 import type { OAuth2Config } from "next-auth/providers";
@@ -10,7 +17,10 @@ import type { OAuth2Config } from "next-auth/providers";
  * GezyLogin adalah IdP OAuth2 (Authorization Code + PKCE S256) di
  * https://sso.pakgun.web.id dengan endpoint /oauth/authorize,
  * /oauth/token, dan /oauth/userinfo. Userinfo mengembalikan
- * { sub, name, username, roles, school, aud } — TANPA email (klaim
+ * { sub, name, username, roles, school, aud, picture,
+ * picture_updated_at } (foto pusat 0.7.8, kontrak GezyLogin §7i:
+ * picture URL Directory, bukan tautan publik — disalin saat
+ * login) — TANPA email (klaim
  * email tidak diterbitkan GezyLogin saat ini), jadi email akun lokal
  * hasil JIT biasanya email penanda lokal dari username (lihat
  * placeholderEmail). Bila suatu saat userinfo memuat email asli,
@@ -227,6 +237,10 @@ export interface GezyLoginProfile {
   status?: string;
   /** Tidak diterbitkan GezyLogin saat ini; dibaca bila suatu saat ada. */
   email?: string;
+  /** Klaim foto pusat (0.7.8): URL Directory atau null; absen =
+   * pusat lama, salinan tersimpan tidak disentuh. */
+  picture?: string | null;
+  picture_updated_at?: string | null;
 }
 
 export interface LocalUserRecord {
@@ -238,6 +252,9 @@ export interface LocalUserRecord {
   /** Versi sesi (0.7.2): dinaikkan untuk mencabut sesi JWT pengguna. */
   sessionVersion: number;
   deletedAt: Date | null;
+  /** Salinan foto pusat (0.7.8) tanpa membaca blob-nya. */
+  punyaFotoPusat?: boolean;
+  fotoPusatUpdatedAt?: string | null;
 }
 
 export interface GezyLoginUserStore {
@@ -260,6 +277,12 @@ export interface GezyLoginUserStore {
       gezyloginSub: string;
       /** Dinaikkan untuk mencabut sesi JWT (0.7.2/0.7.3). */
       sessionVersion: number;
+      /** Salinan foto pusat (0.7.8). */
+      centralPictureUrl: string | null;
+      fotoPusat: Buffer | null;
+      fotoPusatTipe: string | null;
+      fotoPusatUpdatedAt: string | null;
+      fotoPusatAda: boolean;
     }>
   ): Promise<LocalUserRecord>;
 }
@@ -385,6 +408,81 @@ export async function resolveGezyLoginUser(
     gezyloginSub: sub,
   });
   return { ok: true, user, created: true, linked: false };
+}
+
+/**
+ * Salin foto pusat saat login SSO (0.7.8, kontrak GezyLogin §7i).
+ * Gezy-Web tanpa sinkronisasi Directory, jadi inilah satu-satunya
+ * penarikan salinan: picture diambil server-ke-server dengan token
+ * pengguna sendiri (foto sendiri boleh dibaca), disimpan di akun
+ * lokal, lalu disajikan /api/admin/foto-saya ke pemilik sesi.
+ * Klaim absen (pusat lama) tidak menyentuh apa pun; picture null
+ * sesudah pernah berfoto menghapus salinan; foto lokal lama utuh
+ * selama pengguna belum mengatur foto di pusat. Gagal salin tidak
+ * menggagalkan login — login berikutnya mencoba lagi.
+ * Mengembalikan keadaan foto sesudahnya untuk sesi/JWT.
+ */
+export async function salinFotoPusatSaatLogin(
+  store: GezyLoginUserStore,
+  lokal: { id: string; punyaFotoPusat?: boolean; fotoPusatUpdatedAt?: string | null },
+  profile: GezyLoginProfile,
+  accessToken: string | undefined,
+  baseUrl: string,
+  fetchFn: typeof fetch = fetch
+): Promise<{ punyaFotoPusat: boolean; fotoPusatUpdatedAt: string | null }> {
+  const keadaan = {
+    punyaFotoPusat: Boolean(lokal.punyaFotoPusat),
+    fotoPusatUpdatedAt: lokal.fotoPusatUpdatedAt ?? null,
+  };
+  const klaim = normalisasiPicture(profile.picture, baseUrl);
+  if (!klaim.adaKlaim) return keadaan;
+  const updatedAt =
+    typeof profile.picture_updated_at === "string"
+      ? profile.picture_updated_at
+      : null;
+  const keputusan = keputusanFotoPusat({
+    hasPhoto: klaim.url !== null,
+    photoUpdatedAt: updatedAt,
+    punyaSalinan: keadaan.punyaFotoPusat,
+    tersimpanUpdatedAt: keadaan.fotoPusatUpdatedAt,
+  });
+  try {
+    if (keputusan === "ambil" && klaim.url && accessToken) {
+      const res = await fetchFn(klaim.url, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) return keadaan;
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      const tipe =
+        bytes.byteLength <= FOTO_PUSAT_MAKS_BYTES
+          ? tipeFotoDariBytes(bytes)
+          : null;
+      if (!tipe) return keadaan;
+      await store.update(lokal.id, {
+        centralPictureUrl: klaim.url,
+        fotoPusat: Buffer.from(bytes),
+        fotoPusatTipe: tipe,
+        fotoPusatUpdatedAt: updatedAt,
+        fotoPusatAda: true,
+      });
+      return { punyaFotoPusat: true, fotoPusatUpdatedAt: updatedAt };
+    }
+    if (keputusan === "hapus") {
+      await store.update(lokal.id, {
+        centralPictureUrl: null,
+        fotoPusat: null,
+        fotoPusatTipe: null,
+        fotoPusatUpdatedAt: updatedAt,
+        fotoPusatAda: false,
+      });
+      return { punyaFotoPusat: false, fotoPusatUpdatedAt: updatedAt };
+    }
+    await store.update(lokal.id, { centralPictureUrl: klaim.url });
+  } catch {
+    /* login tetap jalan; login berikutnya menyalin foto */
+  }
+  return keadaan;
 }
 
 // ---------------------------------------------------------------------------
@@ -567,6 +665,19 @@ export function gezyLoginCallbacks(
           token.name = local.name;
           token.role = local.role;
           token.sv = local.sessionVersion;
+          // Foto pusat (0.7.8): salin dari klaim picture sekarang;
+          // sesi hanya membawa URL salinan lokal, bukan URL pusat.
+          const foto = await salinFotoPusatSaatLogin(
+            store,
+            local,
+            (profile ?? {}) as GezyLoginProfile,
+            account.access_token,
+            gezyLoginConfig().baseUrl
+          );
+          token.foto_url = urlFotoHeader({
+            punyaSalinan: foto.punyaFotoPusat,
+            salinanUpdatedAt: foto.fotoPusatUpdatedAt,
+          }).foto_url;
         } else if (user) {
           token.role = user.role;
         }
@@ -574,6 +685,7 @@ export function gezyLoginCallbacks(
         // Login kata sandi lokal: cap versi sesi akun saat ini.
         token.role = user.role;
         token.sv = user.sessionVersion ?? 0;
+        token.foto_url = (user as { foto_url?: string | null }).foto_url ?? null;
       } else if (token.sub) {
         // Sesi berjalan: cocokkan dengan akun lokal. Mengembalikan
         // null membuat Auth.js membatalkan sesi + membersihkan cookie
@@ -596,6 +708,10 @@ export function gezyLoginCallbacks(
           token.role = local.role;
           token.name = local.name;
           token.email = local.email;
+          token.foto_url = urlFotoHeader({
+            punyaSalinan: Boolean(local.punyaFotoPusat),
+            salinanUpdatedAt: local.fotoPusatUpdatedAt ?? null,
+          }).foto_url;
         } catch {
           // Database sedang gangguan: jangan keluarkan semua orang
           // permanen hanya karena satu pemeriksaan gagal; pencabutan
