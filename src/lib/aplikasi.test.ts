@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import {
   ambilDaftarAplikasi,
   parseDaftarAplikasi,
@@ -277,8 +278,8 @@ describe("ambilDaftarAplikasi", () => {
 });
 
 describe("versi", () => {
-  test("versi 0.7.8 (footer sidebar membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.8");
+  test("versi 0.7.9 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.9");
   });
 });
 
@@ -294,5 +295,41 @@ describe("tombol pengalih aplikasi", () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('aria-controls="app-switcher-panel-right"');
     expect(html).not.toContain("Portal GezyLogin");
+  });
+});
+
+describe("shell panel pola keluarga Gezy (0.7.9)", () => {
+  const sidebar = readFileSync(
+    new URL("../components/admin/sidebar.tsx", import.meta.url),
+    "utf8"
+  );
+  const layout = readFileSync(
+    new URL("../app/admin/layout.tsx", import.meta.url),
+    "utf8"
+  );
+
+  test("header fixed semua lebar: peluncur, tema, avatar berurutan", () => {
+    expect(sidebar).toContain("fixed inset-x-0 top-0 z-50 flex h-16");
+    const urut = ["<AppSwitcher", "<ThemeToggle", "<MenuAkun"].map((s) =>
+      sidebar.indexOf(s)
+    );
+    expect(urut[0]).toBeGreaterThan(-1);
+    expect(urut[0]).toBeLessThan(urut[1]);
+    expect(urut[1]).toBeLessThan(urut[2]);
+  });
+
+  test("sidebar 212px di bawah header tanpa footer/peluncur; bar bawah HP", () => {
+    expect(sidebar).toContain("w-[212px]");
+    expect(sidebar).toContain("top-16");
+    expect(sidebar).not.toContain("footerPanel");
+    expect(sidebar).toContain("min-[769px]:hidden");
+  });
+
+  test("footer dua baris fixed laptop/iPad mengalir HP; konten maks 1240px terpusat", () => {
+    expect(layout).toContain("min-[769px]:fixed");
+    expect(layout).toContain("min-[769px]:left-[212px]");
+    expect(layout).toContain("sekolah.footerPanel");
+    expect(layout).toContain("Versi {appVersion}");
+    expect(layout).toContain("mx-auto w-full max-w-[1240px]");
   });
 });
