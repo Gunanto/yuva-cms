@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { auth } from "@/lib/auth";
+import { isHanyaLihat } from "@/lib/hanya-lihat";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { Plus, Edit, Eye, EyeOff, ChevronRight, FolderOpen, FileText, Layers } from "lucide-react";
 
 export default async function PagesListPage() {
+  const hanyaLihat = isHanyaLihat((await auth())?.user?.role);
   // Get all pages with their children (exclude soft-deleted)
   const pages = await db.page.findMany({
     where: { parentId: null, deletedAt: null },
@@ -30,12 +33,14 @@ export default async function PagesListPage() {
             Kelola dan ubah konten halaman Anda
           </p>
         </div>
+        {!hanyaLihat && (
         <Link href="/admin/pages/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
             Halaman Baru
           </Button>
         </Link>
+        )}
       </div>
 
       {/* Stats */}
@@ -94,9 +99,11 @@ export default async function PagesListPage() {
             <div className="text-center py-12">
               <Layers className="h-12 w-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 mb-4">Belum ada halaman.</p>
+              {!hanyaLihat && (
               <Link href="/admin/pages/new">
                 <Button variant="outline">Buat halaman pertama Anda</Button>
               </Link>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -135,12 +142,14 @@ export default async function PagesListPage() {
                         </p>
                       </div>
                     </div>
+                    {!hanyaLihat && (
                     <Link href={`/admin/pages/${page.id}`}>
                       <Button variant="outline" size="sm">
                         <Edit className="mr-1.5 h-4 w-4" />
                         Ubah
                       </Button>
                     </Link>
+                    )}
                   </div>
 
                   {/* Child Pages */}
@@ -175,11 +184,13 @@ export default async function PagesListPage() {
                               </div>
                             </div>
                           </div>
+                          {!hanyaLihat && (
                           <Link href={`/admin/pages/${child.id}`}>
                             <Button variant="ghost" size="sm">
                               <Edit className="h-4 w-4" />
                             </Button>
                           </Link>
+                          )}
                         </div>
                       ))}
                     </div>

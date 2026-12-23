@@ -1,13 +1,13 @@
 {
   "name": "sunal",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "bun test src/lib/gezylogin.test.ts src/lib/aplikasi.test.ts src/lib/sekolah.test.ts src/lib/tema.test.ts src/lib/hero-galeri.test.ts src/lib/hero-judul.test.ts src/lib/kata-sandi.test.ts src/lib/lepas-tautan.test.ts src/lib/dasbor.test.ts",
+    "test": "bun test src/lib/gezylogin.test.ts src/lib/aplikasi.test.ts src/lib/sekolah.test.ts src/lib/tema.test.ts src/lib/hero-galeri.test.ts src/lib/hero-judul.test.ts src/lib/kata-sandi.test.ts src/lib/lepas-tautan.test.ts src/lib/dasbor.test.ts src/lib/hanya-lihat.test.ts",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

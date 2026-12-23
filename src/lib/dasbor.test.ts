@@ -79,7 +79,7 @@ describe("hitungan dasbor aktif", () => {
     expect(halaman).toContain("db.heroPhoto.count({ where: { active: true } })");
   });
 
-  test("versi 0.7.5 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.5");
+  test("versi 0.7.6 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.6");
   });
 });

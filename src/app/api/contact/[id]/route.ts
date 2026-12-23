@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { guardMutasiHanyaLihat, isHanyaLihat } from "@/lib/hanya-lihat";
 import { z } from "zod";
 
 const updateSchema = z.object({
@@ -13,6 +15,12 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    // Pesan kontak adalah data panel: wajib masuk (sebelum 0.7.6
+    // rute ini tidak memeriksa sesi sama sekali).
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await params;
 
     const submission = await db.contactSubmission.findUnique({
@@ -26,8 +34,9 @@ export async function GET(
       );
     }
 
-    // Mark as read if it's new
-    if (submission.status === "NEW") {
+    // Mark as read if it's new — kecuali mode hanya lihat (0.7.6):
+    // membuka pesan tidak boleh mengubah statusnya.
+    if (submission.status === "NEW" && !isHanyaLihat(session.user.role)) {
       await db.contactSubmission.update({
         where: { id },
         data: {
@@ -53,6 +62,12 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await params;
     const body = await request.json();
 
@@ -115,6 +130,12 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await params;
 
     const existingSubmission = await db.contactSubmission.findUnique({

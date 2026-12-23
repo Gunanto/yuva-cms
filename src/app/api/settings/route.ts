@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { guardMutasiHanyaLihat } from "@/lib/hanya-lihat";
 import { db } from "@/lib/db";
 
 // Kolom cache pusat GezyLogin (0.4.0) hanya ditulis sinkronisasi
@@ -27,6 +28,8 @@ export async function GET() {
 export async function PATCH(request: NextRequest) {
   try {
     const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
     if (!session?.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -54,6 +57,8 @@ export async function PATCH(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
     if (!session?.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

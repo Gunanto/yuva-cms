@@ -165,13 +165,16 @@ prisma/
    digunakan proyek bila perlu.
 
 
-## SSO GezyLogin (guru saja)
+## SSO GezyLogin (guru penuh, pengawas hanya lihat)
 
 Sejak versi 0.2.0 panel admin bisa dimasuki lewat SSO GezyLogin
 (https://sso.pakgun.web.id) selain login email lama, yang tetap
-berjalan berdampingan. Hanya peran **guru, admin, dan superadmin**
-yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
-`allowed_roles` klien, dan sekali lagi di aplikasi ini).
+berjalan berdampingan. Peran **guru, admin, dan superadmin**
+masuk penuh; **pengawas/kepala sekolah murni** masuk hanya lihat
+(peran lokal `VIEWER`, 0.7.6 — melihat panel, semua mutasi ditolak
+di server, tombol tulis disembunyikan); murid dan orang tua murni
+ditolak (di GezyLogin lewat `allowed_roles` klien, dan sekali lagi
+di aplikasi ini).
 
 - Tombol **Masuk dengan GezyLogin** di `/login` memulai alur lewat
   rute seragam `GET /auth/sso/start` (provider OAuth Auth.js,
@@ -181,9 +184,16 @@ yang diterima; murid dan orang tua ditolak (di GezyLogin lewat
   `/auth/callback` meneruskan `code`/`state` ke handler Auth.js
   (`/api/auth/callback/gezylogin`).
 - Pemetaan peran: `guru` → `EDITOR`, `admin` → `ADMIN`,
-  `superadmin` → `SUPER_ADMIN`. Peran lokal mengikuti pusat pada
-  setiap login, kecuali `SUPER_ADMIN` lokal tidak pernah diturunkan
-  oleh login SSO berperan lebih rendah.
+  `superadmin` → `SUPER_ADMIN`, `pengawas`/`kepala_sekolah` murni →
+  `VIEWER` (hanya lihat; guru merangkap pengawas/kepsek tetap
+  `EDITOR`). Peran lokal mengikuti pusat pada setiap login
+  (termasuk turun `EDITOR` → `VIEWER`), kecuali `SUPER_ADMIN` lokal
+  tidak pernah diturunkan dan `ADMIN` lokal tidak diturunkan jadi
+  `VIEWER` oleh login SSO. Nilai enum `VIEWER` ditambah migrasi
+  aditif `prisma/migrations/20261223133000_viewer_hanya_lihat`
+  (deploy `prisma db push` menerapkannya). Agar pengawas bisa
+  masuk, `allowed_roles` klien `gezyweb` di GezyLogin juga harus
+  mencentang pengawas/kepala sekolah.
 - Akun lokal dibuat otomatis (JIT) pada login SSO pertama, atau
   ditautkan ke akun lama yang emailnya cocok dengan email pusat.
   Userinfo GezyLogin saat ini tidak memuat email, jadi akun JIT
@@ -257,7 +267,8 @@ menerapkan skema lewat `prisma db push` (kolom `gezylogin_sub`
 terbuat otomatis, aditif). Urutannya:
 
 1. Pastikan di Panel Admin GezyLogin klien `gezyweb` aktif,
-   `allowed_roles` guru/admin/superadmin, redirect URI
+   `allowed_roles` guru/admin/superadmin + pengawas/kepala sekolah
+   (hanya lihat), redirect URI
    `https://site.smpn1punggur.web.id/auth/callback`, dan SSO ditandai
    siap. Bila klien confidential, siapkan secret-nya.
 2. Di VPS: `git pull` lalu jalankan ulang

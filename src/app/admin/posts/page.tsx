@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { auth } from "@/lib/auth";
+import { isHanyaLihat } from "@/lib/hanya-lihat";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { Plus, Edit, Eye, EyeOff, FileText, Calendar, User } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 export default async function PostsPage() {
+  const hanyaLihat = isHanyaLihat((await auth())?.user?.role);
   const posts = await db.post.findMany({
     where: { deletedAt: null },
     orderBy: { createdAt: "desc" },
@@ -24,12 +27,14 @@ export default async function PostsPage() {
             Kelola dan ubah artikel blog Anda
           </p>
         </div>
+        {!hanyaLihat && (
         <Link href="/admin/posts/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
             Artikel Baru
           </Button>
         </Link>
+        )}
       </div>
 
       {/* Stats */}
@@ -88,9 +93,11 @@ export default async function PostsPage() {
             <div className="text-center py-12">
               <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 mb-4">Belum ada artikel.</p>
+              {!hanyaLihat && (
               <Link href="/admin/posts/new">
                 <Button variant="outline">Buat artikel pertama Anda</Button>
               </Link>
+              )}
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
@@ -127,12 +134,14 @@ export default async function PostsPage() {
                       </span>
                     </div>
                   </div>
+                  {!hanyaLihat && (
                   <Link href={`/admin/posts/${post.id}`}>
                     <Button variant="outline" size="sm">
                       <Edit className="mr-1.5 h-4 w-4" />
                       Ubah
                     </Button>
                   </Link>
+                  )}
                 </div>
               ))}
             </div>

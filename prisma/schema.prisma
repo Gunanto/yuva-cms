@@ -241,6 +241,9 @@ enum Role {
   SUPER_ADMIN
   ADMIN
   EDITOR
+  // Hanya lihat (0.7.6): pengawas/kepala sekolah murni dari
+  // GezyLogin; mutasi panel ditolak guard src/lib/hanya-lihat.ts.
+  VIEWER
 }
 
 // Foto galeri hero beranda (0.6.0). Berkas selalu WebP hasil konversi

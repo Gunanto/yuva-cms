@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { unlink } from "fs/promises";
 import path from "path";
 import { auth } from "@/lib/auth";
+import { guardMutasiHanyaLihat } from "@/lib/hanya-lihat";
 import { db } from "@/lib/db";
 import { UPLOAD_DIR, UPLOAD_FILENAME_PATTERN } from "@/lib/uploads";
 
 async function wajibAdmin() {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: "Anda harus masuk terlebih dahulu" }, { status: 401 });
+  const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+  if (tolakHanyaLihat) return tolakHanyaLihat;
   if (!["ADMIN", "SUPER_ADMIN"].includes(session.user.role)) {
     return NextResponse.json({ error: "Hanya admin yang dapat mengelola foto hero" }, { status: 403 });
   }

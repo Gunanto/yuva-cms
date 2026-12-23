@@ -4,7 +4,8 @@ import type { NextAuthConfig } from "next-auth";
 import type { OAuth2Config } from "next-auth/providers";
 
 /**
- * SSO GezyLogin untuk Gezy-Web (yuva-cms) — guru/admin/superadmin saja.
+ * SSO GezyLogin untuk Gezy-Web (yuva-cms) — guru/admin/superadmin
+ * penuh; pengawas/kepala sekolah murni hanya lihat (VIEWER, 0.7.6).
  *
  * GezyLogin adalah IdP OAuth2 (Authorization Code + PKCE S256) di
  * https://sso.pakgun.web.id dengan endpoint /oauth/authorize,
@@ -125,30 +126,40 @@ export function gezyLoginConfig(
 // Pemetaan peran & email (murni, tanpa DB — mudah diuji)
 // ---------------------------------------------------------------------------
 
-export type LocalRole = "SUPER_ADMIN" | "ADMIN" | "EDITOR";
+export type LocalRole = "SUPER_ADMIN" | "ADMIN" | "EDITOR" | "VIEWER";
 
 /**
- * Peran GezyLogin -> peran lokal. Hanya guru/admin/superadmin yang
- * boleh masuk panel; murid/ortu (atau peran lain) menghasilkan null
- * dan login ditolak. GezyLogin sendiri sudah menegakkan allowed_roles
- * klien gezyweb di /oauth/authorize — ini pertahanan lapis kedua.
- * Bila pengguna punya beberapa peran, yang tertinggi yang dipakai.
+ * Peran GezyLogin -> peran lokal. Guru/admin/superadmin masuk penuh;
+ * pengawas/kepala sekolah MURNI (tanpa peran penulis di atas) masuk
+ * sebagai VIEWER hanya lihat (0.7.6, keputusan Pak Gun 23 Des 2026:
+ * pengawas boleh melihat panel, tidak mengubah isi situs). Guru yang
+ * merangkap pengawas/kepsek tetap EDITOR penuh karena peran penulis
+ * diperiksa lebih dulu. Murid/ortu murni menghasilkan null dan login
+ * ditolak. GezyLogin sendiri sudah menegakkan allowed_roles klien
+ * gezyweb di /oauth/authorize — ini pertahanan lapis kedua.
  */
 export function mapGezyLoginRoles(roles: unknown): LocalRole | null {
   const list = Array.isArray(roles) ? roles.map(String) : [];
   if (list.includes("superadmin")) return "SUPER_ADMIN";
   if (list.includes("admin")) return "ADMIN";
   if (list.includes("guru")) return "EDITOR";
+  if (list.includes("pengawas") || list.includes("kepala_sekolah")) {
+    return "VIEWER";
+  }
   return null;
 }
 
 /**
- * Keputusan peran saat login SSO: peran lokal mengikuti pusat,
- * KECUALI SUPER_ADMIN lokal tidak pernah diturunkan oleh login SSO
- * berperan lebih rendah (akun super admin lokal — mis. admin awal
- * hasil seed yang ditautkan — tidak boleh kehilangan akses penuh
- * hanya karena peran pusatnya guru/admin). Kenaikan peran dari pusat
- * selalu diikuti.
+ * Keputusan peran saat login SSO: peran lokal mengikuti pusat
+ * (naik/turun, termasuk EDITOR -> VIEWER bila peran guru dicabut dan
+ * tinggal pengawas murni, dan VIEWER -> EDITOR bila kini guru),
+ * dengan dua pengecualian supaya admin lokal tidak kehilangan akses
+ * hanya karena peran pusatnya lebih rendah:
+ * - SUPER_ADMIN lokal tidak pernah diturunkan oleh login SSO.
+ * - ADMIN lokal tidak diturunkan jadi VIEWER (admin yang dibuat
+ *   lokal lalu ditautkan tetap admin walau peran pusatnya pengawas
+ *   murni; penurunan ADMIN -> EDITOR mengikuti pusat seperti semula).
+ * Kenaikan peran dari pusat selalu diikuti.
  */
 export function resolveLocalRole(
   current: LocalRole,
@@ -156,6 +167,9 @@ export function resolveLocalRole(
 ): LocalRole {
   if (current === "SUPER_ADMIN" && fromCenter !== "SUPER_ADMIN") {
     return "SUPER_ADMIN";
+  }
+  if (current === "ADMIN" && fromCenter === "VIEWER") {
+    return "ADMIN";
   }
   return fromCenter;
 }

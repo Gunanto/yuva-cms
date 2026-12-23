@@ -19,6 +19,7 @@ import {
   HelpCircle,
   Users,
   MessageSquare,
+  Eye,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut, useSession } from "next-auth/react";
@@ -93,12 +94,14 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function SidebarContent({
   pathname,
   canManageUsers,
+  hanyaLihat,
   onNavigate,
   namaSekolah,
   footerPanel,
 }: {
   pathname: string;
   canManageUsers: boolean;
+  hanyaLihat: boolean;
   onNavigate: () => void;
   namaSekolah: string;
   footerPanel: string;
@@ -124,6 +127,12 @@ function SidebarContent({
             >
               {namaSekolah}
             </span>
+            {hanyaLihat && (
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                <Eye className="h-3 w-3" />
+                Hanya lihat
+              </span>
+            )}
           </span>
         </Link>
         <div className="flex items-center">
@@ -230,6 +239,7 @@ export function AdminSidebar({
 
   const userRole = session?.user?.role;
   const canManageUsers = userRole === "SUPER_ADMIN" || userRole === "ADMIN";
+  const hanyaLihat = userRole === "VIEWER";
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
@@ -253,6 +263,12 @@ export function AdminSidebar({
             >
               {namaSekolah}
             </span>
+            {hanyaLihat && (
+              <span className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                <Eye className="h-3 w-3" />
+                Hanya lihat
+              </span>
+            )}
           </span>
         </Link>
         <div className="flex items-center">
@@ -287,6 +303,7 @@ export function AdminSidebar({
           <SidebarContent
             pathname={pathname}
             canManageUsers={canManageUsers}
+            hanyaLihat={hanyaLihat}
             onNavigate={closeMobileMenu}
             namaSekolah={namaSekolah}
             footerPanel={footerPanel}
@@ -300,6 +317,7 @@ export function AdminSidebar({
           <SidebarContent
             pathname={pathname}
             canManageUsers={canManageUsers}
+            hanyaLihat={hanyaLihat}
             onNavigate={closeMobileMenu}
             namaSekolah={namaSekolah}
             footerPanel={footerPanel}

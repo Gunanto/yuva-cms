@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { Plus, Edit, Shield, ShieldCheck, UserCog, Users, Calendar, Link2 } from "lucide-react";
+import { Plus, Edit, Shield, ShieldCheck, UserCog, Users, Eye, Calendar, Link2 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { akunPusatLabel } from "@/lib/lepas-tautan";
 import { LepasTautanButton } from "@/components/admin/lepas-tautan-button";
@@ -29,6 +29,13 @@ const roleConfig = {
     color: "bg-gray-100 text-gray-700",
     iconBg: "bg-gray-100",
     iconColor: "text-gray-600",
+  },
+  VIEWER: {
+    label: "Hanya Lihat",
+    icon: Eye,
+    color: "bg-amber-100 text-amber-800",
+    iconBg: "bg-amber-100",
+    iconColor: "text-amber-600",
   },
 };
 

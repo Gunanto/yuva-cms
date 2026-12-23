@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { auth } from "@/lib/auth";
+import { guardMutasiHanyaLihat } from "@/lib/hanya-lihat";
 import { db } from "@/lib/db";
 import { userUpdateSchema } from "@/lib/validations";
 
@@ -52,6 +53,8 @@ export async function PUT(
 ) {
   try {
     const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
     if (!session?.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -125,6 +128,8 @@ export async function DELETE(
 ) {
   try {
     const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
     if (!session?.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

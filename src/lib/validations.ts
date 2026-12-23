@@ -201,7 +201,7 @@ export type NavItemType = z.infer<typeof navItemTypeEnum>;
 export type WorkingHours = z.infer<typeof contactSettingsSchema>["workingHours"];
 
 // User schemas
-export const roleEnum = z.enum(["SUPER_ADMIN", "ADMIN", "EDITOR"]);
+export const roleEnum = z.enum(["SUPER_ADMIN", "ADMIN", "EDITOR", "VIEWER"]);
 
 export const userSchema = z.object({
   email: z.string().email("Masukkan alamat email yang valid"),

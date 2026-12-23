@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { auth } from "@/lib/auth";
+import { isHanyaLihat } from "@/lib/hanya-lihat";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { Plus, HelpCircle, Eye, EyeOff, GripVertical } from "lucide-react";
 import { FAQListManager } from "@/components/admin/faq-list-manager";
 
 export default async function FAQsPage() {
+  const hanyaLihat = isHanyaLihat((await auth())?.user?.role);
   const faqs = await db.fAQ.findMany({
     orderBy: { order: "asc" },
   });
@@ -22,12 +25,14 @@ export default async function FAQsPage() {
             Kelola dan urutkan konten FAQ Anda
           </p>
         </div>
+        {!hanyaLihat && (
         <Link href="/admin/faqs/new">
           <Button>
             <Plus className="mr-2 h-4 w-4" />
             Pertanyaan Baru
           </Button>
         </Link>
+        )}
       </div>
 
       {/* Stats */}
@@ -92,9 +97,11 @@ export default async function FAQsPage() {
             <div className="text-center py-12">
               <HelpCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
               <p className="text-gray-500 mb-4">Belum ada pertanyaan.</p>
+              {!hanyaLihat && (
               <Link href="/admin/faqs/new">
                 <Button variant="outline">Tambahkan pertanyaan pertama</Button>
               </Link>
+              )}
             </div>
           ) : (
             <FAQListManager initialFaqs={faqs} />

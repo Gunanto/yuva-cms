@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
 import { auth } from "@/lib/auth";
+import { guardMutasiHanyaLihat } from "@/lib/hanya-lihat";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_UPLOAD_BYTES,
@@ -11,6 +12,8 @@ import {
 
 export async function POST(request: NextRequest) {
   const session = await auth();
+    const tolakHanyaLihat = guardMutasiHanyaLihat(session);
+    if (tolakHanyaLihat) return tolakHanyaLihat;
   if (!session?.user) {
     return NextResponse.json(
       { error: "Anda harus masuk terlebih dahulu" },

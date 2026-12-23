@@ -20,6 +20,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Button } from "@/components/ui";
+import { useSession } from "next-auth/react";
+import { isHanyaLihat } from "@/lib/hanya-lihat";
 import { GripVertical, Edit, Eye, EyeOff } from "lucide-react";
 
 interface FAQ {
@@ -35,6 +37,8 @@ interface FAQListManagerProps {
 }
 
 function SortableFAQItem({ faq }: { faq: FAQ }) {
+  const { data: session } = useSession();
+  const hanyaLihat = isHanyaLihat(session?.user?.role);
   const {
     attributes,
     listeners,
@@ -57,13 +61,15 @@ function SortableFAQItem({ faq }: { faq: FAQ }) {
       className="rounded-lg border border-gray-200 bg-white shadow-sm p-4"
     >
       <div className="flex items-center gap-4">
-        <button
-          className="cursor-grab touch-none text-gray-400 hover:text-gray-600"
-          {...attributes}
-          {...listeners}
-        >
-          <GripVertical className="h-5 w-5" />
-        </button>
+        {!hanyaLihat && (
+          <button
+            className="cursor-grab touch-none text-gray-400 hover:text-gray-600"
+            {...attributes}
+            {...listeners}
+          >
+            <GripVertical className="h-5 w-5" />
+          </button>
+        )}
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <h2 className="font-semibold text-gray-900 line-clamp-1">{faq.question}</h2>
@@ -80,12 +86,14 @@ function SortableFAQItem({ faq }: { faq: FAQ }) {
             )}
           </div>
         </div>
-        <Link href={`/admin/faqs/${faq.id}`}>
-          <Button variant="outline" size="sm">
-            <Edit className="mr-1 h-4 w-4" />
-            Ubah
-          </Button>
-        </Link>
+        {!hanyaLihat && (
+          <Link href={`/admin/faqs/${faq.id}`}>
+            <Button variant="outline" size="sm">
+              <Edit className="mr-1 h-4 w-4" />
+              Ubah
+            </Button>
+          </Link>
+        )}
       </div>
     </div>
   );
