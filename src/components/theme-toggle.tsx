@@ -6,11 +6,14 @@ import { cn } from "@/lib/utils";
 import { TEMA_STORAGE_KEY, temaBerikutnya, type Tema } from "@/lib/tema";
 
 /**
- * Tombol bulan/matahari tema gelap/terang (0.5.0), dipakai di
- * header publik, sidebar/bilah atas admin, dan halaman login.
- * Keadaan dibaca dari kelas .dark yang dipasang skrip anti-flash
- * (sumber eksternal), jadi semua tombol di halaman selalu sepakat
- * dan tidak ada mismatch hidrasi.
+ * Tombol ikon tunggal tema gelap/terang (0.5.0; bentuk disamakan
+ * antar klien Gezy 0.7.7 pola GezyCBT: 44px berbingkai, ikon
+ * mengikuti keadaan kini ☀️ terang / 🌙 gelap, label menyebut
+ * keadaan), dipakai di header publik, sidebar/bilah atas admin,
+ * dan halaman login. Keadaan dibaca dari kelas .dark yang
+ * dipasang skrip anti-flash (sumber eksternal), jadi semua tombol
+ * di halaman selalu sepakat dan tidak ada mismatch hidrasi.
+ * Penyimpanan localStorage + bawaan sistem tidak berubah.
  */
 
 const pendengar = new Set<() => void>();
@@ -48,23 +51,24 @@ export function ThemeToggle({ className }: { className?: string }) {
   }
 
   const gelap = tema === "gelap";
+  const label = `Tema tampilan: ${gelap ? "Gelap" : "Terang"} — ketuk untuk mengganti`;
   return (
     <button
       type="button"
       onClick={ganti}
-      aria-label={gelap ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
-      title={gelap ? "Tema terang" : "Tema gelap"}
+      aria-label={label}
+      title={label}
       className={cn(
-        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900",
+        "inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-gray-300 text-gray-900 transition-colors hover:bg-gray-100 print:hidden",
         className,
       )}
     >
       {tema === null ? (
         <span className="h-5 w-5" aria-hidden="true" />
       ) : gelap ? (
-        <Sun className="h-5 w-5" aria-hidden="true" />
-      ) : (
         <Moon className="h-5 w-5" aria-hidden="true" />
+      ) : (
+        <Sun className="h-5 w-5" aria-hidden="true" />
       )}
     </button>
   );

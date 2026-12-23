@@ -140,7 +140,7 @@ function SidebarContent({
               panelnya tidak muat. Desktop: panel membuka ke kanan. */}
           <ThemeToggle className="hidden lg:inline-flex" />
           <div className="hidden lg:flex">
-            <AppSwitcher panelAlign="left" />
+            <AppSwitcher panelAlign="left" namaSekolah={namaSekolah} />
           </div>
           <button
             className="lg:hidden p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
@@ -273,7 +273,7 @@ export function AdminSidebar({
         </Link>
         <div className="flex items-center">
           <ThemeToggle />
-          <AppSwitcher />
+          <AppSwitcher namaSekolah={namaSekolah} />
           <button
             className="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100"
             onClick={() => setMobileMenuOpen(true)}

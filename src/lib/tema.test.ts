@@ -9,6 +9,9 @@ import {
   temaTersimpan,
 } from "./tema";
 import { version as appVersion } from "../../package.json";
+import React from "react";
+import { renderToString } from "react-dom/server";
+import { ThemeToggle } from "../components/theme-toggle";
 
 describe("tema gelap/terang", () => {
   test("pilihan tersimpan menang atas sistem", () => {
@@ -106,7 +109,15 @@ describe("tema gelap/terang", () => {
     expect(hero).toContain('stopColor="var(--teks-gradien-akhir)"');
   });
 
-  test("versi 0.7.6 (footer panel membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.6");
+  test("tombol tema ikon tunggal berbingkai, label menyebut keadaan (0.7.7)", () => {
+    const html = renderToString(React.createElement(ThemeToggle));
+    expect(html).toContain("h-11 w-11");
+    expect(html).toContain("border-gray-300");
+    expect(html).toContain("Tema tampilan:");
+    expect(html).toContain("ketuk untuk mengganti");
+  });
+
+  test("versi 0.7.7 (footer panel membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.7");
   });
 });

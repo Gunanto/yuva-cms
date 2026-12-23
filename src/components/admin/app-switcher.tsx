@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LayoutGrid } from "lucide-react";
+import { Home, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Pengalih aplikasi Gezy di header panel admin (0.3.0): tombol grid
- * 44px membuka panel kisi 3 kolom ikon+nama. Daftar diambil malas
- * dari /api/apps saat panel pertama dibuka (server yang berbicara
- * ke GezyLogin; secret/token tidak sampai peramban). Gezy-Web
- * ditandai "Di sini" dan tidak diklik; tautan Portal GezyLogin
- * selalu di bawah, juga bila daftar gagal diambil.
+ * Pengalih aplikasi Gezy di header panel admin — bentuk disamakan
+ * ke model GezyCBT (0.7.7): tombol grid berbingkai 44px membuka
+ * panel kisi 3 kolom 320px; nama sekolah pusat di atas panel; tiap
+ * aplikasi ubin ikon + label di bawahnya; Gezy-Web berlatar
+ * menonjol + teks "Di sini" dan tidak diklik; tautan Portal
+ * GezyLogin berikon rumah selalu di bawah, juga bila daftar gagal
+ * diambil. Daftar diambil malas dari /api/apps saat panel pertama
+ * dibuka (server yang berbicara ke GezyLogin; secret/token tidak
+ * sampai peramban). Nama sekolah diteruskan dari sidebar (sudah
+ * diambil server dari pusat), backend tidak berubah.
  */
 
 interface AplikasiItem {
@@ -30,19 +34,28 @@ type Keadaan =
 const PORTAL_CADANGAN = "https://sso.pakgun.web.id/portal";
 
 function IkonAplikasi({ app }: { app: AplikasiItem }) {
-  const ikon = app.icon;
-  const isUrl = ikon?.startsWith("http://") || ikon?.startsWith("https://");
+  const ikon = app.icon?.trim() ?? "";
+  const isUrl = /^https?:\/\//i.test(ikon);
   return (
-    <span className="flex h-11 w-11 flex-none items-center justify-center overflow-hidden rounded-xl bg-brand-accent text-xl font-extrabold text-white">
+    <span
+      aria-hidden="true"
+      className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-[10px] bg-white text-[1.35rem] font-bold leading-none text-gray-900 dark:bg-[#1e293b]"
+    >
       {isUrl ? (
         // Ikon dari pusat (domain aplikasi Gezy lain); <img> biasa
         // supaya tidak perlu mendaftarkan domain ke next/image.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={ikon!} alt="" className="h-full w-full object-cover" />
-      ) : ikon ? (
+        <img
+          src={ikon}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="h-7 w-7 object-contain"
+        />
+      ) : ikon && [...ikon].length <= 4 ? (
         ikon
       ) : (
-        app.name.trim().charAt(0).toUpperCase() || "G"
+        app.name.trim().charAt(0).toUpperCase() || "?"
       )}
     </span>
   );
@@ -50,16 +63,22 @@ function IkonAplikasi({ app }: { app: AplikasiItem }) {
 
 export function AppSwitcher({
   panelAlign = "right",
+  namaSekolah,
 }: {
   /** "left" untuk header sidebar desktop: panel membuka ke kanan
    * menimpa isi, karena sidebar lebih sempit dari panel. */
   panelAlign?: "left" | "right";
+  /** Nama sekolah pusat untuk kepala panel (model GezyCBT). */
+  namaSekolah?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [keadaan, setKeadaan] = useState<Keadaan>({ status: "belum" });
   const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = `app-switcher-panel-${panelAlign}`;
 
-  // Tutup saat klik di luar panel atau tekan Escape.
+  // Tutup saat klik di luar panel atau tekan Escape (fokus kembali
+  // ke tombol, pola GezyCBT).
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
@@ -68,7 +87,10 @@ export function AppSwitcher({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -114,83 +136,92 @@ export function AppSwitcher({
       : PORTAL_CADANGAN;
 
   return (
-    <div ref={rootRef} className="relative flex">
+    <div ref={rootRef} className="relative flex print:hidden">
       <button
+        ref={buttonRef}
         type="button"
         onClick={toggle}
         aria-label="Aplikasi"
+        title="Aplikasi"
         aria-haspopup="true"
         aria-expanded={open}
-        className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        aria-controls={panelId}
+        className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-lg border border-gray-300 text-gray-900 transition-colors hover:bg-gray-100"
       >
-        <LayoutGrid className="h-6 w-6" />
+        <LayoutGrid className="h-6 w-6" aria-hidden="true" />
       </button>
 
       {open && (
         <div
+          id={panelId}
+          role="menu"
+          aria-label="Aplikasi Gezy"
           className={cn(
-            "absolute top-[calc(100%+8px)] z-50 w-[308px] max-w-[calc(100vw-24px)] rounded-2xl border border-gray-200 bg-white p-3 shadow-xl",
+            "absolute top-[calc(100%+8px)] z-50 w-[320px] max-w-[calc(100vw-24px)] rounded-[14px] border border-gray-200 bg-white p-3 text-gray-900 shadow-xl",
             panelAlign === "left" ? "left-0" : "right-0"
           )}
         >
-          <p className="mx-1 mb-2.5 mt-0.5 text-[13px] font-bold text-gray-500">
-            Aplikasi Gezy
-          </p>
+          {namaSekolah?.trim() && (
+            <p className="mx-1 mb-2.5 mt-1 truncate text-sm font-bold">
+              {namaSekolah.trim()}
+            </p>
+          )}
 
           {keadaan.status === "memuat" || keadaan.status === "belum" ? (
-            <p className="m-1 py-2.5 text-center text-sm text-gray-500">
+            <p className="mx-1 my-2 text-sm text-gray-500">
               Memuat aplikasi…
             </p>
-          ) : keadaan.status === "gagal" || keadaan.apps.length === 0 ? (
-            <p className="m-1 py-2.5 text-center text-sm text-gray-500">
-              Daftar aplikasi belum tersedia.
-            </p>
-          ) : (
-            <div className="grid grid-cols-3 gap-2">
+          ) : keadaan.status === "siap" && keadaan.apps.length > 0 ? (
+            <div className="grid grid-cols-3 gap-1.5">
               {keadaan.apps.map((app) => {
                 const isi = (
                   <>
                     <IkonAplikasi app={app} />
-                    <span className="text-[13px] leading-tight [overflow-wrap:anywhere]">
+                    <span className="max-w-full truncate text-[0.8rem] font-semibold leading-[1.25]">
                       {app.name}
                     </span>
                     {app.di_sini && (
-                      <span className="text-[11px] font-bold text-brand-accent">
+                      <span className="text-[0.72rem] font-bold text-blue-600">
                         Di sini
                       </span>
                     )}
                   </>
                 );
                 const kelas = cn(
-                  "flex min-h-11 flex-col items-center gap-1.5 rounded-xl border border-transparent px-1 pb-2.5 pt-3 text-center text-gray-900",
-                  app.di_sini && "border-brand-accent bg-gray-50"
+                  "flex min-h-[76px] flex-col items-center gap-1.5 rounded-[10px] px-1.5 pb-2.5 pt-3 text-center text-gray-900",
+                  app.di_sini && "bg-blue-50 dark:bg-[#172554]"
                 );
                 return app.di_sini || !app.href ? (
-                  <div
+                  <span
                     key={app.client_id || app.name}
                     className={kelas}
-                    aria-current={app.di_sini ? "true" : undefined}
+                    aria-current={app.di_sini ? "page" : undefined}
+                    title={app.di_sini ? "Sedang dibuka" : undefined}
                   >
                     {isi}
-                  </div>
+                  </span>
                 ) : (
                   <a
                     key={app.client_id || app.name}
                     href={app.href}
-                    className={cn(kelas, "no-underline hover:bg-gray-100")}
+                    className={cn(
+                      kelas,
+                      "no-underline hover:bg-blue-50 dark:hover:bg-[#172554]"
+                    )}
                   >
                     {isi}
                   </a>
                 );
               })}
             </div>
-          )}
+          ) : null}
 
           <a
             href={portal}
-            className="mt-2.5 flex min-h-11 items-center justify-center border-t border-gray-200 px-3 py-2.5 text-center text-sm text-gray-900 no-underline hover:rounded-b-[10px] hover:bg-gray-100"
+            className="mt-2.5 flex min-h-11 items-center justify-center gap-2 rounded-b-[10px] border-t border-gray-200 px-3 py-2.5 font-bold text-blue-600 no-underline hover:bg-blue-50 dark:hover:bg-[#172554]"
           >
-            Portal GezyLogin
+            <Home className="h-5 w-5" aria-hidden="true" />
+            <span>Portal GezyLogin</span>
           </a>
         </div>
       )}

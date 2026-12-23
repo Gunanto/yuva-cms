@@ -277,17 +277,22 @@ describe("ambilDaftarAplikasi", () => {
 });
 
 describe("versi", () => {
-  test("versi 0.7.6 (footer sidebar membaca package.json)", () => {
-    expect(appVersion).toBe("0.7.6");
+  test("versi 0.7.7 (footer sidebar membaca package.json)", () => {
+    expect(appVersion).toBe("0.7.7");
   });
 });
 
 describe("tombol pengalih aplikasi", () => {
   test("tombol grid 44px berlabel Aplikasi, panel tertutup awal", () => {
-    const html = renderToString(React.createElement(AppSwitcher));
+    const html = renderToString(
+      React.createElement(AppSwitcher, { namaSekolah: "SMP Negeri 1 Punggur" })
+    );
     expect(html).toContain('aria-label="Aplikasi"');
+    expect(html).toContain('title="Aplikasi"');
     expect(html).toContain("h-11 w-11");
+    expect(html).toContain("border-gray-300");
     expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="app-switcher-panel-right"');
     expect(html).not.toContain("Portal GezyLogin");
   });
 });
